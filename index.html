@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رزرو میز و سفارش آنلاین</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
+<style>
+:root{
+  --bg:#0B0C0E; --bg2:#121418; --surf:#16191D; --surf2:#1D2127; --surf3:#242931;
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.14);
+  --gold:#D6A444; --gold2:#F2CE82; --gold-dim:rgba(214,164,68,.14);
+  --txt:#ECE8E1; --mut:#95908A; --mut2:#6B6762;
+  --ok:#55A47C; --busy:#B5544B; --hold:#C08A3E;
+  --r:14px; --maxw:1480px;
+  --ease:cubic-bezier(.22,.8,.26,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:Vazirmatn,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px; line-height:1.75; font-feature-settings:"ss01";
+  min-height:100vh; overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#2A2F36;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- shell ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(14px,3vw,34px)}
+header.top{
+  position:sticky;top:0;z-index:60;background:rgba(11,12,14,.86);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.topin{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand .logo{width:34px;height:34px;border:1px solid var(--gold);border-radius:9px;display:grid;place-items:center;color:var(--gold);font-size:13px;letter-spacing:.08em}
+.brand b{font-size:14.5px;font-weight:600;letter-spacing:.01em;display:block;line-height:1.3}
+.brand span{font-size:11px;color:var(--mut2);letter-spacing:.14em;display:block;line-height:1.3}
+
+.steps{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.step{display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:12.5px;color:var(--mut2);white-space:nowrap;transition:.3s var(--ease)}
+.step i{width:19px;height:19px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:10.5px;font-style:normal;flex-shrink:0}
+.step.on{color:var(--gold);background:var(--gold-dim)}
+.step.done{color:var(--ok)}
+.step.done i{background:var(--ok);border-color:var(--ok);color:#0B0C0E}
+.sep{width:14px;height:1px;background:var(--line2);flex-shrink:0}
+.cartbtn{position:relative;display:flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;font-size:12.5px;color:var(--txt);transition:.25s}
+.cartbtn:hover{border-color:var(--gold);color:var(--gold)}
+.cartbtn .n{position:absolute;inset-inline-start:-5px;top:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#0B0C0E;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.cartbtn[hidden]{display:none}
+
+/* ---------- landing ---------- */
+body.at-home header.top{display:none}
+.home{display:grid;grid-template-columns:1fr 45%;gap:54px;align-items:center;min-height:100vh;padding:42px 0 54px}
+.homeText{max-width:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.hbrand{display:flex;align-items:center;gap:12px;margin-bottom:38px}
+.hbrand .logo{width:40px;height:40px;border:1px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold);font-size:14px;letter-spacing:.08em}
+.hbrand b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.hbrand span{display:block;font-size:11px;color:var(--mut2);letter-spacing:.16em;line-height:1.3}
+.homeText h1{font-size:clamp(29px,4.2vw,52px);line-height:1.28;margin:0 0 16px;font-weight:600;letter-spacing:-.02em}
+.homeText h1 em{font-style:normal;color:var(--gold2)}
+.homeText .lead{color:var(--mut);font-size:15px;line-height:2.05;margin:0 0 30px;max-width:50ch}
+.facts{display:flex;gap:46px;margin:0 0 30px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);list-style:none}
+.facts b{display:block;font-size:20px;color:var(--gold2);font-weight:600;line-height:1.4}
+.facts span{font-size:11.5px;color:var(--mut2)}
+.cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cta .btn{width:auto;padding:14px 28px}
+.hint{font-size:12.5px;color:var(--mut2)}
+
+.tower{position:relative;display:grid;place-items:center}
+.towerin{position:relative;height:min(84vh,840px);aspect-ratio:1000/1333;transform-origin:50.2% 32%;
+  transition:transform .85s var(--ease),opacity .6s var(--ease)}
+.towerin img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;user-select:none;-webkit-user-drag:none}
+.towerin::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+  box-shadow:inset 0 -90px 90px -40px rgba(11,12,14,.8),inset 0 0 0 1px rgba(255,255,255,.07)}
+.floorspot{position:absolute;left:32%;width:36.5%;top:29.4%;height:5.2%;
+  border:1.5px solid rgba(242,206,130,.95);border-radius:4px;background:rgba(242,206,130,.07);
+  animation:spot 2.6s infinite;cursor:pointer;z-index:3}
+@keyframes spot{
+  0%,100%{box-shadow:0 0 0 0 rgba(242,206,130,.45),0 0 24px rgba(242,206,130,.22)}
+  50%{box-shadow:0 0 0 8px rgba(242,206,130,0),0 0 44px rgba(242,206,130,.5)}
+}
+.floorspot:hover{background:rgba(242,206,130,.16)}
+.floorspot .lbl{position:absolute;top:calc(100% + 22px);left:50%;transform:translateX(-50%);white-space:nowrap;
+  padding:8px 16px;border-radius:999px;background:rgba(11,12,14,.88);border:1px solid rgba(242,206,130,.38);
+  backdrop-filter:blur(10px);font-size:12.5px;color:var(--gold2)}
+.floorspot .lbl::before{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:22px;
+  background:linear-gradient(to top,rgba(242,206,130,.75),transparent)}
+.home.fly .homeText{opacity:0;transform:translateY(-16px)}
+.home.fly .towerin{transform:scale(3.8);opacity:0}
+.home.fly .floorspot{opacity:0;transition:opacity .3s}
+
+.backBtn{display:flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line2);border-radius:999px;
+  font-size:12.5px;color:var(--mut);transition:.22s;flex-shrink:0}
+.backBtn:hover{border-color:var(--gold);color:var(--gold)}
+.brand{cursor:pointer}
+.brand:hover .logo{background:var(--gold-dim)}
+
+/* ---------- views ---------- */
+.view{display:none;animation:fade .45s var(--ease)}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vhead{padding:30px 0 18px}
+.vhead h1{margin:0 0 6px;font-size:clamp(20px,2.4vw,27px);font-weight:600;letter-spacing:-.01em}
+.vhead p{margin:0;color:var(--mut);font-size:13.5px;max-width:62ch}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:9px}
+
+/* ---------- plan ---------- */
+.planrow{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;padding-bottom:40px;
+  transition:grid-template-columns .55s var(--ease)}
+.planrow.has{grid-template-columns:1fr 372px}
+.planmain{position:relative}
+.stagescroll{border-radius:var(--r)}
+.draghint{display:none}
+.stage{
+  position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  background:#08090A;aspect-ratio:1842/854;cursor:grab;
+}
+.stage.zoomed{cursor:default}
+#pan{position:absolute;inset:0;transform-origin:0 0;transition:transform .72s var(--ease);will-change:transform}
+#pan img{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
+#dim{position:absolute;inset:0;background:rgba(6,7,8,.34);opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
+.stage.zoomed #dim{opacity:1}
+
+.mk{position:absolute;transform-origin:center;transition:transform .5s var(--ease),opacity .4s}
+.mk button{
+  --c:var(--ok);
+  position:relative;display:grid;place-items:center;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(10,11,13,.82);border:1.5px solid var(--c);color:var(--c);
+  font-size:12.5px;font-weight:600;line-height:1;
+  backdrop-filter:blur(6px);transition:.25s var(--ease);
+}
+.mk button:hover{background:var(--c);color:#0B0C0E;transform:scale(1.12)}
+.mk.busy button{--c:var(--busy);opacity:.72;cursor:not-allowed}
+.mk.busy button:hover{transform:none;background:rgba(10,11,13,.82);color:var(--busy)}
+.mk.hold button{--c:var(--hold)}
+.mk.sel button{--c:var(--gold2);background:var(--gold);color:#0B0C0E;box-shadow:0 0 0 5px rgba(214,164,68,.22),0 0 26px rgba(214,164,68,.45)}
+.mk.sel::after{content:"";position:absolute;inset:-9px;border:1.5px solid var(--gold);border-radius:50%;animation:pulse 1.9s infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+.mk.ghost{opacity:.28}
+.mk.hide{opacity:.1;pointer-events:none}
+
+.stagebar{position:absolute;inset-inline-start:12px;top:12px;display:flex;gap:7px;z-index:5;transition:opacity .4s var(--ease)}
+.planmain.zoomed .stagebar{opacity:0;pointer-events:none}
+.chip{padding:6px 12px;border-radius:999px;font-size:11.5px;border:1px solid var(--line2);background:rgba(11,12,14,.74);backdrop-filter:blur(10px);color:var(--mut);transition:.22s}
+.chip:hover{color:var(--txt);border-color:var(--gold)}
+.chip.on{background:var(--gold);color:#0B0C0E;border-color:var(--gold);font-weight:600}
+.zoomout{position:absolute;inset-inline-end:12px;top:12px;z-index:6;display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(11,12,14,.78);border:1px solid var(--line2);backdrop-filter:blur(10px);font-size:12px}
+.stage.zoomed .zoomout{display:flex}
+.zoomout:hover{border-color:var(--gold);color:var(--gold)}
+
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:13px 2px 0;font-size:12px;color:var(--mut)}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-inline-end:6px;vertical-align:middle}
+
+/* ---------- side panel ---------- */
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--surf);overflow:hidden;position:sticky;top:88px;display:none}
+.planrow.has .panel{display:block}
+.ph{aspect-ratio:16/9;position:relative;background:#0E1013;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,12,14,.92),rgba(11,12,14,.05) 55%)}
+.phno{position:absolute;inset-inline-start:16px;bottom:13px;z-index:2;display:flex;align-items:flex-end;gap:10px}
+.phno b{font-size:38px;line-height:.9;font-weight:600;color:#fff;letter-spacing:-.02em}
+.phno span{font-size:11.5px;color:var(--gold2);letter-spacing:.14em;padding-bottom:5px}
+.pb{padding:18px}
+.pb h3{margin:0 0 3px;font-size:16px;font-weight:600}
+.pb .sub{color:var(--mut);font-size:12.5px;margin:0 0 15px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.specs div{background:var(--surf2);padding:11px 13px}
+.specs small{display:block;color:var(--mut2);font-size:10.5px;letter-spacing:.06em;margin-bottom:2px}
+.specs b{font-size:13.5px;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11.5px;border:1px solid}
+.badge.ok{color:var(--ok);border-color:rgba(85,164,124,.4);background:rgba(85,164,124,.1)}
+.badge.busy{color:var(--busy);border-color:rgba(181,84,75,.4);background:rgba(181,84,75,.1)}
+
+/* ---------- buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 18px;border-radius:11px;font-size:14px;font-weight:600;transition:.25s var(--ease)}
+.btn.g{background:var(--gold);color:#0B0C0E}
+.btn.g:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.g:disabled{background:var(--surf3);color:var(--mut2);cursor:not-allowed;transform:none}
+.btn.o{border:1px solid var(--line2);color:var(--txt)}
+.btn.o:hover{border-color:var(--gold);color:var(--gold)}
+.btn.sm{width:auto;padding:9px 16px;font-size:12.5px;font-weight:500;white-space:nowrap;flex-shrink:0}
+
+/* ---------- forms ---------- */
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--surf);padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-bottom:15px}
+.f label{display:block;font-size:12px;color:var(--mut);margin-bottom:7px}
+.f input,.f select,.f textarea{
+  width:100%;padding:11px 13px;border-radius:10px;background:var(--bg2);
+  border:1px solid var(--line);transition:.2s;font-size:13.5px;
+}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold);background:var(--surf2)}
+.f textarea{resize:vertical;min-height:72px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:9px 15px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-size:13px;transition:.2s}
+.pill:hover{border-color:var(--line2)}
+.pill.on{background:var(--gold);border-color:var(--gold);color:#0B0C0E;font-weight:600}
+.pill:disabled{opacity:.3;cursor:not-allowed}
+
+/* ---------- menu picker ---------- */
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:40px}
+.pick{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surf);text-align:start;transition:.3s var(--ease)}
+.pick:hover{border-color:var(--gold);transform:translateY(-3px)}
+.pick .im{aspect-ratio:16/9;overflow:hidden;position:relative}
+.pick .im img{width:100%;height:100%;object-fit:cover;transition:1s var(--ease)}
+.pick:hover .im img{transform:scale(1.06)}
+.pick .im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,12,14,.96),rgba(11,12,14,.12) 55%,transparent 80%)}
+.pick .bd{padding:18px 20px 20px;display:flex;flex-direction:column;min-height:132px}
+.pick h3{margin:0 0 5px;font-size:17px;font-weight:600}
+.pick p{margin:0 0 14px;color:var(--mut);font-size:12.5px;line-height:1.8;flex:1}
+.pick .go{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--gold)}
+.pick .tag{position:absolute;inset-inline-start:18px;top:16px;z-index:2;padding:5px 11px;border-radius:999px;background:rgba(11,12,14,.72);border:1px solid var(--line2);backdrop-filter:blur(8px);font-size:11px;letter-spacing:.1em;color:var(--gold2)}
+
+/* ---------- menu list ---------- */
+.menurow{display:grid;grid-template-columns:1fr 372px;gap:20px;align-items:start;padding-bottom:120px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:0}
+.tab{padding:11px 18px;font-size:13.5px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;transition:.22s}
+.tab:hover{color:var(--txt)}
+.tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.cats{display:flex;gap:7px;overflow-x:auto;padding-bottom:14px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--mut);transition:.2s}
+.cat.on{background:var(--surf3);border-color:var(--line2);color:var(--txt)}
+.secth{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+.secth h3{margin:0;font-size:14px;font-weight:600;letter-spacing:.02em}
+.secth .ln{flex:1;height:1px;background:var(--line)}
+.items{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surf);transition:.25s var(--ease)}
+.item:hover{border-color:var(--line2);background:var(--surf2)}
+.item.in{border-color:rgba(214,164,68,.45)}
+.item .tx{flex:1;min-width:0}
+.item h4{margin:0 0 2px;font-size:14px;font-weight:600}
+.item p{margin:0;font-size:12px;color:var(--mut);line-height:1.7;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.item .pr{font-size:13px;color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.item .pr small{color:var(--mut2);font-size:10.5px;margin-inline-start:3px}
+.qty{display:flex;align-items:center;gap:2px;border:1px solid var(--line2);border-radius:9px;overflow:hidden;flex-shrink:0}
+.qty button{width:32px;height:32px;display:grid;place-items:center;font-size:15px;color:var(--mut);transition:.18s}
+.qty button:hover{background:var(--surf3);color:var(--gold)}
+.qty b{min-width:26px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.add{width:32px;height:32px;border-radius:9px;border:1px solid var(--line2);display:grid;place-items:center;font-size:17px;color:var(--mut);transition:.2s;flex-shrink:0}
+.add:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.tags{display:flex;gap:5px;margin-top:5px}
+.tg{font-size:10px;padding:2px 7px;border-radius:5px;background:var(--surf3);color:var(--mut)}
+.tg.v{color:#6FBF8F;background:rgba(85,164,124,.12)}
+.tg.s{color:var(--gold2);background:var(--gold-dim)}
+
+/* ---------- cart ---------- */
+.cart{border:1px solid var(--line);border-radius:var(--r);background:var(--surf);position:sticky;top:88px;overflow:hidden}
+.cart .ch{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.cart .ch b{font-size:14px}
+.cart .ch span{font-size:12px;color:var(--mut)}
+.clist{max-height:min(46vh,420px);overflow-y:auto;padding:8px 10px}
+.ci{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:9px;transition:.2s}
+.ci:hover{background:var(--surf2)}
+.ci .n{flex:1;min-width:0}
+.ci .n b{display:block;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci .n small{color:var(--mut2);font-size:11px;font-variant-numeric:tabular-nums}
+.ci .q{font-size:12px;color:var(--gold2);background:var(--gold-dim);border-radius:6px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.ci .x{color:var(--mut2);font-size:16px;width:24px;height:24px;border-radius:6px;transition:.2s}
+.ci .x:hover{color:var(--busy);background:rgba(181,84,75,.12)}
+.sums{padding:14px 18px;border-top:1px solid var(--line);font-size:13px}
+.sums div{display:flex;justify-content:space-between;padding:4px 0;color:var(--mut)}
+.sums div.tot{color:var(--txt);font-weight:600;font-size:15.5px;border-top:1px solid var(--line);margin-top:9px;padding-top:12px}
+.sums b{font-variant-numeric:tabular-nums}
+.cfoot{padding:0 18px 18px}
+.cempty{padding:38px 20px;text-align:center;color:var(--mut2);font-size:12.5px}
+
+/* resume bar */
+.resume{display:flex;align-items:center;gap:14px;padding:13px 18px;border:1px solid rgba(214,164,68,.3);background:linear-gradient(90deg,var(--gold-dim),transparent);border-radius:12px;margin-bottom:18px;font-size:13px}
+.resume .no{width:34px;height:34px;border-radius:9px;background:var(--gold);color:#0B0C0E;display:grid;place-items:center;font-weight:700;font-size:14px;flex-shrink:0}
+.resume .t{flex:1;min-width:0}
+.resume .t b{display:block;font-size:13.5px;font-weight:600}
+.resume .t span{color:var(--mut);font-size:12px}
+
+/* ---------- confirm ---------- */
+.conf{max-width:560px;margin:0 auto;padding:30px 0 70px;text-align:center}
+.tick{width:62px;height:62px;border-radius:50%;border:1.5px solid var(--ok);display:grid;place-items:center;margin:0 auto 20px;color:var(--ok);animation:pop .6s var(--ease)}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.conf h1{margin:0 0 7px;font-size:23px;font-weight:600}
+.conf>p{margin:0 0 26px;color:var(--mut);font-size:13.5px}
+.ticket{border:1px solid var(--line);border-radius:var(--r);background:var(--surf);overflow:hidden;text-align:start}
+.tkt{padding:18px;border-bottom:1px dashed var(--line2);display:flex;align-items:center;justify-content:space-between}
+.tkt small{display:block;color:var(--mut2);font-size:11px;letter-spacing:.1em;margin-bottom:3px}
+.tkt b{font-size:17px;letter-spacing:.05em;color:var(--gold2);font-variant-numeric:tabular-nums}
+.trow{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.trow div{background:var(--surf);padding:14px 16px}
+.trow small{display:block;color:var(--mut2);font-size:10.5px;margin-bottom:3px}
+.trow b{font-size:13.5px;font-weight:600}
+.tlist{padding:16px 18px;border-top:1px solid var(--line)}
+.tlist .l{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;color:var(--mut)}
+.tlist .l b{color:var(--txt);font-weight:500}
+.tlist .l.t{border-top:1px solid var(--line);margin-top:9px;padding-top:11px;color:var(--txt);font-size:15px;font-weight:600}
+
+/* ---------- mobile ---------- */
+.sheetbg{display:none}
+@media(max-width:1020px){
+  .home{grid-template-columns:1fr;gap:26px;padding:26px 0 46px;min-height:0}
+  .homeText{max-width:none}
+  .hbrand{margin-bottom:22px}
+  .towerin{height:min(64vh,560px)}
+  .backBtn .t{display:none}
+  .planrow,.planrow.has,.menurow{grid-template-columns:1fr}
+  .picker{grid-template-columns:1fr}
+  .steps .lbl{display:none}
+  .step{padding:7px 9px}
+  .cart{position:static}
+  .panel{position:fixed;inset-inline:0;top:auto;bottom:0;z-index:80;border-radius:18px 18px 0 0;border-bottom:none;
+    max-height:64vh;overflow-y:auto;transform:translateY(102%);transition:transform .45s var(--ease);
+    box-shadow:0 -24px 60px rgba(0,0,0,.6)}
+  .panel.up{transform:none}
+  .panel .ph{aspect-ratio:2.5/1}
+  .panel .pb{padding:16px}
+  .sheetbg{display:block;position:fixed;inset:0;background:rgba(6,7,8,.6);z-index:79;opacity:0;pointer-events:none;transition:.35s}
+  .sheetbg.up{opacity:1;pointer-events:auto}
+  .grab{width:38px;height:4px;border-radius:4px;background:var(--line2);margin:9px auto 0}
+  .mobcart{position:fixed;inset-inline:0;bottom:0;z-index:70;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(11,12,14,.93);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:none}
+  .mobcart.on{display:block}
+}
+@media(min-width:1021px){
+  .grab{display:none}
+  .planrow.has .panel{animation:panelIn .5s .1s var(--ease) both}
+  @keyframes panelIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+}
+@media(max-width:640px){
+  .facts{gap:18px}
+  .facts b{font-size:17px}
+  .floorspot .lbl{font-size:11px;padding:6px 12px;top:calc(100% + 16px)}
+  .floorspot .lbl::before{height:16px}
+  .topin{height:60px;gap:10px}
+  .brand span{display:none}
+  .grid2{grid-template-columns:1fr}
+  .specs{grid-template-columns:1fr 1fr}
+  .trow{grid-template-columns:1fr}
+  .vhead{padding:22px 0 14px}
+  .stagescroll{overflow-x:auto;direction:ltr;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .stagescroll::-webkit-scrollbar{display:none}
+  .stage{width:210%;transition:width .6s var(--ease)}
+  .planmain.zoomed .stage{width:100%}
+  .draghint{display:inline;color:var(--gold2)}
+  .stagebar{position:static;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+  .stagebar::-webkit-scrollbar{display:none}
+  .planmain.zoomed .stagebar{opacity:1;pointer-events:auto}
+  /* وقتی شیت باز است، پلان زوم‌شده بالای آن دیده شود */
+  #v-plan.sheet-open .vhead,
+  #v-plan.sheet-open .stagebar,
+  #v-plan.sheet-open .legend{display:none}
+  .chip{padding:5px 10px;font-size:11px}
+  .mk button{width:28px;height:28px;font-size:11px}
+}
+.hid{display:none!important}
+</style>
+</head>
+<body class="at-home">
+
+<header class="top">
+  <div class="wrap topin">
+    <div class="brand" id="goHomeBrand">
+      <div class="logo">SL</div>
+      <div><b>SKY LOUNGE</b><span>CAFÉ &amp; RESTAURANT</span></div>
+    </div>
+    <button class="backBtn" id="goHome" title="بازگشت به صفحهٔ اول">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      <span class="t">نمای برج</span>
+    </button>
+    <nav class="steps" id="steps">
+      <button class="step on" data-go="plan"><i>۱</i><span class="lbl">انتخاب میز</span></button>
+      <span class="sep"></span>
+      <button class="step" data-go="book"><i>۲</i><span class="lbl">جزئیات رزرو</span></button>
+      <span class="sep"></span>
+      <button class="step" data-go="pick"><i>۳</i><span class="lbl">منو و سفارش</span></button>
+      <span class="sep"></span>
+      <button class="step" data-go="done"><i>۴</i><span class="lbl">تأیید</span></button>
+    </nav>
+    <button class="cartbtn" id="cartBtn" hidden>
+      <span class="n" id="cartN">۰</span>
+      <span>سبد سفارش</span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= 0. LANDING ================= -->
+<section class="view on" id="v-home">
+  <div class="wrap">
+    <div class="home" id="homeWrap">
+      <div class="homeText">
+        <div class="hbrand">
+          <div class="logo">SL</div>
+          <div><b>SKY LOUNGE</b><span>CAFÉ &amp; RESTAURANT</span></div>
+        </div>
+        <h1>میز شما، <em>بالای شهر</em></h1>
+        <p class="lead">کافه‌رستوران طبقهٔ فوقانی برج، با پنجرهٔ سراسری رو به شهر و خط کوهستان. میز را روی پلان انتخاب کنید، نمای واقعی همان نشیمن را ببینید و سفارش‌تان را پیش از رسیدن ثبت کنید.</p>
+        <ul class="facts">
+          <li><b>۱۹</b><span>میز قابل رزرو</span></li>
+          <li><b>۲</b><span>منوی کافه و رستوران</span></li>
+          <li><b>۳۶۰°</b><span>نمای شهر و کوهستان</span></li>
+        </ul>
+        <div class="cta">
+          <button class="btn g" id="enterBtn">انتخاب میز و سفارش</button>
+          <span class="hint">یا روی طبقهٔ روشن برج بزنید</span>
+        </div>
+      </div>
+      <div class="tower">
+        <div class="towerin">
+          <img src="tower.jpg" alt="برج، نمای غروب">
+          <button class="floorspot" id="floorSpot" aria-label="ورود به طبقهٔ کافه‌رستوران">
+            <span class="lbl">طبقهٔ کافه‌رستوران · انتخاب میز</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1. PLAN ================= -->
+<section class="view" id="v-plan">
+  <div class="wrap">
+    <div class="vhead">
+      <div class="kicker">گام ۱</div>
+      <h1>میز خود را انتخاب کنید</h1>
+      <p>روی شمارهٔ هر میز بزنید تا پلان روی آن زوم شود و نمای واقعی همان نشیمن را ببینید. میزهای قرمز در این بازهٔ زمانی رزرو شده‌اند.</p>
+    </div>
+    <div class="planrow">
+      <div class="planmain" id="planMain">
+        <div class="stagebar" id="zoneBar"></div>
+        <div class="stagescroll" id="stageScroll">
+        <div class="stage" id="stage">
+          <div id="pan">
+            <img src="plan.jpg" alt="پلان کافه‌رستوران">
+            <div id="dim"></div>
+            <div id="marks"></div>
+          </div>
+          <button class="zoomout" id="zoomOut">نمای کلی ←</button>
+        </div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--ok)"></i>آزاد</span>
+          <span><i style="background:var(--busy)"></i>رزرو شده</span>
+          <span><i style="background:var(--gold)"></i>انتخاب شما</span>
+          <span class="draghint">پلان را افقی بکشید</span>
+          <span id="freeCount" style="margin-inline-start:auto"></span>
+        </div>
+      </div>
+      <aside class="panel" id="panel">
+        <div class="grab"></div>
+        <div id="panelBody"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+<div class="sheetbg" id="sheetbg"></div>
+
+<!-- ================= 2. BOOK ================= -->
+<section class="view" id="v-book">
+  <div class="wrap" style="max-width:860px">
+    <div class="vhead">
+      <div class="kicker">گام ۲</div>
+      <h1>جزئیات رزرو</h1>
+      <p>زمان حضور و مشخصات خود را وارد کنید تا میز تا ۱۵ دقیقه پس از ساعت رزرو برای شما نگه داشته شود.</p>
+    </div>
+    <div class="resume" id="bookResume"></div>
+    <div class="card">
+      <div class="grid2">
+        <div class="f">
+          <label>تاریخ</label>
+          <input type="date" id="fDate">
+          <small id="fDateFa" style="display:block;color:var(--gold2);font-size:11.5px;margin-top:6px"></small>
+        </div>
+        <div class="f">
+          <label>تعداد نفرات</label>
+          <select id="fGuests"></select>
+        </div>
+      </div>
+      <div class="f">
+        <label>ساعت حضور</label>
+        <div class="pills" id="fTime"></div>
+      </div>
+      <div class="grid2">
+        <div class="f">
+          <label>نام و نام خانوادگی</label>
+          <input type="text" id="fName" placeholder="نام خود را بنویسید">
+        </div>
+        <div class="f">
+          <label>شمارهٔ تماس</label>
+          <input type="tel" id="fPhone" inputmode="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+        </div>
+      </div>
+      <div class="f" style="margin-bottom:20px">
+        <label>توضیح برای میزبان (اختیاری)</label>
+        <textarea id="fNote" placeholder="مثلاً: جشن تولد، نیاز به صندلی کودک، ترجیح میز کنار پنجره"></textarea>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn o sm" data-go="plan">تغییر میز</button>
+        <button class="btn g" id="toMenu">ادامه و مشاهدهٔ منو</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3a. MENU PICKER ================= -->
+<section class="view" id="v-pick">
+  <div class="wrap" style="max-width:1000px">
+    <div class="vhead">
+      <div class="kicker">گام ۳</div>
+      <h1>کدام منو؟</h1>
+      <p>سفارش شما به میز رزروشده ارسال می‌شود. در ادامه می‌توانید بین دو منو جابه‌جا شوید و از هر دو سفارش بگیرید.</p>
+    </div>
+    <div class="resume" id="pickResume"></div>
+    <div class="picker">
+      <button class="pick" data-menu="cafe">
+        <div class="im"><span class="tag">CAFÉ</span><img src="menu-cafe.jpg" alt="نوشیدنی سرد کافه"></div>
+        <div class="bd">
+          <h3>منوی کافه</h3>
+          <p>قهوهٔ تخصصی، دمنوش، نوشیدنی سرد و دسرهای روز. سرو در تمام ساعات کاری.</p>
+          <span class="go">دیدن منوی کافه ←</span>
+        </div>
+      </button>
+      <button class="pick" data-menu="restaurant">
+        <div class="im"><span class="tag">RESTAURANT</span><img src="menu-restaurant.jpg" alt="غذای اصلی رستوران"></div>
+        <div class="bd">
+          <h3>منوی رستوران</h3>
+          <p>پیش‌غذا، غذای اصلی و پاستا با آشپزی لحظه‌ای. سرو از ساعت ۱۲:۰۰ تا ۲۳:۰۰.</p>
+          <span class="go">دیدن منوی رستوران ←</span>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3b. MENU ================= -->
+<section class="view" id="v-menu">
+  <div class="wrap">
+    <div class="vhead">
+      <div class="kicker">گام ۳</div>
+      <h1 id="menuTitle">منو</h1>
+      <p>آیتم‌های دلخواه را به سبد اضافه کنید. تعداد هر آیتم را می‌توانید همین‌جا تغییر دهید.</p>
+    </div>
+    <div class="resume" id="menuResume"></div>
+    <div class="menurow">
+      <div>
+        <div class="tabs">
+          <button class="tab" data-menu="cafe">منوی کافه</button>
+          <button class="tab" data-menu="restaurant">منوی رستوران</button>
+        </div>
+        <div class="cats" id="cats"></div>
+        <div id="menuBody"></div>
+      </div>
+      <aside class="cart" id="cartBox"></aside>
+    </div>
+  </div>
+  <div class="mobcart" id="mobCart">
+    <button class="btn g" id="mobCartBtn"></button>
+  </div>
+</section>
+
+<!-- ================= 4. DONE ================= -->
+<section class="view" id="v-done">
+  <div class="wrap">
+    <div class="conf">
+      <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
+      <h1>سفارش شما ثبت شد</h1>
+      <p>کد رزرو را هنگام ورود به میزبان نشان دهید.</p>
+      <div class="ticket" id="ticket"></div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button class="btn o" id="again">رزرو میز جدید</button>
+        <button class="btn g" id="prt">ذخیره / چاپ رسید</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style media="print">
+  header.top,.steps,.btn,.resume{display:none!important}
+  body{background:#fff;color:#111}
+  .ticket,.trow div,.cart{background:#fff!important;border-color:#ccc!important}
+  .tkt b{color:#8a6a1e!important}
+</style>
+
+<script>
+/* =======================================================================
+   ۱) داده‌های پلان — مختصات میزها بر حسب پیکسل روی تصویر ۱۸۴۲×۸۵۴
+   ======================================================================= */
+const PLAN_W = 1842, PLAN_H = 854;
+
+const ZONES = {
+  window: { name:'ردیف پنجره',  desc:'پنجرهٔ سراسری رو به شهر و خط‌الرأس کوهستان', photo:'view-window.jpg' },
+  west:   { name:'ضلع غربی',    desc:'نشیمن‌های دونفره رو به غروب، کنار شیشهٔ سرتاسری', photo:'view-west.jpg' },
+  lounge: { name:'لانج',        desc:'مبلمان راحتی روی فرش، دورتر از مسیر رفت‌وآمد', photo:'view-lounge.jpg' },
+  south:  { name:'ضلع جنوبی',   desc:'نشیمن‌های جمع‌وجور و آرام، نزدیک لانج', photo:'view-south.jpg' },
+  bar:    { name:'کنار بار',    desc:'نشیمن دنج چسبیده به بار قهوه', photo:'view-window.jpg' }
+};
+
+const TABLES = [
+  { no:1,  x:320,  y:150, zone:'window', seats:2 },
+  { no:2,  x:495,  y:150, zone:'window', seats:2 },
+  { no:3,  x:690,  y:150, zone:'window', seats:2 },
+  { no:4,  x:840,  y:150, zone:'window', seats:2 },
+  { no:5,  x:1017, y:150, zone:'window', seats:2 },
+  { no:6,  x:1165, y:150, zone:'window', seats:2 },
+  { no:7,  x:1350, y:150, zone:'window', seats:2 },
+  { no:8,  x:1490, y:150, zone:'window', seats:2 },
+  { no:9,  x:1657, y:150, zone:'window', seats:2 },
+  { no:10, x:1757, y:240, zone:'bar',    seats:2 },
+  { no:11, x:280,  y:245, zone:'west',   seats:2 },
+  { no:12, x:265,  y:367, zone:'west',   seats:4 },
+  { no:13, x:254,  y:482, zone:'west',   seats:4 },
+  { no:14, x:240,  y:605, zone:'west',   seats:4 },
+  { no:15, x:222,  y:720, zone:'west',   seats:4 },
+  { no:16, x:500,  y:525, zone:'lounge', seats:6 },
+  { no:17, x:557,  y:627, zone:'lounge', seats:4 },
+  { no:18, x:422,  y:737, zone:'south',  seats:4 },
+  { no:19, x:559,  y:732, zone:'south',  seats:4 }
+];
+
+/* میزهای رزروشده برای نمایش وضعیت — در نسخهٔ نهایی از سرور می‌آید */
+const RESERVED = new Set([3, 8, 13, 17]);
+
+/* =======================================================================
+   ۲) منو — این بخش را با منوی واقعی جایگزین کنید
+      ساختار: id / نام / توضیح / قیمت (تومان) / tags: ['v' گیاهی، 's' پیشنهاد سرآشپز]
+   ======================================================================= */
+const MENU = {
+  cafe: {
+    title:'منوی کافه',
+    cats:[
+      { id:'hot', name:'قهوهٔ گرم', items:[
+        { id:'esp',  name:'اسپرسو',            desc:'تک‌شات، بلند ۷۰٪ عربیکا',                 price:85000 },
+        { id:'amr',  name:'آمریکانو',          desc:'دوشات اسپرسو با آب داغ',                  price:110000 },
+        { id:'cap',  name:'کاپوچینو',          desc:'اسپرسو، شیر بخارپز و فوم مخملی',          price:135000 },
+        { id:'lat',  name:'لاته',              desc:'اسپرسو با شیر گرم و لایهٔ نازک فوم',      price:140000 },
+        { id:'flw',  name:'فلت‌وایت',           desc:'دوشات ریسترتو با شیر میکروفوم',           price:145000, tags:['s'] },
+        { id:'moc',  name:'موکا',              desc:'اسپرسو، شکلات تلخ و شیر',                 price:155000 }
+      ]},
+      { id:'cold', name:'نوشیدنی سرد', items:[
+        { id:'iam',  name:'آیس آمریکانو',      desc:'اسپرسو روی یخ و آب سرد',                  price:130000 },
+        { id:'ilt',  name:'آیس لاته',          desc:'اسپرسو، شیر سرد و یخ',                    price:160000 },
+        { id:'frp',  name:'فراپه کارامل',      desc:'قهوه، شیر و کارامل بلندشده با یخ',        price:185000 },
+        { id:'lmn',  name:'لیموناد نعنا',      desc:'آب‌لیموی تازه، نعنا و سودا',              price:150000, tags:['v'] }
+      ]},
+      { id:'tea', name:'چای و دمنوش', items:[
+        { id:'tea1', name:'چای ایرانی',        desc:'قوری دونفره با نبات',                     price:65000 },
+        { id:'tea2', name:'دمنوش به و دارچین', desc:'به، دارچین و عسل طبیعی',                  price:95000, tags:['v'] },
+        { id:'mch',  name:'ماچا لاته',         desc:'ماچای ژاپنی با شیر گرم',                  price:165000, tags:['v'] }
+      ]},
+      { id:'des', name:'کیک و دسر', items:[
+        { id:'chc',  name:'چیزکیک نیویورکی',   desc:'با سس توت‌فرنگی تازه',                    price:185000 },
+        { id:'trt',  name:'تارت شکلات تلخ',    desc:'شکلات ۷۰٪ با مغز گردو',                   price:175000, tags:['s'] },
+        { id:'brl',  name:'کرم بروله',         desc:'وانیل بوربن با رویهٔ کاراملی',            price:165000 }
+      ]}
+    ]
+  },
+  restaurant: {
+    title:'منوی رستوران',
+    cats:[
+      { id:'app', name:'پیش‌غذا', items:[
+        { id:'sup',  name:'سوپ جو خامه‌ای',     desc:'با قارچ و جعفری تازه',                    price:140000 },
+        { id:'csl',  name:'سالاد سزار',         desc:'کاهو رومن، مرغ گریل، نان برشته و پارمزان', price:265000 },
+        { id:'brs',  name:'بروسکتا',            desc:'نان دست‌ساز، گوجهٔ کنفیت و ریحان',        price:195000, tags:['v'] }
+      ]},
+      { id:'main', name:'غذای اصلی', items:[
+        { id:'stk',  name:'استیک راستهٔ گوساله', desc:'۳۰۰ گرم، سس قارچ و سیب‌زمینی تنوری',      price:1180000, tags:['s'] },
+        { id:'sol',  name:'چلوکباب سلطانی',      desc:'برگ و کوبیدهٔ مخلوط با برنج ایرانی',      price:980000 },
+        { id:'fsh',  name:'قزل‌آلای شکم‌پر',     desc:'سبزیجات معطر، لیمو و کرهٔ مرکبات',        price:790000 },
+        { id:'chk',  name:'فیلهٔ مرغ سوخاری',    desc:'با سس هالاپینو و سالاد کلم',             price:620000 },
+        { id:'rst',  name:'ریزوتو قارچ',         desc:'برنج آربوریو، قارچ پورتوبلو و ترافل',    price:540000, tags:['v'] }
+      ]},
+      { id:'pas', name:'پاستا', items:[
+        { id:'alf',  name:'آلفردو مرغ',          desc:'فتوچینی با سس خامه و پارمزان',           price:580000 },
+        { id:'pes',  name:'پستو',                desc:'پنه با سس ریحان و مغز کاج',              price:520000, tags:['v'] }
+      ]},
+      { id:'drk', name:'نوشیدنی', items:[
+        { id:'wtr',  name:'آب معدنی',            desc:'بطری شیشه‌ای ۵۰۰ میلی‌لیتر',             price:45000 },
+        { id:'moj',  name:'موهیتو',              desc:'نعنا، لایم و سودا',                      price:210000, tags:['v'] },
+        { id:'dgh',  name:'دوغ سنتی',            desc:'گازدار با نعنای کوهی',                   price:95000 }
+      ]}
+    ]
+  }
+};
+
+const SERVICE_RATE = 0.10;   // حق سرویس
+const TAX_RATE     = 0.09;   // مالیات بر ارزش افزوده
+
+/* =======================================================================
+   ۳) ابزارها
+   ======================================================================= */
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const fa = n => String(n).replace(/\d/g, d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const money = n => n.toLocaleString('fa-IR').replace(/\u066C/g,'٬');
+const tbl = no => TABLES.find(t=>t.no===no);
+
+const S = {
+  table:null, zone:'all',
+  date:'', time:'', guests:2, name:'', phone:'', note:'',
+  menu:'cafe', cart:{}, order:null
+};
+
+function save(){ try{ localStorage.setItem('sl_booking_v1', JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    const r = localStorage.getItem('sl_booking_v1');
+    if(r) Object.assign(S, JSON.parse(r));
+  }catch(e){}
+}
+
+/* =======================================================================
+   ۴) پلان و زوم
+   ======================================================================= */
+const stage = $('#stage'), pan = $('#pan'), marks = $('#marks'), planMain = $('#planMain');
+let SCALE = 1;
+
+function buildZoneBar(){
+  const bar = $('#zoneBar');
+  const list = [['all','همه']].concat(Object.keys(ZONES).map(k=>[k,ZONES[k].name]));
+  bar.innerHTML = list.map(([k,n])=>
+    `<button class="chip${S.zone===k?' on':''}" data-zone="${k}">${n}</button>`).join('');
+  $$('.chip',bar).forEach(b=>b.onclick=()=>{ S.zone=b.dataset.zone; buildZoneBar(); paintMarks(); });
+}
+
+function buildMarks(){
+  marks.innerHTML = TABLES.map(t=>`
+    <div class="mk" id="mk${t.no}" style="left:${(t.x/PLAN_W*100).toFixed(3)}%;top:${(t.y/PLAN_H*100).toFixed(3)}%">
+      <button data-no="${t.no}" title="میز ${t.no}">${fa(t.no)}</button>
+    </div>`).join('');
+  $$('#marks button').forEach(b=>{
+    b.onclick = e => { e.stopPropagation(); select(+b.dataset.no); };
+  });
+  paintMarks();
+}
+
+function paintMarks(){
+  TABLES.forEach(t=>{
+    const el = $('#mk'+t.no);
+    el.className = 'mk';
+    if(RESERVED.has(t.no)) el.classList.add('busy');
+    if(S.table===t.no) el.classList.add('sel');
+    else if(S.table) el.classList.add('ghost');
+    if(S.zone!=='all' && t.zone!==S.zone) el.classList.add('hide');
+    const lift = (SCALE>1 && S.table===t.no) ? ' translateY(-30px)' : '';
+    el.style.transform = `translate(-50%,-50%) scale(${(1/SCALE).toFixed(4)})${lift}`;
+  });
+  const free = TABLES.filter(t=>!RESERVED.has(t.no)).length;
+  $('#freeCount').textContent = `${fa(free)} میز آزاد از ${fa(TABLES.length)} میز`;
+}
+
+function zoomTo(t){
+  const s = innerWidth < 700 ? 2.8 : 3.3;
+  // درصدی حساب می‌شود تا با تغییر عرض استیج هم درست بماند
+  let tx = Math.min(0, Math.max(1-s, 0.5 - (t.x/PLAN_W)*s));
+  let ty = Math.min(0, Math.max(1-s, 0.5 - (t.y/PLAN_H)*s));
+  SCALE = s;
+  pan.style.transform = `translate(${(tx*100).toFixed(4)}%,${(ty*100).toFixed(4)}%) scale(${s})`;
+  stage.classList.add('zoomed'); planMain.classList.add('zoomed');
+  paintMarks();
+}
+
+function resetZoom(){
+  SCALE = 1;
+  pan.style.transform = 'none';
+  stage.classList.remove('zoomed'); planMain.classList.remove('zoomed');
+  paintMarks();
+}
+
+$('#zoomOut').onclick = e => { e.stopPropagation(); S.table=null; resetZoom(); renderPanel(); closeSheet(); save(); };
+stage.onclick = () => { if(stage.classList.contains('zoomed')){ S.table=null; resetZoom(); renderPanel(); closeSheet(); save(); } };
+addEventListener('resize', ()=>{ if(S.table) zoomTo(tbl(S.table)); });
+
+function select(no){
+  if(RESERVED.has(no)) return;
+  S.table = no; save();
+  zoomTo(tbl(no));
+  renderPanel();
+  if(innerWidth<=1020) openSheet();
+}
+
+/* ---- پنل جزئیات میز ---- */
+function renderPanel(){
+  const body = $('#panelBody'), row = $('.planrow');
+  if(!S.table){ row.classList.remove('has'); body.innerHTML = ''; return; }
+  row.classList.add('has');
+  const t = tbl(S.table), z = ZONES[t.zone];
+  body.innerHTML = `
+    <div class="ph">
+      <img src="${z.photo}" alt="نمای میز ${t.no}">
+      <div class="phno"><b>${fa(t.no)}</b><span>TABLE</span></div>
+    </div>
+    <div class="pb">
+      <h3>میز شمارهٔ ${fa(t.no)} · ${z.name}</h3>
+      <p class="sub">${z.desc}</p>
+      <div class="specs">
+        <div><small>ظرفیت</small><b>${fa(t.seats)} نفر</b></div>
+        <div><small>نوع نشیمن</small><b>${t.zone==='lounge'?'مبل راحتی':'نیمکت چرم'}</b></div>
+        <div><small>موقعیت</small><b>${z.name}</b></div>
+        <div><small>وضعیت</small><span class="badge ok">آزاد</span></div>
+      </div>
+      <button class="btn g" id="bookBtn">رزرو این میز</button>
+    </div>`;
+  $('#bookBtn').onclick = ()=>{ go('book'); closeSheet(); };
+}
+
+/* ---- بوتم‌شیت موبایل ---- */
+const sheetbg = $('#sheetbg');
+function openSheet(){
+  $('#v-plan').classList.add('sheet-open');
+  $('#panel').classList.add('up'); sheetbg.classList.add('up');
+  scrollTo({ top:0, behavior:'smooth' });
+}
+function closeSheet(){
+  $('#v-plan').classList.remove('sheet-open');
+  $('#panel').classList.remove('up'); sheetbg.classList.remove('up');
+}
+sheetbg.onclick = closeSheet;
+
+/* =======================================================================
+   ۵) ناوبری بین مراحل
+   ======================================================================= */
+const STEPOF = { home:-1, plan:0, book:1, pick:2, menu:2, done:3 };
+let CUR = 'home';
+
+function go(v){
+  if(v==='book' && !S.table) v='plan';
+  CUR = v;
+  document.body.classList.toggle('at-home', v==='home');
+  $$('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
+  $$('#steps .step').forEach((b,i)=>{
+    b.classList.toggle('on', i===STEPOF[v]);
+    b.classList.toggle('done', i<STEPOF[v]);
+  });
+  $('#cartBtn').hidden = !(v==='menu' || v==='pick') || cartCount()===0;
+  if(v==='plan' && S.table) setTimeout(()=>zoomTo(tbl(S.table)), 60);
+  if(v==='book') renderBook();
+  if(v==='pick') renderResume('#pickResume');
+  if(v==='menu'){ renderResume('#menuResume'); renderMenu(); renderCart(); }
+  scrollTo({top:0,behavior:'smooth'});
+  save();
+}
+$$('#steps .step').forEach(b=>b.onclick=()=>{
+  const want = b.dataset.go;
+  if(want==='done' && !S.order) return;
+  if(want==='pick' && !S.table) return go('plan');
+  go(want==='pick' && S.menu && cartCount()>0 ? 'menu' : want);
+});
+$$('[data-go]').forEach(b=>{ if(!b.closest('#steps')) b.onclick=()=>go(b.dataset.go); });
+
+/* ---- نوار خلاصهٔ رزرو ---- */
+function faDate(iso){
+  if(!iso) return '—';
+  try{ return new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(iso)); }
+  catch(e){ return iso; }
+}
+function renderResume(sel){
+  const t = tbl(S.table); if(!t) return;
+  $(sel).innerHTML = `
+    <div class="no">${fa(t.no)}</div>
+    <div class="t"><b>میز ${fa(t.no)} · ${ZONES[t.zone].name}</b>
+      <span>${faDate(S.date)} · ساعت ${fa(S.time||'—')} · ${fa(S.guests)} نفر</span></div>
+    <button class="btn o sm" onclick="go('plan')">تغییر</button>`;
+}
+
+/* =======================================================================
+   ۶) فرم رزرو
+   ======================================================================= */
+function renderBook(){
+  renderResume('#bookResume');
+  const t = tbl(S.table);
+  const d = $('#fDate');
+  if(!S.date){ const n=new Date(); S.date = n.toISOString().slice(0,10); }
+  d.value = S.date; d.min = new Date().toISOString().slice(0,10);
+  const hint=()=>{ $('#fDateFa').textContent = faDate(S.date); };
+  hint();
+  d.onchange = ()=>{ S.date=d.value; hint(); renderResume('#bookResume'); save(); };
+
+  const g = $('#fGuests');
+  g.innerHTML = Array.from({length:t.seats},(_,i)=>
+    `<option value="${i+1}"${S.guests===i+1?' selected':''}>${fa(i+1)} نفر</option>`).join('');
+  if(S.guests>t.seats){ S.guests=t.seats; g.value=t.seats; }
+  g.onchange = ()=>{ S.guests=+g.value; renderResume('#bookResume'); save(); };
+
+  const times=[]; for(let h=10;h<=23;h++) times.push(`${String(h).padStart(2,'0')}:00`);
+  $('#fTime').innerHTML = times.map(x=>
+    `<button class="pill${S.time===x?' on':''}" data-t="${x}">${fa(x)}</button>`).join('');
+  $$('#fTime .pill').forEach(b=>b.onclick=()=>{
+    S.time=b.dataset.t;
+    $$('#fTime .pill').forEach(p=>p.classList.toggle('on',p===b));
+    renderResume('#bookResume'); check(); save();
+  });
+
+  ['Name','Phone','Note'].forEach(k=>{
+    const el=$('#f'+k), key=k.toLowerCase();
+    el.value = S[key]||'';
+    el.oninput = ()=>{ S[key]=el.value; check(); save(); };
+  });
+
+  function check(){ $('#toMenu').disabled = !(S.time && S.name.trim().length>1 && S.phone.trim().length>6); }
+  check();
+  $('#toMenu').onclick = ()=>go('pick');
+}
+
+/* =======================================================================
+   ۷) منو و سبد سفارش
+   ======================================================================= */
+$$('.pick').forEach(b=>b.onclick=()=>{ S.menu=b.dataset.menu; go('menu'); });
+
+function renderMenu(){
+  const m = MENU[S.menu];
+  $('#menuTitle').textContent = m.title;
+  $$('.tabs .tab').forEach(t=>t.classList.toggle('on', t.dataset.menu===S.menu));
+  $('#cats').innerHTML = m.cats.map((c,i)=>
+    `<button class="cat${i===0?' on':''}" data-c="${c.id}">${c.name}</button>`).join('');
+  $$('#cats .cat').forEach(b=>b.onclick=()=>{
+    $$('#cats .cat').forEach(x=>x.classList.toggle('on',x===b));
+    const el=$('#sec-'+b.dataset.c);
+    if(el) scrollTo({top:el.getBoundingClientRect().top+scrollY-92,behavior:'smooth'});
+  });
+
+  $('#menuBody').innerHTML = m.cats.map(c=>`
+    <section id="sec-${c.id}">
+      <div class="secth"><h3>${c.name}</h3><div class="ln"></div></div>
+      <div class="items">${c.items.map(it=>itemHTML(it)).join('')}</div>
+    </section>`).join('');
+  bindItems();
+}
+
+function itemHTML(it){
+  const key = S.menu+':'+it.id, q = S.cart[key]?.qty || 0;
+  const tags = (it.tags||[]).map(t=>
+    t==='v' ? '<span class="tg v">گیاهی</span>' : '<span class="tg s">پیشنهاد سرآشپز</span>').join('');
+  return `<div class="item${q?' in':''}" data-k="${key}">
+    <div class="tx"><h4>${it.name}</h4><p>${it.desc}</p>${tags?`<div class="tags">${tags}</div>`:''}</div>
+    <div class="pr">${money(it.price)}<small>تومان</small></div>
+    ${ q
+      ? `<div class="qty"><button data-a="+">+</button><b>${fa(q)}</b><button data-a="-">−</button></div>`
+      : `<button class="add" data-a="+">+</button>` }
+  </div>`;
+}
+
+function bindItems(){
+  $$('#menuBody .item').forEach(el=>{
+    $$('[data-a]',el).forEach(b=>b.onclick=()=>{
+      bump(el.dataset.k, b.dataset.a==='+'?1:-1);
+      el.outerHTML = itemHTML(findItem(el.dataset.k));
+      bindItems(); renderCart();
+    });
+  });
+}
+
+function findItem(key){
+  const [mk,id]=key.split(':');
+  for(const c of MENU[mk].cats){ const f=c.items.find(i=>i.id===id); if(f) return f; }
+}
+
+function bump(key, d){
+  const [mk,id]=key.split(':'), it=findItem(key);
+  const cur = S.cart[key]?.qty || 0, next = Math.max(0, Math.min(20, cur+d));
+  if(next===0) delete S.cart[key];
+  else S.cart[key] = { id, menu:mk, name:it.name, price:it.price, qty:next };
+  save();
+}
+
+const cartCount = ()=>Object.values(S.cart).reduce((a,b)=>a+b.qty,0);
+const subTotal  = ()=>Object.values(S.cart).reduce((a,b)=>a+b.qty*b.price,0);
+
+function renderCart(){
+  const n = cartCount(), sub = subTotal();
+  const srv = Math.round(sub*SERVICE_RATE), tax = Math.round((sub+srv)*TAX_RATE), tot = sub+srv+tax;
+  $('#cartN').textContent = fa(n);
+  $('#cartBtn').hidden = n===0 || CUR==='done';
+  $('#mobCart').classList.toggle('on', n>0 && CUR==='menu' && innerWidth<=1020);
+  $('#mobCartBtn').textContent = `ثبت سفارش · ${money(tot)} تومان`;
+  $('#mobCartBtn').onclick = submit;
+
+  const box = $('#cartBox');
+  if(!n){
+    box.innerHTML = `<div class="ch"><b>سبد سفارش</b><span>خالی</span></div>
+      <div class="cempty">هنوز آیتمی اضافه نشده.<br>می‌توانید از هر دو منو سفارش بگیرید.</div>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="ch"><b>سبد سفارش</b><span>${fa(n)} آیتم</span></div>
+    <div class="clist">${Object.entries(S.cart).map(([k,i])=>`
+      <div class="ci">
+        <span class="q">${fa(i.qty)}×</span>
+        <div class="n"><b>${i.name}</b><small>${money(i.qty*i.price)} تومان</small></div>
+        <button class="x" data-del="${k}">×</button>
+      </div>`).join('')}</div>
+    <div class="sums">
+      <div><span>جمع آیتم‌ها</span><b>${money(sub)}</b></div>
+      <div><span>حق سرویس (${fa(10)}٪)</span><b>${money(srv)}</b></div>
+      <div><span>مالیات بر ارزش افزوده (${fa(9)}٪)</span><b>${money(tax)}</b></div>
+      <div class="tot"><span>مبلغ قابل پرداخت</span><b>${money(tot)} تومان</b></div>
+    </div>
+    <div class="cfoot"><button class="btn g" id="submitBtn">ثبت نهایی سفارش</button></div>`;
+  $$('[data-del]',box).forEach(b=>b.onclick=()=>{
+    delete S.cart[b.dataset.del]; save(); renderMenu(); renderCart();
+  });
+  $('#submitBtn').onclick = submit;
+}
+
+$$('.tabs .tab').forEach(t=>t.onclick=()=>{ S.menu=t.dataset.menu; save(); renderMenu(); });
+$('#cartBtn').onclick = ()=>{
+  if(CUR!=='menu') return go('menu');
+  const b=$('#cartBox'); scrollTo({top:b.getBoundingClientRect().top+scrollY-92,behavior:'smooth'});
+};
+
+/* =======================================================================
+   ۸) ثبت سفارش
+   ======================================================================= */
+function submit(){
+  if(!cartCount()) return;
+  const sub=subTotal(), srv=Math.round(sub*SERVICE_RATE), tax=Math.round((sub+srv)*TAX_RATE);
+  S.order = {
+    code:'SL-'+String(S.table).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000),
+    items:Object.values(S.cart), sub, srv, tax, tot:sub+srv+tax,
+    at:new Date().toISOString()
+  };
+  save(); renderTicket(); go('done');
+  $('#cartBtn').hidden = true;
+  $('#mobCart').classList.remove('on');
+}
+
+function renderTicket(){
+  const o=S.order, t=tbl(S.table);
+  $('#ticket').innerHTML = `
+    <div class="tkt">
+      <div><small>کد رزرو</small><b>${o.code}</b></div>
+      <div style="text-align:end"><small>میز</small><b>${fa(t.no)}</b></div>
+    </div>
+    <div class="trow">
+      <div><small>تاریخ</small><b>${faDate(S.date)}</b></div>
+      <div><small>ساعت</small><b>${fa(S.time)}</b></div>
+      <div><small>نفرات</small><b>${fa(S.guests)} نفر</b></div>
+    </div>
+    <div class="trow">
+      <div><small>به نام</small><b>${S.name||'—'}</b></div>
+      <div><small>تماس</small><b>${fa(S.phone||'—')}</b></div>
+      <div><small>موقعیت</small><b>${ZONES[t.zone].name}</b></div>
+    </div>
+    <div class="tlist">
+      ${o.items.map(i=>`<div class="l"><b>${fa(i.qty)}× ${i.name}</b><span>${money(i.qty*i.price)}</span></div>`).join('')}
+      <div class="l"><span>حق سرویس و مالیات</span><b>${money(o.srv+o.tax)}</b></div>
+      <div class="l t"><span>مبلغ قابل پرداخت</span><span>${money(o.tot)} تومان</span></div>
+      ${S.note?`<div class="l" style="margin-top:8px"><span>یادداشت</span><b>${S.note}</b></div>`:''}
+    </div>`;
+}
+
+/* ---- ورود از لندینگ به پلان ---- */
+let flying = false;
+function enterPlan(){
+  if(flying) return; flying = true;
+  const h = $('#homeWrap');
+  h.classList.add('fly');
+  setTimeout(()=>{ go('plan'); h.classList.remove('fly'); flying = false; }, 640);
+}
+$('#floorSpot').onclick = enterPlan;
+$('#enterBtn').onclick  = enterPlan;
+$('#goHome').onclick = ()=>go('home');
+$('#goHomeBrand').onclick = ()=>go('home');
+
+$('#again').onclick = ()=>{
+  Object.assign(S,{table:null,time:'',cart:{},order:null,note:''});
+  save(); resetZoom(); paintMarks(); renderPanel(); go('plan');
+};
+$('#prt').onclick = ()=>print();
+
+/* =======================================================================
+   ۹) راه‌اندازی
+   ======================================================================= */
+load();
+buildZoneBar(); buildMarks(); renderPanel(); renderCart();
+if(S.order){ renderTicket(); go('done'); } else { go('home'); }
+</script>
+</body>
+</html>
