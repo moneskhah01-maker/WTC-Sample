@@ -133,6 +133,31 @@ body.at-home header.top{display:none}
 .lightbox figcaption{display:flex;align-items:flex-end;gap:16px;padding:16px 4px 0}
 .lightbox figcaption b{display:block;font-size:16px;font-weight:600}
 .lightbox figcaption span{display:block;color:var(--mut);font-size:12.5px;margin-top:3px}
+.lbstage{position:relative;line-height:0}
+.lightbox img{transition:opacity .28s var(--ease)}
+.lbdot{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.14);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:grid;place-items:center;
+  cursor:pointer;z-index:3;animation:shine 2.4s infinite;transition:transform .25s var(--ease),background .25s,border-color .25s}
+@keyframes shine{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.4),0 0 20px rgba(255,214,140,.4)}
+  50%{box-shadow:0 0 0 13px rgba(255,255,255,0),0 0 42px rgba(255,214,140,.8)}
+}
+.lbdot::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.95);transition:.25s}
+.lbdot:hover{background:var(--gold);border-color:var(--gold);transform:translate(-50%,-50%) scale(1.14)}
+.lbdot:hover::before{background:#0B0C0E;box-shadow:none}
+.lbdot .lbl{position:absolute;top:calc(100% + 13px);left:50%;transform:translateX(-50%) translateY(5px);
+  white-space:nowrap;padding:7px 14px;border-radius:999px;background:rgba(11,12,14,.9);
+  border:1px solid rgba(242,206,130,.42);color:var(--gold2);font-size:11.5px;line-height:1.6;
+  opacity:0;pointer-events:none;transition:.25s var(--ease)}
+.lbdot:hover .lbl,.lbdot:focus-visible .lbl{opacity:1;transform:translateX(-50%)}
+.lbback{position:absolute;top:14px;inset-inline-start:14px;z-index:3;display:none;align-items:center;gap:7px;
+  padding:8px 14px;border-radius:999px;background:rgba(11,12,14,.8);border:1px solid var(--line2);
+  backdrop-filter:blur(10px);font-size:12px;color:var(--txt);line-height:1.6;transition:.22s}
+.lbback:hover{border-color:var(--gold);color:var(--gold)}
+.lightbox.lobby .lbdot{display:none}
+.lightbox.lobby .lbback{display:flex}
+.lbstep{margin-inline-start:auto;font-size:11.5px;color:var(--mut2);white-space:nowrap}
 .lbClose{position:absolute;top:clamp(14px,3vw,28px);inset-inline-end:clamp(14px,3vw,28px);
   width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);color:var(--txt);
   display:grid;place-items:center;font-size:21px;line-height:1;background:rgba(11,12,14,.6);transition:.22s}
@@ -635,12 +660,22 @@ body.at-home header.top{display:none}
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <button class="lbClose" id="lbClose" aria-label="بستن">×</button>
   <figure>
-    <img src="entrance.jpg" alt="ورودی اصلی و لابی برج">
+    <div class="lbstage">
+      <img id="lbImg" src="entrance.jpg" alt="ورودی اصلی برج">
+      <button class="lbdot" id="toLobby" style="left:52.25%;top:59.65%" aria-label="ورود به لابی">
+        <span class="lbl">ورود به لابی</span>
+      </button>
+      <button class="lbback" id="toEnt">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        بازگشت به ورودی
+      </button>
+    </div>
     <figcaption>
       <div>
-        <b>ورودی اصلی و لابی</b>
-        <span>پذیرش شبانه‌روزی، دسترسی مستقیم به آسانسورهای طبقهٔ کافه‌رستوران</span>
+        <b id="lbTitle">ورودی اصلی</b>
+        <span id="lbDesc">از پلازا تا درِ شیشه‌ای لابی. روی نشانهٔ روی در بزنید تا وارد شوید.</span>
       </div>
+      <span class="lbstep" id="lbStep">۱ از ۲</span>
     </figcaption>
   </figure>
 </div>
@@ -1145,9 +1180,39 @@ function enterPlan(){
 }
 /* ---- لایت‌باکس ورودی برج ---- */
 const lb = $('#lightbox');
-function openLB(){ lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+const LBV = {
+  ent:   { src:'entrance.jpg', alt:'ورودی اصلی برج',
+           title:'ورودی اصلی',
+           desc:'از پلازا تا درِ شیشه‌ای لابی. روی نشانهٔ روی در بزنید تا وارد شوید.', step:'۱ از ۲' },
+  lobby: { src:'lobby.jpg', alt:'لابی اصلی برج',
+           title:'لابی اصلی',
+           desc:'سقف قاب‌بندی‌شده با لوسترهای کریستال و دسترسی مستقیم به آسانسورها', step:'۲ از ۲' }
+};
+let lbView = 'ent';
+function paintLB(v){
+  const d = LBV[v], img = $('#lbImg');
+  img.src = d.src; img.alt = d.alt;
+  $('#lbTitle').textContent = d.title;
+  $('#lbDesc').textContent  = d.desc;
+  $('#lbStep').textContent  = d.step;
+  lb.classList.toggle('lobby', v === 'lobby');
+  lbView = v;
+}
+function setLBView(v){
+  if(v === lbView) return;
+  const img = $('#lbImg');
+  img.style.opacity = 0;
+  setTimeout(()=>{ paintLB(v); img.style.opacity = 1; }, 260);
+}
+function openLB(){
+  if(lbView !== 'ent'){ $('#lbImg').style.opacity = 1; paintLB('ent'); }
+  new Image().src = LBV.lobby.src;
+  lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+}
 function closeLB(){ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
 $('#lbClose').onclick = closeLB;
+$('#toLobby').onclick = e => { e.stopPropagation(); setLBView('lobby'); };
+$('#toEnt').onclick   = e => { e.stopPropagation(); setLBView('ent'); };
 
 /* ---- واحدهای روی برج: دایره، خط راهنما و کارت توضیح ---- */
 const ACT = { floor: enterPlan, ent: openLB };
