@@ -38,7 +38,7 @@ header.top{
 }
 .topin{display:flex;align-items:center;gap:18px;height:68px}
 .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
-.brand .logo{width:36px;height:36px;border-radius:9px;display:block;object-fit:cover;border:1px solid rgba(255,255,255,.18)}
+.brand .logo{height:30px;width:auto;display:block;object-fit:contain}
 .brand b{font-size:14.5px;font-weight:600;letter-spacing:.01em;display:block;line-height:1.3}
 .brand span{font-size:11px;color:var(--mut2);letter-spacing:.14em;display:block;line-height:1.3}
 
@@ -58,18 +58,16 @@ header.top{
 body.at-home header.top{display:none}
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;
   background:linear-gradient(90deg,#10141d,#0b0e14)}
-.heroImg{position:absolute;top:0;height:100%;aspect-ratio:3600/1333;left:28%;z-index:1;
-  transform:translateX(-23.9%);transform-origin:23.9% 32%;
-  background:url(hero-bg.jpg) center/100% 100% no-repeat;
+.heroImg{position:absolute;top:0;height:100%;aspect-ratio:2055/765;left:26%;z-index:1;
+  transform:translateX(-24.6%);transform-origin:24.6% 32.3%;
+  background:url(hero2.jpg) center/100% 100% no-repeat;
   transition:transform .85s var(--ease),opacity .6s var(--ease)}
-.clouds{position:absolute;top:0;left:0;right:0;height:60%;pointer-events:none;z-index:1;
-  background-repeat:repeat-x;background-size:auto 100%;
-  -webkit-mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.3) 13%,rgba(0,0,0,.32) 40%,#000 58%);
-  mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.3) 13%,rgba(0,0,0,.32) 40%,#000 58%)}
-.clouds.c1{background-image:url(clouds1.webp);opacity:.9;animation:drift1 110s linear infinite}
-.clouds.c2{background-image:url(clouds2.webp);opacity:.72;height:48%;animation:drift2 180s linear infinite}
-@keyframes drift1{from{background-position-x:0}to{background-position-x:-1800px}}
-@keyframes drift2{from{background-position-x:0}to{background-position-x:1800px}}
+.clouds{position:absolute;top:0;left:0;right:0;height:52.29%;pointer-events:none;z-index:1;
+  background:url(sky.webp) repeat-x;background-size:200% 100%;
+  animation:drift 150s linear infinite;
+  -webkit-mask-image:linear-gradient(to right,#000 15.8%,rgba(0,0,0,0) 18.7%,rgba(0,0,0,0) 29.9%,#000 32.9%);
+  mask-image:linear-gradient(to right,#000 15.8%,rgba(0,0,0,0) 18.7%,rgba(0,0,0,0) 29.9%,#000 32.9%)}
+@keyframes drift{from{background-position-x:0%}to{background-position-x:200%}}
 .heroIn{position:relative;z-index:6;display:flex;justify-content:flex-start;width:100%;padding-block:40px;pointer-events:none}
 .homeText{pointer-events:auto}
 .homeText{width:min(47%,560px);padding:32px 30px 30px;border-radius:20px;
@@ -77,11 +75,10 @@ body.at-home header.top{display:none}
   backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);
   box-shadow:0 28px 72px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.13);
   transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.hbrand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.hbrand img{width:48px;height:48px;border-radius:10px;display:block;object-fit:cover;
-  border:1px solid rgba(255,255,255,.2)}
-.hbrand b{display:block;font-size:15px;font-weight:600;line-height:1.55;color:#fff}
-.hbrand span{display:block;font-size:10px;color:var(--gold2);letter-spacing:.13em;line-height:1.55}
+.hbrand{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:26px}
+.hbrand img{width:clamp(136px,14vw,178px);height:auto;display:block;
+  filter:drop-shadow(0 6px 22px rgba(0,0,0,.55))}
+.hbrand span{display:block;font-size:10.5px;color:var(--gold2);letter-spacing:.13em;line-height:1.55}
 .homeText h1{font-size:clamp(27px,3.3vw,45px);line-height:1.3;margin:0 0 14px;font-weight:600;
   letter-spacing:-.02em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.45)}
 .homeText h1 em{font-style:normal;color:var(--gold2)}
@@ -128,14 +125,14 @@ body.at-home header.top{display:none}
 .ucard:hover .go{color:var(--gold2)}
 
 .hero.fly .homeText{opacity:0;transform:translateY(-16px)}
-.hero.fly .heroImg{transform:translateX(-23.9%) scale(3.8);opacity:0}
+.hero.fly .heroImg{transform:translateX(-24.6%) scale(3.8);opacity:0}
 .hero.fly .udot,.hero.fly .units,.hero.fly .ucard,.hero.fly .clouds{opacity:0;transition:opacity .3s}
 
 .backBtn{display:flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line2);border-radius:999px;
   font-size:12.5px;color:var(--mut);transition:.22s;flex-shrink:0}
 .backBtn:hover{border-color:var(--gold);color:var(--gold)}
 .brand{cursor:pointer}
-.brand:hover .logo{background:var(--gold-dim)}
+.brand:hover .logo{opacity:.86}
 
 
 /* ---------- lightbox ---------- */
@@ -487,7 +484,7 @@ body.at-home header.top{display:none}
     background-image:url(tower.jpg);border-radius:18px;
     box-shadow:inset 0 -70px 70px -55px rgba(11,12,14,.6),inset 0 0 0 1px rgba(255,255,255,.07)}
   .hero.fly .heroImg{transform:scale(3.8)}
-  .clouds{display:none}
+  .clouds,.u-wide{display:none}
   .hbrand{margin-bottom:22px}
   .homeText h1{text-shadow:none}
   .homeText .lead{color:var(--mut)}
@@ -519,12 +516,18 @@ body.at-home header.top{display:none}
     background:rgba(11,12,14,.93);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:none}
   .mobcart.on{display:block}
 }
+@media(min-width:1021px) and (max-width:1365px){
+  #heroImg .uc-floor{width:clamp(126px,9.2%,168px)}
+  #heroImg .uc-ent{width:clamp(126px,9.2%,168px)}
+  .ucard p{font-size:10.5px;line-height:1.7}
+}
 @media(min-width:1021px){
   .grab{display:none}
   .ucard{left:auto;right:auto;bottom:auto;transform:translateY(-50%) scale(.94)}
   .ucard.on{transform:translateY(-50%) scale(1)}
-  .uc-floor{right:82.72%;top:32.03%;width:clamp(150px,13%,212px);transform-origin:center right}
-  .uc-ent{left:29.2%;top:88.37%;width:clamp(148px,12%,200px);transform-origin:center left}
+  .u-narrow{display:none}
+  .uc-floor{right:81.12%;top:32.29%;width:clamp(138px,12%,206px);transform-origin:center right}
+  .uc-ent{left:32.1%;top:88.63%;width:clamp(148px,12%,200px);transform-origin:center left}
   .planrow.has .panel{animation:panelIn .5s .1s var(--ease) both}
   @keyframes panelIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
 }
@@ -537,7 +540,7 @@ body.at-home header.top{display:none}
   .topin{height:60px;gap:8px}
   .brand span{display:none}
   .brand b{font-size:12px}
-  .brand .logo{width:30px;height:30px}
+  .brand .logo{height:25px}
   .sep{display:none}
   .steps{gap:2px}
   .step{padding:6px 7px}
@@ -571,7 +574,7 @@ body.at-home header.top{display:none}
 <header class="top">
   <div class="wrap topin">
     <div class="brand" id="goHomeBrand">
-      <img class="logo" src="logo.webp" alt="مرکز تجارت جهانی تبریز">
+      <img class="logo" src="mark.webp" alt="مرکز تجارت جهانی تبریز">
       <div><b>مرکز تجارت جهانی تبریز</b><span>WTC TABRIZ</span></div>
     </div>
     <button class="backBtn" id="goHome" title="بازگشت به صفحهٔ اول">
@@ -600,7 +603,17 @@ body.at-home header.top{display:none}
     <div class="heroImg" id="heroImg">
       <div class="clouds c2"></div>
       <div class="clouds c1"></div>
-      <svg class="units" id="unitsSvg" viewBox="0 0 3600 1333" preserveAspectRatio="none" aria-hidden="true">
+      <svg class="units u-wide" viewBox="0 0 2055 765" preserveAspectRatio="none" aria-hidden="true">
+        <g class="ug" data-u="floor">
+          <polygon points="398,240 512,225 606,243 606,270 512,258 398,268"/>
+          <path class="ld" pathLength="1" d="M505,247 H388"/>
+        </g>
+        <g class="ug" data-u="ent">
+          <polygon points="498,670 604,648 604,686 498,708"/>
+          <path class="ld" pathLength="1" d="M551,678 H660"/>
+        </g>
+      </svg>
+      <svg class="units u-narrow" viewBox="360 0 1000 1333" preserveAspectRatio="none" aria-hidden="true">
         <g class="ug" data-u="floor">
           <polygon points="690,408 900,391 1032,413 1032,463 900,444 690,459"/>
           <path class="ld" pathLength="1" d="M861,427 H622"/>
@@ -610,8 +623,8 @@ body.at-home header.top{display:none}
           <path class="ld" pathLength="1" d="M985,1178 H1050"/>
         </g>
       </svg>
-      <button class="udot" data-u="floor" data-cx="861" data-cy="427" aria-label="طبقهٔ کافه‌رستوران"></button>
-      <button class="udot" data-u="ent" data-cx="985" data-cy="1178" aria-label="ورودی و لابی برج"></button>
+      <button class="udot" data-u="floor" data-cx="505" data-cy="247" data-nx="861" data-ny="427" aria-label="طبقهٔ کافه‌رستوران"></button>
+      <button class="udot" data-u="ent" data-cx="551" data-cy="678" data-nx="985" data-ny="1178" aria-label="ورودی و لابی برج"></button>
       <div class="ucard uc-floor" data-u="floor">
         <b>کافه رستوران</b>
         <p>طبقهٔ ۲۸، ۱۹ میز رو به شهر</p>
@@ -627,7 +640,7 @@ body.at-home header.top{display:none}
       <div class="homeText">
         <div class="hbrand">
           <img src="logo.webp" alt="مرکز تجارت جهانی تبریز">
-          <div><b>مرکز تجارت جهانی تبریز</b><span>WORLD TRADE CENTER TABRIZ</span></div>
+          <span>رزرو میز و سفارش آنلاین</span>
         </div>
         <h1>میز شما، <em>بالای شهر</em></h1>
         <p class="lead">کافه‌رستوران طبقهٔ ۲۸ برج، با پنجرهٔ سراسری رو به شهر و خط کوهستان. میز را روی پلان انتخاب کنید، نمای واقعی همان نشیمن را ببینید و سفارش‌تان را پیش از رسیدن ثبت کنید.</p>
@@ -674,7 +687,6 @@ body.at-home header.top{display:none}
     </article>
     <div class="arow">
       <button class="btn o sm" data-go="home">بازگشت به نمای برج</button>
-      <button class="btn g" id="aboutCta">انتخاب میز و سفارش</button>
     </div>
   </div>
 </section>
@@ -1378,11 +1390,10 @@ function renderTicket(){
 /* ---- چیدمان نشانه‌های روی برج بر اساس عرض صفحه ---- */
 function layoutHero(){
   const wide = innerWidth > 1020;
-  $('#unitsSvg').setAttribute('viewBox', wide ? '0 0 3600 1333' : '360 0 1000 1333');
   $$('#heroImg .udot').forEach(d => {
-    const cx = +d.dataset.cx, cy = +d.dataset.cy;
-    d.style.left = ((wide ? cx/3600 : (cx-360)/1000)*100).toFixed(3) + '%';
-    d.style.top  = (cy/1333*100).toFixed(3) + '%';
+    const x = +(wide ? d.dataset.cx : d.dataset.nx), y = +(wide ? d.dataset.cy : d.dataset.ny);
+    d.style.left = ((wide ? x/2055 : (x-360)/1000)*100).toFixed(3) + '%';
+    d.style.top  = ((wide ? y/765  : y/1333)*100).toFixed(3) + '%';
   });
 }
 layoutHero();
@@ -1606,7 +1617,6 @@ addEventListener('keydown', e => { if(e.key === 'Escape' && lb.classList.contain
 $('#enterBtn').onclick  = enterPlan;
 $('#goHome').onclick = ()=>go('home');
 $('#aboutBtn').onclick = ()=>go('about');
-$('#aboutCta').onclick = ()=>go('plan');
 $('#goHomeBrand').onclick = ()=>go('home');
 
 $('#again').onclick = ()=>{
