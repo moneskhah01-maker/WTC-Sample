@@ -201,6 +201,31 @@ body.at-home header.top{display:none}
   box-shadow:inset -2px 0 0 var(--gold)}
 .floors .ff{padding:9px 14px;border-top:1px solid rgba(255,255,255,.14);flex-shrink:0;
   font-size:10.5px;color:rgba(255,255,255,.62);line-height:1.7;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.floors .fr{cursor:pointer}
+.floors .fr:hover{background:rgba(255,255,255,.09)}
+.floors .fr.sel{background:rgba(242,206,130,.22);color:#fff}
+.fdet{position:absolute;left:calc(16px + clamp(186px,30%,250px) + 12px);top:16px;z-index:6;
+  width:clamp(228px,34%,344px);max-height:calc(100% - 32px);display:none;flex-direction:column;
+  overflow:hidden;border-radius:14px;text-align:start;
+  background:rgba(12,14,17,.6);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:0 18px 46px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16);
+  animation:floorsIn .4s var(--ease) both}
+.lightbox.pano.detOn .fdet{display:flex}
+.fdet .fh{display:flex;align-items:center;gap:9px;padding:12px 14px;
+  border-bottom:1px solid rgba(255,255,255,.14);flex-shrink:0}
+.fdet .fh b{font-size:13px;font-weight:600;color:#fff;line-height:1.6;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.fdet .fh i{font-style:normal;font-size:10px;padding:3px 8px;border-radius:999px;line-height:1.6;
+  background:rgba(242,206,130,.18);border:1px solid rgba(242,206,130,.35);color:var(--gold2);white-space:nowrap}
+.fdet .fx{margin-inline-start:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  color:rgba(255,255,255,.75);font-size:16px;line-height:1;transition:.2s;flex-shrink:0}
+.fdet .fx:hover{background:rgba(255,255,255,.14);color:#fff}
+.fdet .fb{overflow-y:auto;padding:12px 14px 14px;flex:0 1 auto;min-height:0;scrollbar-width:thin}
+.fdet .fb::-webkit-scrollbar{width:4px}
+.fdet .fb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:4px}
+.fdet .fb p{margin:0 0 9px;font-size:11.5px;line-height:1.95;color:rgba(255,255,255,.86);
+  text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.fdet .fb p:last-child{margin-bottom:0}
 .floorsBtn{position:absolute;left:16px;top:16px;z-index:5;display:none;align-items:center;gap:7px;
   padding:9px 15px;border-radius:999px;line-height:1.6;
   background:rgba(14,16,20,.6);border:1px solid rgba(255,255,255,.22);
@@ -422,6 +447,8 @@ body.at-home header.top{display:none}
 .sheetbg{display:none}
 @media(max-width:1020px){
   .floors{left:10px;right:10px;top:10px;bottom:auto;height:auto;max-height:min(340px,62vh);width:auto}
+  .fdet{left:10px;right:10px;top:10px;width:auto;max-height:min(360px,66vh)}
+  .lightbox.pano.detOn .floors{display:none}
   .units .ld{display:none}
   .uc-ent{top:12px;bottom:auto;transform:translateY(-10px)}
   .uc-ent.on{transform:none}
@@ -740,22 +767,26 @@ body.at-home header.top{display:none}
         </div>
         <div class="fb">
           <h4>همکف و پایین</h4>
-          <div class="fr"><i>زیرزمین</i>۵ طبقه پارکینگ</div>
-          <div class="fr on"><i>همکف</i>لابی ورودی، بخش عمومی و اختصاصی</div>
-          <div class="fr"><i>همکف</i>نمایشگاه دستاوردها</div>
-          <div class="fr"><i>همکف</i>سالن ورزشی</div>
-          <div class="fr"><i>همکف</i>آمفی‌تئاتر</div>
+          <div class="fr" data-f="parking"><i>زیرزمین</i>پارکینگ سرپوشیده</div>
+          <div class="fr on" data-f="lobby"><i>همکف</i>لابی ورودی</div>
+          <div class="fr" data-f="expo"><i>همکف</i>نمایشگاه دستاوردها</div>
+          <div class="fr" data-f="gym"><i>همکف</i>سالن‌های ورزشی</div>
+          <div class="fr" data-f="amphi"><i>همکف</i>آمفی‌تئاتر</div>
           <h4>طبقات</h4>
-          <div class="fr"><i>۱ تا ۵</i>واحدهای تجاری و خدماتی</div>
-          <div class="fr"><i>۶ تا ۳۱</i>واحدهای اداری و خدماتی</div>
-          <div class="fr"><i>۲۶ تا ۳۱</i>هتل ۵ ستاره</div>
+          <div class="fr" data-f="offices"><i>۱ تا ۳۱</i>واحدهای تجاری و خدماتی</div>
+          <div class="fr on" data-f="cafe"><i>۲۸</i>کافه رستوران</div>
+          <div class="fr" data-f="hotel"><i>۳۲ و ۳۳</i>هتل VIP</div>
           <h4>بالای برج</h4>
-          <div class="fr"><i>بام</i>سالن همایش‌های تجاری</div>
-          <div class="fr"><i>بام</i>استودیو پخش زنده</div>
-          <div class="fr on"><i>بام</i>رستوران گردان و کافه</div>
-          <div class="fr"><i>گنبد</i>کاربری علمی و گردشگری</div>
+          <div class="fr" data-f="dome"><i>گنبد</i>گنبد مینای تبریز</div>
         </div>
         <div class="ff">۳۷ طبقه · حدود ۱۵۲ متر · حدود ۳۳۰ واحد تجاری، خدماتی و اداری</div>
+      </aside>
+      <aside class="fdet" id="fdet">
+        <div class="fh">
+          <b id="fdTitle"></b><i id="fdBadge"></i>
+          <button class="fx" id="fdX" aria-label="بستن">×</button>
+        </div>
+        <div class="fb" id="fdBody"></div>
       </aside>
       <button class="panoNav l" id="panoL" aria-label="چرخش به چپ">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
@@ -1315,6 +1346,8 @@ function paintLB(v){
   $('#lbStep').textContent  = `${fa(i+1)} از ${fa(LBSEQ.length)}`;
   lb.classList.toggle('pano', !!d.pano);
   lb.classList.toggle('floorsOn', !!d.pano && innerWidth > 1020);
+  lb.classList.remove('detOn');
+  $$('.floors .fr').forEach(r => r.classList.remove('sel'));
   dot.hidden = !d.dot;
   if(d.dot){ dot.style.left = d.dot.x; dot.style.top = d.dot.y; $('.lbl', dot).textContent = d.dot.label; }
   back.hidden = i === 0;
@@ -1386,8 +1419,52 @@ let lbDragged = false;
   }, {passive:false});
 
   const nudge = () => Math.max(120, $('#lbStage').clientWidth * 0.42);
+/* ---- توضیح هر طبقه ---- */
+const FLOORS = {
+  parking: { badge:'زیرزمین', title:'پارکینگ سرپوشیده', p:[
+    'پارکینگ‌های سرپوشیدهٔ پروژه با ظرفیت ۹۰۰ واحد و دو دستگاه آسانسور ۱۰ نفره، از طبقهٔ ۵- تا همکف به‌همراه لابی اختصاصی پارکینگ‌ها به لابی عمومی متصل می‌شود. این پارکینگ‌ها که در دست اجراست، در انتهای سال ۱۴۰۳ به بهره‌برداری می‌رسد.' ]},
+  lobby: { badge:'همکف', title:'لابی ورودی', p:[
+    'لابی ورودی با مساحت بیش از ۶۰۰ مترمربع و معماری منحصربه‌فرد، شامل دو بخش لابی عمومی و لابی طبقات ۱ تا ۵ است. برای برگزاری جلسات خصوصی خارج از واحدهای اداری، هر دو لابی با مبلمان لازم تجهیز شده‌اند. بخش اطلاعات با کارشناسان متخصص و باتجربه برای راهنمایی مراجعه‌کنندگان، ارتباط با واحدهای برج و تحویل و تبادل بسته‌های پستی و پیام‌ها، به‌طور شبانه‌روزی آمادهٔ خدمت است.',
+    'برج تجارت جهانی تبریز ۷ آسانسور بزرگ دارد: سه آسانسور ۲۵ نفره، یک آسانسور ۲۰ نفره و سه آسانسور ۱۶ نفره. برای دسترسی سریع مراجعه‌کنندگان به طبقات و خروج آن‌ها، آسانسورها به طبقات خاص اختصاص داده شده‌اند. ورودی نمایشگاه دستاوردهای فنی پروژه و همچنین سالن‌های ورزشی و آمفی‌تئاتر از لابی عمومی تعبیه شده است.' ]},
+  expo: { badge:'همکف', title:'نمایشگاه دستاوردها', p:[
+    'با توجه به ویژگی‌های برج تجارت جهانی تبریز که برای نخستین بار در کشور با فناوری‌های پیشرفته شامل سازهٔ سوپرفریم، بتن مسلح مقاومت بالا، میلگردهای ویسکوز، اتصالات تزریقی و RPC و نمای سرامیکی پیش‌ساخته اجرا شده است، نمایشگاه دائمی با ورودی از لابی ایجاد و تجهیز شده است.',
+    'نمایشگاه به همهٔ مراجعه‌کنندگان امکان آشنا شدن با فناوری‌ها و نحوهٔ اجرا را به‌صورت تصویری و با قطعات نمونه فراهم کرده است.' ]},
+  gym: { badge:'همکف', title:'سالن‌های ورزشی', p:[
+    'در طبقهٔ همکف برج با ورودی از لابی عمومی، سالن‌های ورزشی برای ارائهٔ خدمات رایگان به ساکنان برج در طول زمان فعالیت دفاتر اداری آماده شده است. سالن بیلیارد، سالن تنیس روی میز، فوتبال دستی و سایر تجهیزات، بخش امکانات ورزشی برج را تشکیل می‌دهند.' ]},
+  amphi: { badge:'همکف', title:'آمفی‌تئاتر', p:[
+    'سالن آمفی‌تئاتر برج با ظرفیت ۱۰۰ نفر در طبقهٔ همکف و با ورودی از لابی قرار دارد. در طول ساخت پروژه و پس از تکمیل آن، به دلیل ویژگی‌های خاص پروژه، بازدیدهای متعددی با بیش از ۵۰۰۰ بازدیدکننده، به‌ویژه از متخصصان صنعت ساختمان، در این سالن انجام شده است.',
+    'علاوه بر آن، جلسات تخصصی بسیاری از پزشکان، داروسازان، صنایع و لوازم خانگی و دیگر حوزه‌ها، در کنار نمایشگاه‌های موقت و جلسات سخنرانی، در آمفی‌تئاتر برگزار شده است.' ]},
+  offices: { badge:'طبقات ۱ تا ۳۱', title:'واحدهای تجاری و خدماتی', p:[
+    'این واحدها دفاتر شرکت‌های بازرگانی و تجاری، مجموعه‌های صنعتی، مهندسی و خدماتی هستند که با ۳۳۰ واحد بیشترین سطح اشغال برج را شامل می‌شوند. این واحدها میان طبقات ۱ تا ۳۱ برج مرکز تجارت جهانی احداث شده‌اند و از سال ۹۴، پس از افتتاح رسمی برج، تحت بهره‌برداری‌اند.' ]},
+  cafe: { badge:'طبقهٔ ۲۸', title:'کافه رستوران', p:[
+    'کافه رستوران مرکز تجارت جهانی تبریز در طبقهٔ ۲۸ برج قرار دارد و از زمان افتتاح برج در سال ۹۴، با مشتریان روزافزون، توانسته بهترین خدمات را ارائه کند. چهار وجه شهر زیبای تبریز از چهار سمت رستوران زیر پای مشتریان قرار گرفته است.',
+    'فاصلهٔ مناسب میزها، بخش‌های جداگانهٔ VIP و موسیقی زندهٔ پیانو، مشتریان را ترغیب کرده تا بیشتر جشن‌های خانوادگی و تولد را در کافه رستوران برج برگزار کنند.',
+    'با وجود موقعیت عالی کافه رستوران، قیمت خدمات برای شرکت‌های مقیم برج و همشهریان در حداقل ممکن نگه داشته شده است.' ]},
+  hotel: { badge:'طبقات ۳۲ و ۳۳', title:'هتل VIP', p:[
+    'طبقات ۳۲ و ۳۳ برج تجارت جهانی تبریز به واحدهای اقامتی اختصاص یافته است. از آنجا که استفاده از این واحدها بیشتر به تجار، صاحبان صنایع و گردشگران تعلق می‌گیرد، در طراحی هر واحد دو طبقه در نظر گرفته شده است: یک طبقه سالن نشیمن و جلسات محدود، و طبقهٔ دوم اتاق‌های خواب.',
+    'موقعیت این واحدهای اقامتی VIP بسیار لوکس است و چشم‌انداز آن‌ها از چهار وجه به شهر زیبای تبریز باز می‌شود. مهمانان ویژهٔ واحدهای تجاری و خدماتی برج می‌توانند علاوه بر اقامت در این واحدها، از امکانات رفاهی موجود در برج هم استفاده کنند.' ]},
+  dome: { badge:'گنبد', title:'گنبد مینای تبریز', p:[
+    'برج مرکز تجارت جهانی تبریز یک ویژگی منحصربه‌فرد جهانی دارد. سازهٔ این برج از نوع ابرسازه (سوپرفریم) است و ابزارهای کنترل‌کنندهٔ حرکات ساختمان با ساختار مکانیکی–هیدرولیکی در بالا قرار دارند. چهار ابرتیر (سوپربیم) در بالای برج و آزادی حرکت آن‌ها در برابر زلزله و بادهای شدید، حرکت خود برج را کاهش می‌دهد و شرایط سازه‌ای ویژه‌ای پدید آورده است.',
+    'طراحان برج از این ویژگی استفاده کردند و گنبدی بسیار ویژه با قابلیت حرکت افقی روی سوپربیم‌ها طراحی نمودند. این گنبد با چهار طبقه، شامل رستوران ثابت و گردان و واحدهای اقامتی، با قطر ۳۵ متر و ارتفاع ۱۷٫۵ متر برای استفادهٔ گردشگران و شهروندان تبریز طراحی شده است.',
+    'برای نام‌گذاری تنها گنبد جنبان جهان، فراخوانی برگزار شد که بیش از ده هزار نفر در آن مشارکت کردند. با اتکا به آرای حداکثری، نام «گنبد مینای تبریز» برگزیده شد؛ نامی که در غزل‌های حافظ و استاد شهریار ریشه دارد و معنای «آسمان» آن بر ارزش این بنا می‌افزاید.' ]}
+};
+function openFloor(id){
+  const d = FLOORS[id]; if(!d) return;
+  $('#fdTitle').textContent = d.title;
+  $('#fdBadge').textContent = d.badge;
+  $('#fdBody').innerHTML = d.p.map(t => `<p>${t}</p>`).join('');
+  $('#fdBody').scrollTop = 0;
+  $$('.floors .fr').forEach(r => r.classList.toggle('sel', r.dataset.f === id));
+  lb.classList.add('detOn');
+}
+function closeFloor(){
+  lb.classList.remove('detOn');
+  $$('.floors .fr').forEach(r => r.classList.remove('sel'));
+}
+$$('.floors .fr').forEach(r => r.addEventListener('click', e => { e.stopPropagation(); openFloor(r.dataset.f); }));
+$('#fdX').onclick = e => { e.stopPropagation(); closeFloor(); };
   $('#floorsBtn').onclick = e => { e.stopPropagation(); lb.classList.add('floorsOn'); };
-  $('#floorsX').onclick   = e => { e.stopPropagation(); lb.classList.remove('floorsOn'); };
+  $('#floorsX').onclick   = e => { e.stopPropagation(); lb.classList.remove('floorsOn'); closeFloor(); };
   $('#panoL').onclick = e => { e.stopPropagation(); panBy(nudge()); };
   $('#panoR').onclick = e => { e.stopPropagation(); panBy(-nudge()); };
   addEventListener('keydown', e => {
