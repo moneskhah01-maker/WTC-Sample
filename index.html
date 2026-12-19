@@ -38,7 +38,7 @@ header.top{
 }
 .topin{display:flex;align-items:center;gap:18px;height:68px}
 .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
-.brand .logo{width:34px;height:34px;border:1px solid var(--gold);border-radius:9px;display:grid;place-items:center;color:var(--gold);font-size:13px;letter-spacing:.08em}
+.brand .logo{width:36px;height:36px;border-radius:9px;display:block;object-fit:cover;border:1px solid rgba(255,255,255,.18)}
 .brand b{font-size:14.5px;font-weight:600;letter-spacing:.01em;display:block;line-height:1.3}
 .brand span{font-size:11px;color:var(--mut2);letter-spacing:.14em;display:block;line-height:1.3}
 
@@ -56,28 +56,45 @@ header.top{
 
 /* ---------- landing ---------- */
 body.at-home header.top{display:none}
-.home{display:grid;grid-template-columns:1fr 45%;gap:54px;align-items:center;min-height:100vh;padding:42px 0 54px}
-.homeText{max-width:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.hbrand{display:flex;align-items:center;gap:12px;margin-bottom:38px}
-.hbrand .logo{width:40px;height:40px;border:1px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold);font-size:14px;letter-spacing:.08em}
-.hbrand b{display:block;font-size:16px;font-weight:600;line-height:1.3}
-.hbrand span{display:block;font-size:11px;color:var(--mut2);letter-spacing:.16em;line-height:1.3}
-.homeText h1{font-size:clamp(29px,4.2vw,52px);line-height:1.28;margin:0 0 16px;font-weight:600;letter-spacing:-.02em}
-.homeText h1 em{font-style:normal;color:var(--gold2)}
-.homeText .lead{color:var(--mut);font-size:15px;line-height:2.05;margin:0 0 30px;max-width:50ch}
-.facts{display:flex;gap:46px;margin:0 0 30px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);list-style:none}
-.facts b{display:block;font-size:20px;color:var(--gold2);font-weight:600;line-height:1.4}
-.facts span{font-size:11.5px;color:var(--mut2)}
-.cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.cta .btn{width:auto;padding:14px 28px}
-.hint{font-size:12.5px;color:var(--mut2)}
-
-.tower{position:relative;display:grid;place-items:center}
-.towerin{position:relative;width:min(100%,63vh,630px);height:auto;aspect-ratio:1000/1333;transform-origin:50.2% 32%;
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+  background:linear-gradient(90deg,#10141d,#0b0e14)}
+.heroImg{position:absolute;top:0;height:100%;aspect-ratio:3600/1333;left:28%;z-index:1;
+  transform:translateX(-23.9%);transform-origin:23.9% 32%;
+  background:url(hero-bg.jpg) center/100% 100% no-repeat;
   transition:transform .85s var(--ease),opacity .6s var(--ease)}
-.towerin img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;user-select:none;-webkit-user-drag:none}
-.towerin::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
-  box-shadow:inset 0 -70px 70px -55px rgba(11,12,14,.65),inset 0 0 0 1px rgba(255,255,255,.07)}
+.clouds{position:absolute;top:0;left:0;right:0;height:60%;pointer-events:none;z-index:1;
+  background-repeat:repeat-x;background-size:auto 100%;
+  -webkit-mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.3) 13%,rgba(0,0,0,.32) 40%,#000 58%);
+  mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.3) 13%,rgba(0,0,0,.32) 40%,#000 58%)}
+.clouds.c1{background-image:url(clouds1.webp);opacity:.9;animation:drift1 110s linear infinite}
+.clouds.c2{background-image:url(clouds2.webp);opacity:.72;height:48%;animation:drift2 180s linear infinite}
+@keyframes drift1{from{background-position-x:0}to{background-position-x:-1800px}}
+@keyframes drift2{from{background-position-x:0}to{background-position-x:1800px}}
+.heroIn{position:relative;z-index:6;display:flex;justify-content:flex-start;width:100%;padding-block:40px;pointer-events:none}
+.homeText{pointer-events:auto}
+.homeText{width:min(47%,560px);padding:32px 30px 30px;border-radius:20px;
+  background:rgba(11,13,17,.5);border:1px solid rgba(255,255,255,.15);
+  backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);
+  box-shadow:0 28px 72px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.13);
+  transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.hbrand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.hbrand img{width:48px;height:48px;border-radius:10px;display:block;object-fit:cover;
+  border:1px solid rgba(255,255,255,.2)}
+.hbrand b{display:block;font-size:15px;font-weight:600;line-height:1.55;color:#fff}
+.hbrand span{display:block;font-size:10px;color:var(--gold2);letter-spacing:.13em;line-height:1.55}
+.homeText h1{font-size:clamp(27px,3.3vw,45px);line-height:1.3;margin:0 0 14px;font-weight:600;
+  letter-spacing:-.02em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.homeText h1 em{font-style:normal;color:var(--gold2)}
+.homeText .lead{color:rgba(255,255,255,.84);font-size:14.5px;line-height:2.02;margin:0 0 24px}
+.facts{display:flex;gap:30px;margin:0 0 24px;padding:16px 0;list-style:none;
+  border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15)}
+.facts b{display:block;font-size:19px;color:var(--gold2);font-weight:600;line-height:1.4}
+.facts span{font-size:11px;color:rgba(255,255,255,.66)}
+.cta{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.cta .btn{width:auto;padding:13px 23px;font-size:13.5px}
+.btn.ghost{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.07)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold2);background:rgba(242,206,130,.12)}
+.hint{font-size:12px;color:rgba(255,255,255,.62);width:100%}
 /* ---------- unit markers on the tower ---------- */
 .units{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 .units polygon{fill:rgba(242,206,130,.06);stroke:rgba(242,206,130,.5);stroke-width:1.3;
@@ -110,9 +127,9 @@ body.at-home header.top{display:none}
 .ucard:hover{border-color:var(--gold)}
 .ucard:hover .go{color:var(--gold2)}
 
-.home.fly .homeText{opacity:0;transform:translateY(-16px)}
-.home.fly .towerin{transform:scale(3.8);opacity:0}
-.home.fly .udot,.home.fly .units,.home.fly .ucard{opacity:0;transition:opacity .3s}
+.hero.fly .homeText{opacity:0;transform:translateY(-16px)}
+.hero.fly .heroImg{transform:translateX(-23.9%) scale(3.8);opacity:0}
+.hero.fly .udot,.hero.fly .units,.hero.fly .ucard,.hero.fly .clouds{opacity:0;transition:opacity .3s}
 
 .backBtn{display:flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line2);border-radius:999px;
   font-size:12.5px;color:var(--mut);transition:.22s;flex-shrink:0}
@@ -134,7 +151,7 @@ body.at-home header.top{display:none}
 .lightbox figcaption b{display:block;font-size:16px;font-weight:600}
 .lightbox figcaption span{display:block;color:var(--mut);font-size:12.5px;margin-top:3px}
 .lbframe{position:relative;line-height:0}
-.lbstage{position:relative;line-height:0;transition:opacity .28s var(--ease)}
+.lbstage{position:relative;line-height:0;overflow:hidden;border-radius:16px;transition:opacity .28s var(--ease)}
 .lightbox img{transition:opacity .28s var(--ease)}
 .lbdot{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;
   border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.14);
@@ -255,6 +272,17 @@ body.at-home header.top{display:none}
 .vhead h1{margin:0 0 6px;font-size:clamp(20px,2.4vw,27px);font-weight:600;letter-spacing:-.01em}
 .vhead p{margin:0;color:var(--mut);font-size:13.5px;max-width:62ch}
 .kicker{font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:9px}
+
+/* ---------- about ---------- */
+.astats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 30px}
+.astats div{background:var(--surf);padding:16px 18px}
+.astats b{display:block;font-size:22px;font-weight:600;color:var(--gold2);line-height:1.4;font-variant-numeric:tabular-nums}
+.astats span{font-size:11.5px;color:var(--mut2)}
+.prose h3{margin:28px 0 12px;font-size:16px;font-weight:600;color:var(--txt)}
+.prose h3:first-child{margin-top:0}
+.prose p{margin:0 0 13px;font-size:14.5px;line-height:2.15;color:var(--mut)}
+.arow{display:flex;gap:10px;padding:30px 0 70px}
 
 /* ---------- plan ---------- */
 .planrow{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;padding-bottom:40px;
@@ -450,6 +478,21 @@ body.at-home header.top{display:none}
 /* ---------- mobile ---------- */
 .sheetbg{display:none}
 @media(max-width:1020px){
+  .hero{display:block;min-height:0;overflow:visible;background:none;padding:26px 0 46px}
+  .heroIn{display:block;padding-block:0;pointer-events:auto}
+  .homeText{width:auto;padding:0;background:none;border:none;box-shadow:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .heroImg{position:relative;left:auto;top:auto;z-index:auto;transform:none;transform-origin:50.1% 32%;
+    height:auto;width:min(100%,48vh,420px);margin:26px auto 0;aspect-ratio:1000/1333;
+    background-image:url(tower.jpg);border-radius:18px;
+    box-shadow:inset 0 -70px 70px -55px rgba(11,12,14,.6),inset 0 0 0 1px rgba(255,255,255,.07)}
+  .hero.fly .heroImg{transform:scale(3.8)}
+  .clouds{display:none}
+  .hbrand{margin-bottom:22px}
+  .homeText h1{text-shadow:none}
+  .homeText .lead{color:var(--mut)}
+  .facts{border-color:var(--line)}
+  .facts span,.hint{color:var(--mut2)}
   .floors{left:10px;right:10px;top:10px;bottom:auto;height:auto;max-height:min(340px,62vh);width:auto}
   .fdet{left:10px;right:10px;top:10px;width:auto;max-height:min(360px,66vh)}
   .lightbox.pano.detOn .floors{display:none}
@@ -457,10 +500,6 @@ body.at-home header.top{display:none}
   .uc-ent{top:12px;bottom:auto;transform:translateY(-10px)}
   .uc-ent.on{transform:none}
   .udot{width:30px;height:30px}
-  .home{grid-template-columns:1fr;gap:26px;padding:26px 0 46px;min-height:0}
-  .homeText{max-width:none}
-  .hbrand{margin-bottom:22px}
-  .towerin{width:min(100%,48vh,420px)}
   .backBtn .t{display:none}
   .planrow,.planrow.has,.menurow{grid-template-columns:1fr}
   .picker{grid-template-columns:1fr}
@@ -484,19 +523,21 @@ body.at-home header.top{display:none}
   .grab{display:none}
   .ucard{left:auto;right:auto;bottom:auto;transform:translateY(-50%) scale(.94)}
   .ucard.on{transform:translateY(-50%) scale(1)}
-  .uc-floor{right:73.8%;top:32%;width:clamp(114px,25%,162px);transform-origin:center right}
-  .uc-ent{left:71.6%;top:88.35%;width:clamp(114px,25%,158px);transform-origin:center left}
+  .uc-floor{right:82.72%;top:32.03%;width:clamp(150px,13%,212px);transform-origin:center right}
+  .uc-ent{left:29.2%;top:88.37%;width:clamp(148px,12%,200px);transform-origin:center left}
   .planrow.has .panel{animation:panelIn .5s .1s var(--ease) both}
   @keyframes panelIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
 }
 @media(max-width:640px){
+  .astats{grid-template-columns:1fr 1fr}
+  .arow{flex-direction:column}
   .facts{gap:18px}
   .facts b{font-size:17px}
   .lightbox figcaption{flex-direction:column;align-items:flex-start;gap:6px}
   .topin{height:60px;gap:8px}
   .brand span{display:none}
-  .brand b{font-size:12.5px}
-  .brand .logo{width:30px;height:30px;font-size:11.5px}
+  .brand b{font-size:12px}
+  .brand .logo{width:30px;height:30px}
   .sep{display:none}
   .steps{gap:2px}
   .step{padding:6px 7px}
@@ -530,8 +571,8 @@ body.at-home header.top{display:none}
 <header class="top">
   <div class="wrap topin">
     <div class="brand" id="goHomeBrand">
-      <div class="logo">SL</div>
-      <div><b>SKY LOUNGE</b><span>CAFÉ &amp; RESTAURANT</span></div>
+      <img class="logo" src="logo.webp" alt="مرکز تجارت جهانی تبریز">
+      <div><b>مرکز تجارت جهانی تبریز</b><span>WTC TABRIZ</span></div>
     </div>
     <button class="backBtn" id="goHome" title="بازگشت به صفحهٔ اول">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
@@ -555,52 +596,85 @@ body.at-home header.top{display:none}
 
 <!-- ================= 0. LANDING ================= -->
 <section class="view on" id="v-home">
-  <div class="wrap">
-    <div class="home" id="homeWrap">
+  <div class="hero" id="heroWrap">
+    <div class="heroImg" id="heroImg">
+      <div class="clouds c2"></div>
+      <div class="clouds c1"></div>
+      <svg class="units" id="unitsSvg" viewBox="0 0 3600 1333" preserveAspectRatio="none" aria-hidden="true">
+        <g class="ug" data-u="floor">
+          <polygon points="690,408 900,391 1032,413 1032,463 900,444 690,459"/>
+          <path class="ld" pathLength="1" d="M861,427 H622"/>
+        </g>
+        <g class="ug" data-u="ent">
+          <polygon points="929,1172 1041,1122 1041,1182 929,1235"/>
+          <path class="ld" pathLength="1" d="M985,1178 H1050"/>
+        </g>
+      </svg>
+      <button class="udot" data-u="floor" data-cx="861" data-cy="427" aria-label="طبقهٔ کافه‌رستوران"></button>
+      <button class="udot" data-u="ent" data-cx="985" data-cy="1178" aria-label="ورودی و لابی برج"></button>
+      <div class="ucard uc-floor" data-u="floor">
+        <b>کافه رستوران</b>
+        <p>طبقهٔ ۲۸، ۱۹ میز رو به شهر</p>
+        <span class="go">انتخاب میز ←</span>
+      </div>
+      <div class="ucard uc-ent" data-u="ent">
+        <b>ورودی و لابی</b>
+        <p>پذیرش و دسترسی به آسانسورها</p>
+        <span class="go">دیدن تصویر ←</span>
+      </div>
+    </div>
+    <div class="wrap heroIn">
       <div class="homeText">
         <div class="hbrand">
-          <div class="logo">SL</div>
-          <div><b>SKY LOUNGE</b><span>CAFÉ &amp; RESTAURANT</span></div>
+          <img src="logo.webp" alt="مرکز تجارت جهانی تبریز">
+          <div><b>مرکز تجارت جهانی تبریز</b><span>WORLD TRADE CENTER TABRIZ</span></div>
         </div>
         <h1>میز شما، <em>بالای شهر</em></h1>
-        <p class="lead">کافه‌رستوران طبقهٔ فوقانی برج، با پنجرهٔ سراسری رو به شهر و خط کوهستان. میز را روی پلان انتخاب کنید، نمای واقعی همان نشیمن را ببینید و سفارش‌تان را پیش از رسیدن ثبت کنید.</p>
+        <p class="lead">کافه‌رستوران طبقهٔ ۲۸ برج، با پنجرهٔ سراسری رو به شهر و خط کوهستان. میز را روی پلان انتخاب کنید، نمای واقعی همان نشیمن را ببینید و سفارش‌تان را پیش از رسیدن ثبت کنید.</p>
         <ul class="facts">
+          <li><b>۲۸</b><span>طبقهٔ کافه‌رستوران</span></li>
           <li><b>۱۹</b><span>میز قابل رزرو</span></li>
-          <li><b>۲</b><span>منوی کافه و رستوران</span></li>
           <li><b>۳۶۰°</b><span>نمای شهر و کوهستان</span></li>
         </ul>
         <div class="cta">
           <button class="btn g" id="enterBtn">انتخاب میز و سفارش</button>
+          <button class="btn ghost" id="aboutBtn">دربارهٔ مرکز تجارت جهانی</button>
           <span class="hint">یا روی طبقهٔ روشن برج بزنید</span>
         </div>
       </div>
-      <div class="tower">
-        <div class="towerin">
-          <img src="tower.jpg" alt="برج، نمای غروب">
-          <svg class="units" viewBox="0 0 1000 1333" preserveAspectRatio="none" aria-hidden="true">
-            <g class="ug" data-u="floor">
-              <polygon points="330,408 540,391 672,413 672,463 540,444 330,459"/>
-              <path class="ld" pathLength="1" d="M501,427 H262"/>
-            </g>
-            <g class="ug" data-u="ent">
-              <polygon points="569,1172 681,1122 681,1182 569,1235"/>
-              <path class="ld" pathLength="1" d="M625,1178 H716"/>
-            </g>
-          </svg>
-          <button class="udot" data-u="floor" style="left:50.1%;top:32%" aria-label="طبقهٔ کافه‌رستوران"></button>
-          <button class="udot" data-u="ent" style="left:62.5%;top:88.35%" aria-label="ورودی و لابی برج"></button>
-          <div class="ucard uc-floor" data-u="floor">
-            <b>کافه‌رستوران</b>
-            <p>طبقهٔ فوقانی، ۱۹ میز رو به شهر</p>
-            <span class="go">انتخاب میز ←</span>
-          </div>
-          <div class="ucard uc-ent" data-u="ent">
-            <b>ورودی و لابی</b>
-            <p>پذیرش و دسترسی به آسانسورها</p>
-            <span class="go">دیدن تصویر ←</span>
-          </div>
-        </div>
-      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT WTC ================= -->
+<section class="view" id="v-about">
+  <div class="wrap" style="max-width:880px">
+    <div class="vhead">
+      <div class="kicker">WORLD TRADE CENTER</div>
+      <h1>دربارهٔ مرکز تجارت جهانی</h1>
+      <p>یک مرکز تجارت جهانی چه جایی است، و اتحادیه‌ای که این مراکز را در سراسر دنیا به هم وصل می‌کند چه می‌کند.</p>
+    </div>
+    <div class="astats">
+      <div><b>۱۹۷۰</b><span>تأسیس WTCA</span></div>
+      <div><b>۳۳۰</b><span>مرکز تجارت جهانی</span></div>
+      <div><b>۱۰۰</b><span>کشور</span></div>
+      <div><b>۷۵۰٬۰۰۰</b><span>شرکت مرتبط</span></div>
+    </div>
+    <article class="prose">
+      <h3>یک مرکز تجارت جهانی چگونه جایی است؟</h3>
+      <p>یک مرکز تجارت جهانی، سازمانی اقتصادی در یک ساختمان یا مجموعه‌ای از ساختمان‌هاست که آژانس‌های تجاری و بازرگانی بخش دولتی و خصوصی را دور هم جمع می‌کند و آن‌ها را به تجارت بین‌المللی پیوند می‌دهد. چنین مرکزی خدمات اساسی تجاری را برای مجموعهٔ خود فراهم می‌کند و موجب تحرک و رونق اقتصادی منطقه می‌شود.</p>
+      <p>یک WTC همهٔ خدمات مرتبط با بازرگانی جامع و جهانی را زیر یک سقف می‌آورد و دسترسی پیوسته و شفاف به سرویس‌ها، سازمان‌ها و شخصیت‌های حقیقی و حقوقی مهم در تجارت جهانی را ارائه می‌کند.</p>
+      <p>هدف یک مرکز تجارت جهانی، در اختیار گذاشتن همهٔ اطلاعات ممکن تجاری در زمان لازم و با هماهنگی لازم است. صادرات شرکت‌ها به دلیل دسترسی سریع و مطمئن به بدنهٔ کارشناسی قوی، و تحرکی که بازار جهانی از فعالیت‌های تجاری بین‌المللی می‌سازد، افزایش می‌یابد.</p>
+      <h3>تاریخچهٔ اتحادیهٔ مراکز تجارت جهانی</h3>
+      <p>WTCA در سال ۱۹۷۰ با اجماع صادرکنندگان، واردکنندگان و ارائه‌دهندگان خدمات بازرگانی تأسیس شد. نخستین هسته‌های این حرکت بین‌المللی زمانی شکل گرفت که بنیان‌گذاران مراکز تجارت جهانی هیوستون، نیواورلئان، نیویورک و توکیو، به‌همراه شماری از حامیان، اتحادیهٔ مراکز تجارت جهانی را بنا نهادند.</p>
+      <p>اتحادیهٔ مراکز تجارت جهانی (WTCA) اتحادیه‌ای غیرانتفاعی و غیرسیاسی است که موضوعات مرتبط را پیگیری می‌کند و برنامه‌های همکاری میان مراکز تجارت جهانی در سطح جهان را تدوین و توسعه می‌دهد.</p>
+      <p>اعضای WTCA حدود ۳۳۰ مرکز تجارت جهانی در نزدیک به ۱۰۰ کشور هستند و بیش از ۷۵۰٬۰۰۰ شرکت از طریق این اعضا در سطح جهان با یکدیگر در ارتباط‌اند.</p>
+      <h3>موقعیت رهبری اتحادیهٔ تجارت جهانی</h3>
+      <p>وظیفهٔ رهبری اتحادیهٔ مراکز تجارت جهانی، کمک به تأسیس و راهبری موفق هر مرکز مستقل است، به‌عنوان بخشی از شبکهٔ به‌هم‌پیوستهٔ مراکز تجارت جهانی در سراسر دنیا؛ شبکه‌ای که در مسیر توسعهٔ پایدار تجارت بین‌المللی به رشد اقتصادی می‌انجامد.</p>
+    </article>
+    <div class="arow">
+      <button class="btn o sm" data-go="home">بازگشت به نمای برج</button>
+      <button class="btn g" id="aboutCta">انتخاب میز و سفارش</button>
     </div>
   </div>
 </section>
@@ -1072,7 +1146,7 @@ sheetbg.onclick = closeSheet;
 /* =======================================================================
    ۵) ناوبری بین مراحل
    ======================================================================= */
-const STEPOF = { home:-1, plan:0, book:1, pick:2, menu:2, done:3 };
+const STEPOF = { home:-1, about:-1, plan:0, book:1, pick:2, menu:2, done:3 };
 let CUR = 'home';
 
 function go(v){
@@ -1301,11 +1375,24 @@ function renderTicket(){
     </div>`;
 }
 
+/* ---- چیدمان نشانه‌های روی برج بر اساس عرض صفحه ---- */
+function layoutHero(){
+  const wide = innerWidth > 1020;
+  $('#unitsSvg').setAttribute('viewBox', wide ? '0 0 3600 1333' : '360 0 1000 1333');
+  $$('#heroImg .udot').forEach(d => {
+    const cx = +d.dataset.cx, cy = +d.dataset.cy;
+    d.style.left = ((wide ? cx/3600 : (cx-360)/1000)*100).toFixed(3) + '%';
+    d.style.top  = (cy/1333*100).toFixed(3) + '%';
+  });
+}
+layoutHero();
+addEventListener('resize', layoutHero);
+
 /* ---- ورود از لندینگ به پلان ---- */
 let flying = false;
 function enterPlan(){
   if(flying) return; flying = true;
-  const h = $('#homeWrap');
+  const h = $('#heroWrap');
   h.classList.add('fly');
   setTimeout(()=>{ go('plan'); h.classList.remove('fly'); flying = false; }, 640);
 }
@@ -1490,9 +1577,9 @@ const canHover = matchMedia('(hover:hover) and (pointer:fine)').matches;
 let hideT;
 function showUnit(u){
   clearTimeout(hideT);
-  $$('.towerin [data-u]').forEach(e => e.classList.toggle('on', e.dataset.u === u));
+  $$('#heroImg [data-u]').forEach(e => e.classList.toggle('on', e.dataset.u === u));
 }
-function hideUnits(){ $$('.towerin [data-u]').forEach(e => e.classList.remove('on')); }
+function hideUnits(){ $$('#heroImg [data-u]').forEach(e => e.classList.remove('on')); }
 function hideSoon(){ clearTimeout(hideT); hideT = setTimeout(hideUnits, 240); }
 
 $$('.udot').forEach(d => {
@@ -1512,12 +1599,14 @@ $$('.ucard').forEach(c => {
   c.addEventListener('mouseleave', ()=>{ if(canHover) hideSoon(); });
   c.addEventListener('click', e => { e.stopPropagation(); ACT[c.dataset.u](); });
 });
-$('#homeWrap').addEventListener('click', ()=>{ if(!canHover) hideUnits(); });
+$('#heroWrap').addEventListener('click', ()=>{ if(!canHover) hideUnits(); });
 lb.onclick = e => { if(lbDragged) return; if(e.target === lb || e.target.tagName === 'FIGURE') closeLB(); };
 addEventListener('keydown', e => { if(e.key === 'Escape' && lb.classList.contains('on')) closeLB(); });
 
 $('#enterBtn').onclick  = enterPlan;
 $('#goHome').onclick = ()=>go('home');
+$('#aboutBtn').onclick = ()=>go('about');
+$('#aboutCta').onclick = ()=>go('plan');
 $('#goHomeBrand').onclick = ()=>go('home');
 
 $('#again').onclick = ()=>{
