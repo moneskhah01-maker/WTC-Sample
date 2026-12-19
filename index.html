@@ -78,22 +78,41 @@ body.at-home header.top{display:none}
 .towerin img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;user-select:none;-webkit-user-drag:none}
 .towerin::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
   box-shadow:inset 0 -70px 70px -55px rgba(11,12,14,.65),inset 0 0 0 1px rgba(255,255,255,.07)}
-.floorspot{position:absolute;left:32%;width:36.5%;top:29.4%;height:5.2%;
-  border:1.5px solid rgba(242,206,130,.95);border-radius:4px;background:rgba(242,206,130,.07);
-  animation:spot 2.6s infinite;cursor:pointer;z-index:3}
-@keyframes spot{
-  0%,100%{box-shadow:0 0 0 0 rgba(242,206,130,.45),0 0 24px rgba(242,206,130,.22)}
-  50%{box-shadow:0 0 0 8px rgba(242,206,130,0),0 0 44px rgba(242,206,130,.5)}
-}
-.floorspot:hover{background:rgba(242,206,130,.16)}
-.floorspot .lbl{position:absolute;top:calc(100% + 22px);left:50%;transform:translateX(-50%);white-space:nowrap;
-  padding:8px 16px;border-radius:999px;background:rgba(11,12,14,.88);border:1px solid rgba(242,206,130,.38);
-  backdrop-filter:blur(10px);font-size:12.5px;color:var(--gold2)}
-.floorspot .lbl::before{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:22px;
-  background:linear-gradient(to top,rgba(242,206,130,.75),transparent)}
+/* ---------- unit markers on the tower ---------- */
+.units{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.units polygon{fill:rgba(242,206,130,.06);stroke:rgba(242,206,130,.5);stroke-width:1.3;
+  vector-effect:non-scaling-stroke;transition:fill .35s var(--ease),stroke .35s var(--ease),stroke-width .35s var(--ease)}
+.units .ld{fill:none;stroke:var(--gold2);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke;
+  stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s var(--ease)}
+.ug.on polygon{fill:rgba(242,206,130,.18);stroke:var(--gold2);stroke-width:2}
+.ug.on .ld{stroke-dashoffset:0}
+
+.udot{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--gold2);background:rgba(11,12,14,.6);display:grid;place-items:center;
+  cursor:pointer;z-index:4;transition:.25s var(--ease)}
+.udot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold2);transition:.25s var(--ease)}
+.udot::after{content:"";position:absolute;inset:-7px;border:1px solid rgba(242,206,130,.75);border-radius:50%;
+  animation:ring 2.6s infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(.72);opacity:.8}100%{transform:scale(1.85);opacity:0}}
+.udot:hover,.udot.on{background:var(--gold);border-color:var(--gold);transform:translate(-50%,-50%) scale(1.08)}
+.udot:hover::before,.udot.on::before{background:#0B0C0E;width:9px;height:9px}
+.udot.on::after{animation:none;opacity:0}
+
+.ucard{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;padding:12px 14px;border-radius:12px;
+  background:rgba(11,12,14,.92);border:1px solid rgba(242,206,130,.3);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 38px rgba(0,0,0,.55);
+  opacity:0;visibility:hidden;transform:translateY(10px);cursor:pointer;text-align:start;
+  transition:opacity .3s var(--ease),transform .35s var(--ease),visibility .3s}
+.ucard.on{opacity:1;visibility:visible;transform:none}
+.ucard b{display:block;font-size:12.5px;font-weight:600;color:var(--gold2);margin-bottom:3px}
+.ucard p{margin:0 0 7px;font-size:11px;line-height:1.75;color:var(--mut)}
+.ucard .go{font-size:11.5px;color:var(--txt)}
+.ucard:hover{border-color:var(--gold)}
+.ucard:hover .go{color:var(--gold2)}
+
 .home.fly .homeText{opacity:0;transform:translateY(-16px)}
 .home.fly .towerin{transform:scale(3.8);opacity:0}
-.home.fly .floorspot{opacity:0;transition:opacity .3s}
+.home.fly .udot,.home.fly .units,.home.fly .ucard{opacity:0;transition:opacity .3s}
 
 .backBtn{display:flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line2);border-radius:999px;
   font-size:12.5px;color:var(--mut);transition:.22s;flex-shrink:0}
@@ -101,16 +120,6 @@ body.at-home header.top{display:none}
 .brand{cursor:pointer}
 .brand:hover .logo{background:var(--gold-dim)}
 
-.entrancespot{position:absolute;left:42.5%;width:27.5%;top:86.2%;height:8.3%;
-  border:1.5px solid rgba(242,206,130,.9);border-radius:4px;background:rgba(242,206,130,.06);
-  animation:spot 2.6s .9s infinite;cursor:pointer;z-index:3}
-.entrancespot:hover{background:rgba(242,206,130,.16)}
-.entrancespot .lbl{position:absolute;bottom:calc(100% + 20px);left:50%;transform:translateX(-50%);white-space:nowrap;
-  padding:8px 16px;border-radius:999px;background:rgba(11,12,14,.88);border:1px solid rgba(242,206,130,.38);
-  backdrop-filter:blur(10px);font-size:12.5px;color:var(--gold2)}
-.entrancespot .lbl::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:20px;
-  background:linear-gradient(to bottom,rgba(242,206,130,.75),transparent)}
-.home.fly .entrancespot{opacity:0;transition:opacity .3s}
 
 /* ---------- lightbox ---------- */
 .lightbox{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:clamp(16px,4vw,46px);
@@ -330,6 +339,10 @@ body.at-home header.top{display:none}
 /* ---------- mobile ---------- */
 .sheetbg{display:none}
 @media(max-width:1020px){
+  .units .ld{display:none}
+  .uc-ent{top:12px;bottom:auto;transform:translateY(-10px)}
+  .uc-ent.on{transform:none}
+  .udot{width:30px;height:30px}
   .home{grid-template-columns:1fr;gap:26px;padding:26px 0 46px;min-height:0}
   .homeText{max-width:none}
   .hbrand{margin-bottom:22px}
@@ -355,16 +368,16 @@ body.at-home header.top{display:none}
 }
 @media(min-width:1021px){
   .grab{display:none}
+  .ucard{left:auto;right:auto;bottom:auto;transform:translateY(-50%) scale(.94)}
+  .ucard.on{transform:translateY(-50%) scale(1)}
+  .uc-floor{right:73.8%;top:32%;width:clamp(114px,25%,162px);transform-origin:center right}
+  .uc-ent{left:71.6%;top:90.2%;width:clamp(114px,25%,158px);transform-origin:center left}
   .planrow.has .panel{animation:panelIn .5s .1s var(--ease) both}
   @keyframes panelIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
 }
 @media(max-width:640px){
   .facts{gap:18px}
   .facts b{font-size:17px}
-  .floorspot .lbl{font-size:11px;padding:6px 12px;top:calc(100% + 16px)}
-  .floorspot .lbl::before{height:16px}
-  .entrancespot .lbl{font-size:11px;padding:6px 12px;bottom:calc(100% + 14px)}
-  .entrancespot .lbl::after{height:14px}
   .lightbox figcaption{flex-direction:column;align-items:flex-start;gap:6px}
   .topin{height:60px;gap:8px}
   .brand span{display:none}
@@ -450,12 +463,28 @@ body.at-home header.top{display:none}
       <div class="tower">
         <div class="towerin">
           <img src="tower.jpg" alt="برج، نمای غروب">
-          <button class="floorspot" id="floorSpot" aria-label="ورود به طبقهٔ کافه‌رستوران">
-            <span class="lbl">طبقهٔ کافه‌رستوران · انتخاب میز</span>
-          </button>
-          <button class="entrancespot" id="entranceSpot" aria-label="دیدن ورودی و لابی برج">
-            <span class="lbl">ورودی و لابی · دیدن تصویر</span>
-          </button>
+          <svg class="units" viewBox="0 0 1000 1333" preserveAspectRatio="none" aria-hidden="true">
+            <g class="ug" data-u="floor">
+              <polygon points="330,408 540,391 672,413 672,463 540,444 330,459"/>
+              <path class="ld" pathLength="1" d="M501,427 H262"/>
+            </g>
+            <g class="ug" data-u="ent">
+              <polygon points="515,1186 687,1141 687,1226 515,1256"/>
+              <path class="ld" pathLength="1" d="M601,1202 H716"/>
+            </g>
+          </svg>
+          <button class="udot" data-u="floor" style="left:50.1%;top:32%" aria-label="طبقهٔ کافه‌رستوران"></button>
+          <button class="udot" data-u="ent" style="left:60.1%;top:90.2%" aria-label="ورودی و لابی برج"></button>
+          <div class="ucard uc-floor" data-u="floor">
+            <b>کافه‌رستوران</b>
+            <p>طبقهٔ فوقانی، ۱۹ میز رو به شهر</p>
+            <span class="go">انتخاب میز ←</span>
+          </div>
+          <div class="ucard uc-ent" data-u="ent">
+            <b>ورودی و لابی</b>
+            <p>پذیرش و دسترسی به آسانسورها</p>
+            <span class="go">دیدن تصویر ←</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1114,14 +1143,41 @@ function enterPlan(){
   h.classList.add('fly');
   setTimeout(()=>{ go('plan'); h.classList.remove('fly'); flying = false; }, 640);
 }
-$('#floorSpot').onclick = enterPlan;
-
 /* ---- لایت‌باکس ورودی برج ---- */
 const lb = $('#lightbox');
 function openLB(){ lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
 function closeLB(){ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
-$('#entranceSpot').onclick = e => { e.stopPropagation(); openLB(); };
 $('#lbClose').onclick = closeLB;
+
+/* ---- واحدهای روی برج: دایره، خط راهنما و کارت توضیح ---- */
+const ACT = { floor: enterPlan, ent: openLB };
+const canHover = matchMedia('(hover:hover) and (pointer:fine)').matches;
+let hideT;
+function showUnit(u){
+  clearTimeout(hideT);
+  $$('.towerin [data-u]').forEach(e => e.classList.toggle('on', e.dataset.u === u));
+}
+function hideUnits(){ $$('.towerin [data-u]').forEach(e => e.classList.remove('on')); }
+function hideSoon(){ clearTimeout(hideT); hideT = setTimeout(hideUnits, 240); }
+
+$$('.udot').forEach(d => {
+  const u = d.dataset.u;
+  d.addEventListener('mouseenter', ()=>{ if(canHover) showUnit(u); });
+  d.addEventListener('mouseleave', ()=>{ if(canHover) hideSoon(); });
+  d.addEventListener('focus', ()=>{ if(canHover) showUnit(u); });
+  d.addEventListener('click', e => {
+    e.stopPropagation();
+    if(canHover) return ACT[u]();
+    const open = $(`.ucard[data-u="${u}"]`).classList.contains('on');
+    if(open) ACT[u](); else showUnit(u);
+  });
+});
+$$('.ucard').forEach(c => {
+  c.addEventListener('mouseenter', ()=>{ if(canHover) showUnit(c.dataset.u); });
+  c.addEventListener('mouseleave', ()=>{ if(canHover) hideSoon(); });
+  c.addEventListener('click', e => { e.stopPropagation(); ACT[c.dataset.u](); });
+});
+$('#homeWrap').addEventListener('click', ()=>{ if(!canHover) hideUnits(); });
 lb.onclick = e => { if(e.target === lb || e.target.tagName === 'FIGURE') closeLB(); };
 addEventListener('keydown', e => { if(e.key === 'Escape' && lb.classList.contains('on')) closeLB(); });
 
