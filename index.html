@@ -73,11 +73,11 @@ body.at-home header.top{display:none}
 .hint{font-size:12.5px;color:var(--mut2)}
 
 .tower{position:relative;display:grid;place-items:center}
-.towerin{position:relative;height:min(84vh,840px);aspect-ratio:1000/1333;transform-origin:50.2% 32%;
+.towerin{position:relative;width:min(100%,63vh,630px);height:auto;aspect-ratio:1000/1333;transform-origin:50.2% 32%;
   transition:transform .85s var(--ease),opacity .6s var(--ease)}
 .towerin img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;user-select:none;-webkit-user-drag:none}
 .towerin::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
-  box-shadow:inset 0 -90px 90px -40px rgba(11,12,14,.8),inset 0 0 0 1px rgba(255,255,255,.07)}
+  box-shadow:inset 0 -70px 70px -55px rgba(11,12,14,.65),inset 0 0 0 1px rgba(255,255,255,.07)}
 .floorspot{position:absolute;left:32%;width:36.5%;top:29.4%;height:5.2%;
   border:1.5px solid rgba(242,206,130,.95);border-radius:4px;background:rgba(242,206,130,.07);
   animation:spot 2.6s infinite;cursor:pointer;z-index:3}
@@ -100,6 +100,34 @@ body.at-home header.top{display:none}
 .backBtn:hover{border-color:var(--gold);color:var(--gold)}
 .brand{cursor:pointer}
 .brand:hover .logo{background:var(--gold-dim)}
+
+.entrancespot{position:absolute;left:42.5%;width:27.5%;top:86.2%;height:8.3%;
+  border:1.5px solid rgba(242,206,130,.9);border-radius:4px;background:rgba(242,206,130,.06);
+  animation:spot 2.6s .9s infinite;cursor:pointer;z-index:3}
+.entrancespot:hover{background:rgba(242,206,130,.16)}
+.entrancespot .lbl{position:absolute;bottom:calc(100% + 20px);left:50%;transform:translateX(-50%);white-space:nowrap;
+  padding:8px 16px;border-radius:999px;background:rgba(11,12,14,.88);border:1px solid rgba(242,206,130,.38);
+  backdrop-filter:blur(10px);font-size:12.5px;color:var(--gold2)}
+.entrancespot .lbl::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:20px;
+  background:linear-gradient(to bottom,rgba(242,206,130,.75),transparent)}
+.home.fly .entrancespot{opacity:0;transition:opacity .3s}
+
+/* ---------- lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:clamp(16px,4vw,46px);
+  background:rgba(6,7,8,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox figure{margin:0;width:100%;min-width:0;max-width:min(1120px,100%,98vh);transform:scale(.975);transition:transform .45s var(--ease)}
+.lightbox.on figure{transform:none}
+.lightbox img{display:block;margin:0 auto;width:100%;height:auto;max-height:74vh;object-fit:contain;border-radius:16px;
+  border:1px solid var(--line2);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.lightbox figcaption{display:flex;align-items:flex-end;gap:16px;padding:16px 4px 0}
+.lightbox figcaption b{display:block;font-size:16px;font-weight:600}
+.lightbox figcaption span{display:block;color:var(--mut);font-size:12.5px;margin-top:3px}
+.lbClose{position:absolute;top:clamp(14px,3vw,28px);inset-inline-end:clamp(14px,3vw,28px);
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);color:var(--txt);
+  display:grid;place-items:center;font-size:21px;line-height:1;background:rgba(11,12,14,.6);transition:.22s}
+.lbClose:hover{border-color:var(--gold);color:var(--gold)}
 
 /* ---------- views ---------- */
 .view{display:none;animation:fade .45s var(--ease)}
@@ -305,7 +333,7 @@ body.at-home header.top{display:none}
   .home{grid-template-columns:1fr;gap:26px;padding:26px 0 46px;min-height:0}
   .homeText{max-width:none}
   .hbrand{margin-bottom:22px}
-  .towerin{height:min(64vh,560px)}
+  .towerin{width:min(100%,48vh,420px)}
   .backBtn .t{display:none}
   .planrow,.planrow.has,.menurow{grid-template-columns:1fr}
   .picker{grid-template-columns:1fr}
@@ -335,8 +363,19 @@ body.at-home header.top{display:none}
   .facts b{font-size:17px}
   .floorspot .lbl{font-size:11px;padding:6px 12px;top:calc(100% + 16px)}
   .floorspot .lbl::before{height:16px}
-  .topin{height:60px;gap:10px}
+  .entrancespot .lbl{font-size:11px;padding:6px 12px;bottom:calc(100% + 14px)}
+  .entrancespot .lbl::after{height:14px}
+  .lightbox figcaption{flex-direction:column;align-items:flex-start;gap:6px}
+  .topin{height:60px;gap:8px}
   .brand span{display:none}
+  .brand b{font-size:12.5px}
+  .brand .logo{width:30px;height:30px;font-size:11.5px}
+  .sep{display:none}
+  .steps{gap:2px}
+  .step{padding:6px 7px}
+  .step i{width:18px;height:18px;font-size:10px}
+  .backBtn{padding:7px 10px}
+  .cartbtn{padding:7px 11px;font-size:11.5px}
   .grid2{grid-template-columns:1fr}
   .specs{grid-template-columns:1fr 1fr}
   .trow{grid-template-columns:1fr}
@@ -413,6 +452,9 @@ body.at-home header.top{display:none}
           <img src="tower.jpg" alt="برج، نمای غروب">
           <button class="floorspot" id="floorSpot" aria-label="ورود به طبقهٔ کافه‌رستوران">
             <span class="lbl">طبقهٔ کافه‌رستوران · انتخاب میز</span>
+          </button>
+          <button class="entrancespot" id="entranceSpot" aria-label="دیدن ورودی و لابی برج">
+            <span class="lbl">ورودی و لابی · دیدن تصویر</span>
           </button>
         </div>
       </div>
@@ -560,6 +602,19 @@ body.at-home header.top{display:none}
     <button class="btn g" id="mobCartBtn"></button>
   </div>
 </section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lbClose" id="lbClose" aria-label="بستن">×</button>
+  <figure>
+    <img src="entrance.jpg" alt="ورودی اصلی و لابی برج">
+    <figcaption>
+      <div>
+        <b>ورودی اصلی و لابی</b>
+        <span>پذیرش شبانه‌روزی، دسترسی مستقیم به آسانسورهای طبقهٔ کافه‌رستوران</span>
+      </div>
+    </figcaption>
+  </figure>
+</div>
 
 <!-- ================= 4. DONE ================= -->
 <section class="view" id="v-done">
@@ -1060,6 +1115,16 @@ function enterPlan(){
   setTimeout(()=>{ go('plan'); h.classList.remove('fly'); flying = false; }, 640);
 }
 $('#floorSpot').onclick = enterPlan;
+
+/* ---- لایت‌باکس ورودی برج ---- */
+const lb = $('#lightbox');
+function openLB(){ lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+function closeLB(){ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+$('#entranceSpot').onclick = e => { e.stopPropagation(); openLB(); };
+$('#lbClose').onclick = closeLB;
+lb.onclick = e => { if(e.target === lb || e.target.tagName === 'FIGURE') closeLB(); };
+addEventListener('keydown', e => { if(e.key === 'Escape' && lb.classList.contains('on')) closeLB(); });
+
 $('#enterBtn').onclick  = enterPlan;
 $('#goHome').onclick = ()=>go('home');
 $('#goHomeBrand').onclick = ()=>go('home');
