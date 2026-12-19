@@ -133,7 +133,8 @@ body.at-home header.top{display:none}
 .lightbox figcaption{display:flex;align-items:flex-end;gap:16px;padding:16px 4px 0}
 .lightbox figcaption b{display:block;font-size:16px;font-weight:600}
 .lightbox figcaption span{display:block;color:var(--mut);font-size:12.5px;margin-top:3px}
-.lbstage{position:relative;line-height:0}
+.lbframe{position:relative;line-height:0}
+.lbstage{position:relative;line-height:0;transition:opacity .28s var(--ease)}
 .lightbox img{transition:opacity .28s var(--ease)}
 .lbdot{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;
   border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.14);
@@ -151,12 +152,21 @@ body.at-home header.top{display:none}
   border:1px solid rgba(242,206,130,.42);color:var(--gold2);font-size:11.5px;line-height:1.6;
   opacity:0;pointer-events:none;transition:.25s var(--ease)}
 .lbdot:hover .lbl,.lbdot:focus-visible .lbl{opacity:1;transform:translateX(-50%)}
-.lbback{position:absolute;top:14px;inset-inline-start:14px;z-index:3;display:none;align-items:center;gap:7px;
+.lbback{position:absolute;top:14px;inset-inline-start:14px;z-index:4;display:flex;align-items:center;gap:7px;
   padding:8px 14px;border-radius:999px;background:rgba(11,12,14,.8);border:1px solid var(--line2);
   backdrop-filter:blur(10px);font-size:12px;color:var(--txt);line-height:1.6;transition:.22s}
 .lbback:hover{border-color:var(--gold);color:var(--gold)}
-.lightbox.lobby .lbdot{display:none}
-.lightbox.lobby .lbback{display:flex}
+.lbdot[hidden],.lbback[hidden]{display:none}
+.lightbox.pano .lbstage{overflow:hidden;border-radius:16px;border:1px solid var(--line2);
+  box-shadow:0 40px 90px rgba(0,0,0,.6);cursor:grab;touch-action:none;
+  width:100%;aspect-ratio:5/4;height:auto;max-height:min(76vh,600px);
+  background-repeat:no-repeat;background-size:auto 100%}
+.lightbox.pano .lbstage.grab{cursor:grabbing}
+.lightbox.pano img{display:none}
+.panohint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:none;z-index:3;
+  padding:7px 15px;border-radius:999px;background:rgba(11,12,14,.8);border:1px solid var(--line2);
+  backdrop-filter:blur(10px);font-size:11.5px;line-height:1.6;color:var(--mut);pointer-events:none}
+.lightbox.pano .panohint{display:block}
 .lbstep{margin-inline-start:auto;font-size:11.5px;color:var(--mut2);white-space:nowrap}
 .lbClose{position:absolute;top:clamp(14px,3vw,28px);inset-inline-end:clamp(14px,3vw,28px);
   width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);color:var(--txt);
@@ -283,6 +293,7 @@ body.at-home header.top{display:none}
 
 /* ---------- menu list ---------- */
 .menurow{display:grid;grid-template-columns:1fr 372px;gap:20px;align-items:start;padding-bottom:120px}
+.menurow>*,.planrow>*{min-width:0}
 .tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:0}
 .tab{padding:11px 18px;font-size:13.5px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;transition:.22s}
 .tab:hover{color:var(--txt)}
@@ -329,7 +340,8 @@ body.at-home header.top{display:none}
 .ci .x{color:var(--mut2);font-size:16px;width:24px;height:24px;border-radius:6px;transition:.2s}
 .ci .x:hover{color:var(--busy);background:rgba(181,84,75,.12)}
 .sums{padding:14px 18px;border-top:1px solid var(--line);font-size:13px}
-.sums div{display:flex;justify-content:space-between;padding:4px 0;color:var(--mut)}
+.sums div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:var(--mut)}
+.sums span{min-width:0}
 .sums div.tot{color:var(--txt);font-weight:600;font-size:15.5px;border-top:1px solid var(--line);margin-top:9px;padding-top:12px}
 .sums b{font-variant-numeric:tabular-nums}
 .cfoot{padding:0 18px 18px}
@@ -660,22 +672,25 @@ body.at-home header.top{display:none}
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <button class="lbClose" id="lbClose" aria-label="بستن">×</button>
   <figure>
-    <div class="lbstage">
-      <img id="lbImg" src="entrance.jpg" alt="ورودی اصلی برج">
-      <button class="lbdot" id="toLobby" style="left:52.25%;top:59.65%" aria-label="ورود به لابی">
-        <span class="lbl">ورود به لابی</span>
-      </button>
-      <button class="lbback" id="toEnt">
+    <div class="lbframe">
+      <div class="lbstage" id="lbStage">
+        <img id="lbImg" src="entrance.jpg" alt="ورودی اصلی برج">
+        <button class="lbdot" id="lbDot" style="left:52.25%;top:59.65%" aria-label="گام بعدی">
+          <span class="lbl">ورود به لابی</span>
+        </button>
+      </div>
+      <button class="lbback" id="lbBack" hidden>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-        بازگشت به ورودی
+        <span class="t">بازگشت به ورودی</span>
       </button>
+      <span class="panohint">برای چرخاندن، تصویر را بکشید</span>
     </div>
     <figcaption>
       <div>
         <b id="lbTitle">ورودی اصلی</b>
         <span id="lbDesc">از پلازا تا درِ شیشه‌ای لابی. روی نشانهٔ روی در بزنید تا وارد شوید.</span>
       </div>
-      <span class="lbstep" id="lbStep">۱ از ۲</span>
+      <span class="lbstep" id="lbStep">۱ از ۳</span>
     </figcaption>
   </figure>
 </div>
@@ -1180,39 +1195,87 @@ function enterPlan(){
 }
 /* ---- لایت‌باکس ورودی برج ---- */
 const lb = $('#lightbox');
+const LBSEQ = ['ent','lobby','hall'];
 const LBV = {
-  ent:   { src:'entrance.jpg', alt:'ورودی اصلی برج',
-           title:'ورودی اصلی',
-           desc:'از پلازا تا درِ شیشه‌ای لابی. روی نشانهٔ روی در بزنید تا وارد شوید.', step:'۱ از ۲' },
-  lobby: { src:'lobby.jpg', alt:'لابی اصلی برج',
-           title:'لابی اصلی',
-           desc:'سقف قاب‌بندی‌شده با لوسترهای کریستال و دسترسی مستقیم به آسانسورها', step:'۲ از ۲' }
+  ent:   { src:'entrance.jpg', alt:'ورودی اصلی برج', title:'ورودی',
+           desc:'از پلازا تا درِ شیشه‌ای لابی. روی نشانهٔ روی در بزنید تا وارد شوید.',
+           dot:{ x:'52.25%', y:'59.65%', label:'ورود به لابی' } },
+  lobby: { src:'lobby.jpg', alt:'لابی برج', title:'لابی',
+           desc:'سقف قاب‌بندی‌شده با لوسترهای کریستال و درِ ورودی سالن اصلی',
+           dot:{ x:'46.9%', y:'77.6%', label:'ورود به سالن' } },
+  hall:  { src:'hall.jpg', alt:'سالن اصلی لابی برج', title:'سالن اصلی',
+           desc:'سالن مرکزی با سقف طلایی و لوستر کریستال، در نمای ۳۶۰ درجه',
+           pano:true, ratio:1774/887 }
 };
 let lbView = 'ent';
+let panX = 0, panMin = 0;
+function panApply(){ $('#lbStage').style.backgroundPosition = `${Math.round(panX)}px center`; }
+function panReset(){
+  const st = $('#lbStage'), d = LBV[lbView] || {};
+  if(!d.pano){ st.style.backgroundImage = ''; st.style.backgroundPosition = ''; panX = panMin = 0; return; }
+  st.style.backgroundImage = `url("${d.src}")`;
+  panMin = Math.min(0, st.clientWidth - st.clientHeight * d.ratio);
+  panX = panMin / 2; panApply();
+}
 function paintLB(v){
-  const d = LBV[v], img = $('#lbImg');
+  const d = LBV[v], i = LBSEQ.indexOf(v);
+  const img = $('#lbImg'), dot = $('#lbDot'), back = $('#lbBack');
   img.src = d.src; img.alt = d.alt;
   $('#lbTitle').textContent = d.title;
   $('#lbDesc').textContent  = d.desc;
-  $('#lbStep').textContent  = d.step;
-  lb.classList.toggle('lobby', v === 'lobby');
+  $('#lbStep').textContent  = `${fa(i+1)} از ${fa(LBSEQ.length)}`;
+  lb.classList.toggle('pano', !!d.pano);
+  dot.hidden = !d.dot;
+  if(d.dot){ dot.style.left = d.dot.x; dot.style.top = d.dot.y; $('.lbl', dot).textContent = d.dot.label; }
+  back.hidden = i === 0;
+  if(i > 0) $('.t', back).textContent = 'بازگشت به ' + LBV[LBSEQ[i-1]].title;
   lbView = v;
+  panReset();
 }
 function setLBView(v){
-  if(v === lbView) return;
-  const img = $('#lbImg');
-  img.style.opacity = 0;
-  setTimeout(()=>{ paintLB(v); img.style.opacity = 1; }, 260);
+  if(!v || v === lbView) return;
+  const st = $('#lbStage');
+  st.style.opacity = 0;
+  setTimeout(()=>{ paintLB(v); st.style.opacity = 1; }, 260);
+}
+function stepLB(n){
+  const i = LBSEQ.indexOf(lbView) + n;
+  if(i >= 0 && i < LBSEQ.length) setLBView(LBSEQ[i]);
 }
 function openLB(){
-  if(lbView !== 'ent'){ $('#lbImg').style.opacity = 1; paintLB('ent'); }
-  new Image().src = LBV.lobby.src;
+  $('#lbStage').style.opacity = 1;
+  if(lbView !== 'ent') paintLB('ent');
+  LBSEQ.slice(1).forEach(k => { new Image().src = LBV[k].src; });
   lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
 }
 function closeLB(){ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
 $('#lbClose').onclick = closeLB;
-$('#toLobby').onclick = e => { e.stopPropagation(); setLBView('lobby'); };
-$('#toEnt').onclick   = e => { e.stopPropagation(); setLBView('ent'); };
+$('#lbDot').onclick  = e => { e.stopPropagation(); stepLB(1); };
+$('#lbBack').onclick = e => { e.stopPropagation(); stepLB(-1); };
+addEventListener('resize', panReset);
+
+/* کشیدن پانورامای ۳۶۰ */
+let lbDragged = false;
+(() => {
+  const st = $('#lbStage');
+  let down = false, sx = 0, sp = 0;
+  st.addEventListener('pointerdown', e => {
+    if(!lb.classList.contains('pano') || !panMin) return;
+    down = true; lbDragged = false; sx = e.clientX; sp = panX;
+    st.classList.add('grab');
+    try{ st.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  addEventListener('pointermove', e => {
+    if(!down) return;
+    const d = e.clientX - sx;
+    if(Math.abs(d) > 3) lbDragged = true;
+    panX = Math.max(panMin, Math.min(0, sp + d));
+    panApply();
+  });
+  const up = () => { if(!down) return; down = false; st.classList.remove('grab'); setTimeout(()=>{ lbDragged = false; }, 80); };
+  addEventListener('pointerup', up);
+  addEventListener('pointercancel', up);
+})();
 
 /* ---- واحدهای روی برج: دایره، خط راهنما و کارت توضیح ---- */
 const ACT = { floor: enterPlan, ent: openLB };
@@ -1243,7 +1306,7 @@ $$('.ucard').forEach(c => {
   c.addEventListener('click', e => { e.stopPropagation(); ACT[c.dataset.u](); });
 });
 $('#homeWrap').addEventListener('click', ()=>{ if(!canHover) hideUnits(); });
-lb.onclick = e => { if(e.target === lb || e.target.tagName === 'FIGURE') closeLB(); };
+lb.onclick = e => { if(lbDragged) return; if(e.target === lb || e.target.tagName === 'FIGURE') closeLB(); };
 addEventListener('keydown', e => { if(e.key === 'Escape' && lb.classList.contains('on')) closeLB(); });
 
 $('#enterBtn').onclick  = enterPlan;
