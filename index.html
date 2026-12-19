@@ -169,9 +169,44 @@ body.at-home header.top{display:none}
   color:var(--txt);transition:.22s}
 .panoNav:hover{background:var(--gold);border-color:var(--gold);color:#0B0C0E}
 .panoNav:disabled{opacity:.25;cursor:not-allowed;background:rgba(11,12,14,.72);border-color:var(--line2);color:var(--txt)}
-.panoNav.l{left:14px}
+.panoNav.l{left:auto;right:72px}
 .panoNav.r{right:14px}
 .lightbox.pano .panoNav{display:grid}
+
+/* راهنمای طبقات روی اسلاید پانوراما */
+.floors{position:absolute;left:16px;top:16px;bottom:16px;z-index:5;width:clamp(186px,30%,250px);
+  display:none;flex-direction:column;overflow:hidden;border-radius:14px;text-align:start;
+  background:rgba(12,14,17,.58);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:0 18px 46px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);
+  animation:floorsIn .4s var(--ease) both}
+@keyframes floorsIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.lightbox.pano.floorsOn .floors{display:flex}
+.floors .fh{display:flex;align-items:center;gap:8px;padding:12px 14px;
+  border-bottom:1px solid rgba(255,255,255,.14);flex-shrink:0}
+.floors .fh b{font-size:12.5px;font-weight:600;color:#fff;line-height:1.6;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.floors .fx{margin-inline-start:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  color:rgba(255,255,255,.75);font-size:16px;line-height:1;transition:.2s}
+.floors .fx:hover{background:rgba(255,255,255,.14);color:#fff}
+.floors .fb{overflow-y:auto;padding:6px 0 10px;flex:1;scrollbar-width:thin}
+.floors .fb::-webkit-scrollbar{width:4px}
+.floors .fb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:4px}
+.floors h4{margin:11px 14px 5px;font-size:10px;letter-spacing:.14em;color:var(--gold2);font-weight:500;
+  text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.floors .fr{display:flex;align-items:baseline;gap:8px;padding:5px 14px;font-size:11.5px;line-height:1.7;
+  color:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.floors .fr i{font-style:normal;flex-shrink:0;min-width:40px;font-size:10.5px;
+  color:var(--gold2);font-variant-numeric:tabular-nums}
+.floors .fr.on{color:#fff;background:rgba(242,206,130,.16);
+  box-shadow:inset -2px 0 0 var(--gold)}
+.floors .ff{padding:9px 14px;border-top:1px solid rgba(255,255,255,.14);flex-shrink:0;
+  font-size:10.5px;color:rgba(255,255,255,.62);line-height:1.7;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.floorsBtn{position:absolute;left:16px;top:16px;z-index:5;display:none;align-items:center;gap:7px;
+  padding:9px 15px;border-radius:999px;line-height:1.6;
+  background:rgba(14,16,20,.6);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:12px;color:#fff;transition:.22s}
+.floorsBtn:hover{border-color:var(--gold);color:var(--gold2)}
+.lightbox.pano:not(.floorsOn) .floorsBtn{display:flex}
 .lightbox.pano img{display:none}
 .panohint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:none;z-index:3;
   padding:7px 15px;border-radius:999px;background:rgba(11,12,14,.8);border:1px solid var(--line2);
@@ -386,6 +421,7 @@ body.at-home header.top{display:none}
 /* ---------- mobile ---------- */
 .sheetbg{display:none}
 @media(max-width:1020px){
+  .floors{left:10px;right:10px;top:10px;bottom:auto;height:min(340px,62vh);width:auto}
   .units .ld{display:none}
   .uc-ent{top:12px;bottom:auto;transform:translateY(-10px)}
   .uc-ent.on{transform:none}
@@ -693,6 +729,34 @@ body.at-home header.top{display:none}
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
         <span class="t">بازگشت به ورودی</span>
       </button>
+      <button class="floorsBtn" id="floorsBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        راهنمای طبقات
+      </button>
+      <aside class="floors" id="floors">
+        <div class="fh">
+          <b>راهنمای طبقات برج</b>
+          <button class="fx" id="floorsX" aria-label="بستن">×</button>
+        </div>
+        <div class="fb">
+          <h4>بالای برج</h4>
+          <div class="fr"><i>گنبد</i>کاربری علمی و گردشگری</div>
+          <div class="fr on"><i>بام</i>رستوران گردان و کافه</div>
+          <div class="fr"><i>بام</i>استودیو پخش زنده</div>
+          <div class="fr"><i>بام</i>سالن همایش‌های تجاری</div>
+          <h4>طبقات</h4>
+          <div class="fr"><i>۲۶ تا ۳۱</i>هتل ۵ ستاره</div>
+          <div class="fr"><i>۶ تا ۳۱</i>واحدهای اداری و خدماتی</div>
+          <div class="fr"><i>۱ تا ۵</i>واحدهای تجاری و خدماتی</div>
+          <h4>همکف و پایین</h4>
+          <div class="fr on"><i>همکف</i>لابی ورودی، بخش عمومی و اختصاصی</div>
+          <div class="fr"><i>همکف</i>نمایشگاه دستاوردها</div>
+          <div class="fr"><i>همکف</i>سالن ورزشی</div>
+          <div class="fr"><i>همکف</i>آمفی‌تئاتر</div>
+          <div class="fr"><i>زیرزمین</i>۵ طبقه پارکینگ</div>
+        </div>
+        <div class="ff">۳۷ طبقه · حدود ۱۵۲ متر · حدود ۳۳۰ واحد تجاری، خدماتی و اداری</div>
+      </aside>
       <button class="panoNav l" id="panoL" aria-label="چرخش به چپ">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
@@ -1250,6 +1314,7 @@ function paintLB(v){
   $('#lbDesc').textContent  = d.desc;
   $('#lbStep').textContent  = `${fa(i+1)} از ${fa(LBSEQ.length)}`;
   lb.classList.toggle('pano', !!d.pano);
+  lb.classList.toggle('floorsOn', !!d.pano && innerWidth > 1020);
   dot.hidden = !d.dot;
   if(d.dot){ dot.style.left = d.dot.x; dot.style.top = d.dot.y; $('.lbl', dot).textContent = d.dot.label; }
   back.hidden = i === 0;
@@ -1321,6 +1386,8 @@ let lbDragged = false;
   }, {passive:false});
 
   const nudge = () => Math.max(120, $('#lbStage').clientWidth * 0.42);
+  $('#floorsBtn').onclick = e => { e.stopPropagation(); lb.classList.add('floorsOn'); };
+  $('#floorsX').onclick   = e => { e.stopPropagation(); lb.classList.remove('floorsOn'); };
   $('#panoL').onclick = e => { e.stopPropagation(); panBy(nudge()); };
   $('#panoR').onclick = e => { e.stopPropagation(); panBy(-nudge()); };
   addEventListener('keydown', e => {
