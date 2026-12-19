@@ -158,10 +158,20 @@ body.at-home header.top{display:none}
 .lbback:hover{border-color:var(--gold);color:var(--gold)}
 .lbdot[hidden],.lbback[hidden]{display:none}
 .lightbox.pano .lbstage{overflow:hidden;border-radius:16px;border:1px solid var(--line2);
-  box-shadow:0 40px 90px rgba(0,0,0,.6);cursor:grab;touch-action:none;
+  box-shadow:0 40px 90px rgba(0,0,0,.6);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
   width:100%;aspect-ratio:5/4;height:auto;max-height:min(76vh,600px);
-  background-repeat:no-repeat;background-size:auto 100%}
-.lightbox.pano .lbstage.grab{cursor:grabbing}
+  background-repeat:no-repeat;background-size:auto 100%;
+  transition:opacity .28s var(--ease),background-position .45s var(--ease)}
+.lightbox.pano .lbstage.grab{cursor:grabbing;transition:opacity .28s var(--ease)}
+.panoNav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;display:none;
+  width:46px;height:46px;border-radius:50%;place-items:center;
+  background:rgba(11,12,14,.72);border:1px solid var(--line2);backdrop-filter:blur(10px);
+  color:var(--txt);transition:.22s}
+.panoNav:hover{background:var(--gold);border-color:var(--gold);color:#0B0C0E}
+.panoNav:disabled{opacity:.25;cursor:not-allowed;background:rgba(11,12,14,.72);border-color:var(--line2);color:var(--txt)}
+.panoNav.l{left:14px}
+.panoNav.r{right:14px}
+.lightbox.pano .panoNav{display:grid}
 .lightbox.pano img{display:none}
 .panohint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:none;z-index:3;
   padding:7px 15px;border-radius:999px;background:rgba(11,12,14,.8);border:1px solid var(--line2);
@@ -683,7 +693,13 @@ body.at-home header.top{display:none}
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
         <span class="t">بازگشت به ورودی</span>
       </button>
-      <span class="panohint">برای چرخاندن، تصویر را بکشید</span>
+      <button class="panoNav l" id="panoL" aria-label="چرخش به چپ">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="panoNav r" id="panoR" aria-label="چرخش به راست">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <span class="panohint">بکشید یا فلش‌ها را بزنید</span>
     </div>
     <figcaption>
       <div>
@@ -1209,7 +1225,16 @@ const LBV = {
 };
 let lbView = 'ent';
 let panX = 0, panMin = 0;
-function panApply(){ $('#lbStage').style.backgroundPosition = `${Math.round(panX)}px center`; }
+function panApply(){
+  $('#lbStage').style.backgroundPosition = `${Math.round(panX)}px center`;
+  const l = $('#panoL'), r = $('#panoR');
+  if(l && r){ l.disabled = panX >= -0.5; r.disabled = panX <= panMin + 0.5; }
+}
+function panBy(dx){
+  if(!panMin) return;
+  panX = Math.max(panMin, Math.min(0, panX + dx));
+  panApply();
+}
 function panReset(){
   const st = $('#lbStage'), d = LBV[lbView] || {};
   if(!d.pano){ st.style.backgroundImage = ''; st.style.backgroundPosition = ''; panX = panMin = 0; return; }
@@ -1259,22 +1284,50 @@ let lbDragged = false;
 (() => {
   const st = $('#lbStage');
   let down = false, sx = 0, sp = 0;
-  st.addEventListener('pointerdown', e => {
-    if(!lb.classList.contains('pano') || !panMin) return;
-    down = true; lbDragged = false; sx = e.clientX; sp = panX;
-    st.classList.add('grab');
-    try{ st.setPointerCapture(e.pointerId); }catch(err){}
-  });
-  addEventListener('pointermove', e => {
-    if(!down) return;
-    const d = e.clientX - sx;
+
+  const start = x => {
+    if(!lb.classList.contains('pano')) return;
+    if(!panMin) panReset();
+    if(!panMin) return;
+    down = true; lbDragged = false; sx = x; sp = panX; st.classList.add('grab');
+  };
+  const move = x => {
+    if(!down) return false;
+    const d = x - sx;
     if(Math.abs(d) > 3) lbDragged = true;
     panX = Math.max(panMin, Math.min(0, sp + d));
     panApply();
+    return true;
+  };
+  const end = () => {
+    if(!down) return;
+    down = false; st.classList.remove('grab');
+    setTimeout(()=>{ lbDragged = false; }, 80);
+  };
+
+  st.addEventListener('mousedown', e => { start(e.clientX); if(down) e.preventDefault(); });
+  addEventListener('mousemove', e => move(e.clientX));
+  addEventListener('mouseup', end);
+
+  st.addEventListener('touchstart', e => { if(e.touches[0]) start(e.touches[0].clientX); }, {passive:true});
+  st.addEventListener('touchmove',  e => { if(e.touches[0] && move(e.touches[0].clientX)) e.preventDefault(); }, {passive:false});
+  addEventListener('touchend', end);
+  addEventListener('touchcancel', end);
+
+  st.addEventListener('wheel', e => {
+    if(!lb.classList.contains('pano') || !panMin) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    panBy(-d); e.preventDefault();
+  }, {passive:false});
+
+  const nudge = () => Math.max(120, $('#lbStage').clientWidth * 0.42);
+  $('#panoL').onclick = e => { e.stopPropagation(); panBy(nudge()); };
+  $('#panoR').onclick = e => { e.stopPropagation(); panBy(-nudge()); };
+  addEventListener('keydown', e => {
+    if(!lb.classList.contains('on') || !lb.classList.contains('pano')) return;
+    if(e.key === 'ArrowLeft')  panBy(nudge());
+    if(e.key === 'ArrowRight') panBy(-nudge());
   });
-  const up = () => { if(!down) return; down = false; st.classList.remove('grab'); setTimeout(()=>{ lbDragged = false; }, 80); };
-  addEventListener('pointerup', up);
-  addEventListener('pointercancel', up);
 })();
 
 /* ---- واحدهای روی برج: دایره، خط راهنما و کارت توضیح ---- */
