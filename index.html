@@ -88,6 +88,8 @@ body.at-home header.top{display:none}
 .facts b{display:block;font-size:19px;color:var(--gold2);font-weight:600;line-height:1.4}
 .facts span{font-size:11px;color:rgba(255,255,255,.66)}
 .cta{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.ctasec{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.cta .btn.ghost{padding:12px 17px;font-size:12.5px}
 .cta .btn{width:auto;padding:13px 23px;font-size:13.5px}
 .btn.ghost{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.07)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold2);background:rgba(242,206,130,.12)}
@@ -276,6 +278,19 @@ body.at-home header.top{display:none}
 .astats div{background:var(--surf);padding:16px 18px}
 .astats b{display:block;font-size:22px;font-weight:600;color:var(--gold2);line-height:1.4;font-variant-numeric:tabular-nums}
 .astats span{font-size:11.5px;color:var(--mut2)}
+.fsec{margin:30px 0 13px;font-size:11.5px;letter-spacing:.11em;color:var(--mut2)}
+.fsec:first-child{margin-top:0}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.fcard{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  transition:border-color .3s var(--ease)}
+.fcard:hover{border-color:var(--line2)}
+.fcard.hi{border-color:rgba(242,206,130,.45)}
+.fcard .bdg{display:inline-block;font-size:10.5px;color:var(--gold2);letter-spacing:.06em;
+  border:1px solid rgba(242,206,130,.32);border-radius:999px;padding:3px 10px;margin-bottom:11px}
+.fcard h3{margin:0 0 9px;font-size:15.5px;font-weight:600;color:var(--txt)}
+.fcard p{margin:0 0 10px;font-size:13.5px;line-height:2.08;color:var(--mut)}
+.fcard p:last-child{margin-bottom:0}
+.fcard .fgo{margin-top:12px;padding:9px 15px;font-size:12.5px}
 .prose h3{margin:28px 0 12px;font-size:16px;font-weight:600;color:var(--txt)}
 .prose h3:first-child{margin-top:0}
 .prose p{margin:0 0 13px;font-size:14.5px;line-height:2.15;color:var(--mut)}
@@ -527,12 +542,13 @@ body.at-home header.top{display:none}
   .ucard.on{transform:translateY(-50%) scale(1)}
   .u-narrow{display:none}
   .uc-floor{right:81.12%;top:32.29%;width:clamp(138px,12%,206px);transform-origin:center right}
-  .uc-ent{left:32.1%;top:88.63%;width:clamp(148px,12%,200px);transform-origin:center left}
+  .uc-ent{left:32.1%;top:87.32%;width:clamp(148px,12%,200px);transform-origin:center left}
   .planrow.has .panel{animation:panelIn .5s .1s var(--ease) both}
   @keyframes panelIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
 }
 @media(max-width:640px){
   .astats{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr}
   .arow{flex-direction:column}
   .facts{gap:18px}
   .facts b{font-size:17px}
@@ -609,8 +625,8 @@ body.at-home header.top{display:none}
           <path class="ld" pathLength="1" d="M505,247 H388"/>
         </g>
         <g class="ug" data-u="ent">
-          <polygon points="498,670 604,648 604,686 498,708"/>
-          <path class="ld" pathLength="1" d="M551,678 H660"/>
+          <polygon points="530,670 604,637 604,668 530,699"/>
+          <path class="ld" pathLength="1" d="M567,668 H660"/>
         </g>
       </svg>
       <svg class="units u-narrow" viewBox="360 0 1000 1333" preserveAspectRatio="none" aria-hidden="true">
@@ -624,7 +640,7 @@ body.at-home header.top{display:none}
         </g>
       </svg>
       <button class="udot" data-u="floor" data-cx="505" data-cy="247" data-nx="861" data-ny="427" aria-label="طبقهٔ کافه‌رستوران"></button>
-      <button class="udot" data-u="ent" data-cx="551" data-cy="678" data-nx="985" data-ny="1178" aria-label="ورودی و لابی برج"></button>
+      <button class="udot" data-u="ent" data-cx="567" data-cy="668" data-nx="985" data-ny="1178" aria-label="ورودی و لابی برج"></button>
       <div class="ucard uc-floor" data-u="floor">
         <b>کافه رستوران</b>
         <p>طبقهٔ ۲۸، ۱۹ میز رو به شهر</p>
@@ -651,7 +667,10 @@ body.at-home header.top{display:none}
         </ul>
         <div class="cta">
           <button class="btn g" id="enterBtn">انتخاب میز و سفارش</button>
-          <button class="btn ghost" id="aboutBtn">دربارهٔ مرکز تجارت جهانی</button>
+          <span class="ctasec">
+            <button class="btn ghost" id="aboutBtn">دربارهٔ مرکز تجارت جهانی</button>
+            <button class="btn ghost" id="floorsBtn">توضیح واحدها و طبقات</button>
+          </span>
           <span class="hint">یا روی طبقهٔ روشن برج بزنید</span>
         </div>
       </div>
@@ -660,6 +679,21 @@ body.at-home header.top{display:none}
 </section>
 
 <!-- ================= ABOUT WTC ================= -->
+<section class="view" id="v-floors">
+  <div class="wrap" style="max-width:980px">
+    <div class="vhead">
+      <div class="kicker">راهنمای برج</div>
+      <h1>واحدها و طبقات برج</h1>
+      <p>هر طبقهٔ برج مرکز تجارت جهانی تبریز به چه کاری اختصاص دارد، از پارکینگ زیر همکف تا گنبد مینا.</p>
+    </div>
+    <div id="floorsPage"></div>
+    <div class="arow">
+      <button class="btn o sm" data-go="home">بازگشت به نمای برج</button>
+      <button class="btn g" id="floorsCta">انتخاب میز و سفارش</button>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="v-about">
   <div class="wrap" style="max-width:880px">
     <div class="vhead">
@@ -1158,7 +1192,7 @@ sheetbg.onclick = closeSheet;
 /* =======================================================================
    ۵) ناوبری بین مراحل
    ======================================================================= */
-const STEPOF = { home:-1, about:-1, plan:0, book:1, pick:2, menu:2, done:3 };
+const STEPOF = { home:-1, about:-1, floors:-1, plan:0, book:1, pick:2, menu:2, done:3 };
 let CUR = 'home';
 
 function go(v){
@@ -1571,6 +1605,26 @@ function closeFloor(){
 $$('.floors .fr').forEach(r => r.addEventListener('click', e => { e.stopPropagation(); openFloor(r.dataset.f); }));
 $('#fdX').onclick = e => { e.stopPropagation(); closeFloor(); };
 $('#fdCta').onclick = e => { e.stopPropagation(); closeFloor(); closeLB(); go('plan'); };
+const FLOOR_GROUPS = [
+  ['همکف و پایین', ['parking','lobby','expo','gym','amphi']],
+  ['طبقات',        ['offices','cafe','hotel']],
+  ['بالای برج',    ['dome']]
+];
+(function renderFloorsPage(){
+  const esc = t => t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  $('#floorsPage').innerHTML = FLOOR_GROUPS.map(([sec, ids]) =>
+    `<div class="fsec">${esc(sec)}</div><div class="fgrid">` + ids.map(id => {
+      const d = FLOORS[id]; if(!d) return '';
+      return `<article class="fcard${d.cta?' hi':''}">
+        <span class="bdg">${esc(d.badge)}</span>
+        <h3>${esc(d.title)}</h3>
+        ${d.p.map(t=>`<p>${esc(t)}</p>`).join('')}
+        ${d.cta?`<button class="btn g fgo" data-go="plan">${esc(d.cta)}</button>`:''}
+      </article>`;
+    }).join('') + '</div>'
+  ).join('');
+  $$('#floorsPage [data-go]').forEach(b => b.onclick = ()=>go(b.dataset.go));
+})();
   $('#floorsBtn').onclick = e => { e.stopPropagation(); lb.classList.add('floorsOn'); };
   $('#floorsX').onclick   = e => { e.stopPropagation(); lb.classList.remove('floorsOn'); closeFloor(); };
   $('#panoL').onclick = e => { e.stopPropagation(); panBy(nudge()); };
@@ -1617,6 +1671,9 @@ addEventListener('keydown', e => { if(e.key === 'Escape' && lb.classList.contain
 $('#enterBtn').onclick  = enterPlan;
 $('#goHome').onclick = ()=>go('home');
 $('#aboutBtn').onclick = ()=>go('about');
+$('#floorsBtn').onclick = ()=>go('floors');
+$('#floorsCta').onclick = ()=>go('plan');
+
 $('#goHomeBrand').onclick = ()=>go('home');
 
 $('#again').onclick = ()=>{
