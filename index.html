@@ -378,6 +378,7 @@ body.at-home header.top{display:none}
 .flgo{width:auto;margin-top:15px;padding:11px 19px;font-size:12.5px}
 
 .fltower{position:sticky;top:96px}
+.flback{display:block;width:100%;margin-top:12px;padding:12px 16px;font-size:12.5px}
 .fltower-in{border:1px solid var(--line);border-radius:18px;background:var(--surf);overflow:hidden}
 .flt-fig{position:relative;line-height:0}
 .flt-fig img{width:100%;height:auto;display:block}
@@ -652,7 +653,7 @@ body.at-home header.top{display:none}
   .ucard.on{transform:translateY(-50%) scale(1)}
   .u-narrow{display:none}
   .uc-floor{right:81.22%;top:32.03%;width:clamp(138px,12%,206px);transform-origin:center right}
-  .uc-ent{left:32.3%;top:89.4%;width:clamp(148px,12%,200px);transform-origin:center left}
+  .uc-ent{left:32.5%;top:87.7%;width:clamp(148px,12%,200px);transform-origin:center left}
   .planrow.has .panel{animation:panelIn .5s .1s var(--ease) both}
   @keyframes panelIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
 }
@@ -667,7 +668,9 @@ body.at-home header.top{display:none}
   .flstats li:nth-child(even){padding-inline-start:18px}
   .flstats b{font-size:21px}
   .flbody{grid-template-columns:1fr;gap:0}
-  .fltower{display:none}
+  .fltower{position:static}
+  .fltower-in{display:none}
+  .flback{margin:26px 0 70px}
   .flrow{grid-template-columns:62px 1fr;gap:14px;padding:18px 14px 18px 0}
   .flnum b{font-size:19px}
   .flmain h3{font-size:15.5px}
@@ -749,8 +752,8 @@ body.at-home header.top{display:none}
           <path class="ld" pathLength="1" d="M518,245 H386"/>
         </g>
         <g class="ug" data-u="ent">
-          <polygon points="506,660 568,676 568,697 506,698"/>
-          <path class="ld" pathLength="1" d="M540,684 H664"/>
+          <polygon points="531,671 598,648 598,672 531,695"/>
+          <path class="ld" pathLength="1" d="M564,671 H668"/>
         </g>
       </svg>
       <svg class="units u-narrow" viewBox="360 0 1000 1333" preserveAspectRatio="none" aria-hidden="true">
@@ -763,12 +766,12 @@ body.at-home header.top{display:none}
           <path class="ld" pathLength="1" d="M985,1178 H1050"/>
         </g>
       </svg>
-      <i class="beacon b0" data-bx="495" data-by="26"  data-bnx="865" data-bny="33"></i>
-      <i class="beacon b1" data-bx="392" data-by="188" data-bnx="689" data-bny="308"></i>
-      <i class="beacon b2" data-bx="498" data-by="201" data-bnx="898" data-bny="289"></i>
-      <i class="beacon b3" data-bx="601" data-by="190" data-bnx="1036" data-bny="326"></i>
+      <i class="beacon b0" data-bx="497" data-by="31"  data-bnx="865" data-bny="33"></i>
+      <i class="beacon b1" data-bx="397" data-by="186" data-bnx="689" data-bny="308"></i>
+      <i class="beacon b2" data-bx="517" data-by="175" data-bnx="898" data-bny="289"></i>
+      <i class="beacon b3" data-bx="595" data-by="194" data-bnx="1036" data-bny="326"></i>
       <button class="udot" data-u="floor" data-cx="518" data-cy="245" data-nx="861" data-ny="427" aria-label="طبقهٔ کافه‌رستوران"></button>
-      <button class="udot" data-u="ent" data-cx="540" data-cy="684" data-nx="985" data-ny="1178" aria-label="ورودی و لابی برج"></button>
+      <button class="udot" data-u="ent" data-cx="564" data-cy="671" data-nx="985" data-ny="1178" aria-label="ورودی و لابی برج"></button>
       <div class="flchip" id="flChip" aria-hidden="true"><b></b><span></span></div>
       <div class="ucard uc-floor" data-u="floor">
         <b>کافه رستوران</b>
@@ -840,12 +843,8 @@ body.at-home header.top{display:none}
             <b id="fltTitle">لابی ورودی</b>
           </div>
         </div>
+        <button class="btn o flback" data-go="home">بازگشت به نمای برج</button>
       </aside>
-    </div>
-
-    <div class="arow">
-      <button class="btn o sm" data-go="home">بازگشت به نمای برج</button>
-      <button class="btn g" id="floorsCta">انتخاب میز و سفارش</button>
     </div>
   </div>
 </section>
@@ -2044,7 +2043,6 @@ $('#enterBtn').onclick  = enterPlan;
 $('#goHome').onclick = ()=>go('home');
 $('#aboutBtn').onclick = ()=>go('about');
 $('#unitsBtn').onclick = ()=>go('floors');
-$('#floorsCta').onclick = ()=>go('plan');
 
 $('#goHomeBrand').onclick = ()=>go('home');
 
