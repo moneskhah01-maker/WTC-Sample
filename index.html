@@ -62,6 +62,20 @@ body.at-home header.top{display:none}
   transform:translateX(-24.6%);transform-origin:24.6% 32.3%;
   background:url(hero2.jpg) center/100% 100% no-repeat;
   transition:transform .85s var(--ease),opacity .6s var(--ease)}
+.hlay{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;
+  background-size:100% 100%;background-position:center;background-repeat:no-repeat;will-change:opacity}
+.heroImg{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.heroImg.drag{cursor:grabbing}
+.heroImg.drag .ucard,.heroImg.drag .flchip{opacity:0!important;visibility:hidden!important}
+.heroImg.drag #flBands polygon{pointer-events:none}
+.h360{position:absolute;z-index:7;inset-inline:auto;left:13.6%;bottom:7.5%;display:flex;align-items:center;
+  gap:7px;font-size:11px;letter-spacing:.05em;color:var(--gold2);pointer-events:none;
+  background:rgba(12,14,18,.5);backdrop-filter:blur(9px);border:1px solid rgba(242,206,130,.26);
+  border-radius:999px;padding:7px 13px;opacity:.92;transition:opacity .4s var(--ease)}
+.h360 svg{animation:tagspin 6s linear infinite}
+.heroImg.spun .h360{opacity:0}
+@media(prefers-reduced-motion:reduce){.h360 svg{animation:none}}
+@media(max-width:1020px){.hlay,.h360{display:none}.heroImg{cursor:default}}
 .clouds{position:absolute;top:0;left:0;right:0;height:52.29%;pointer-events:none;z-index:1;
   background:url(sky.webp) repeat-x;background-size:200% 100%;
   animation:drift 150s linear infinite;
@@ -126,10 +140,10 @@ body.at-home header.top{display:none}
 
 /* نوار هر طبقه روی نمای برج */
 .flbands{pointer-events:none}
-.flbands polygon{fill:transparent;stroke:transparent;stroke-width:1.1;
+.flbands polygon,.flbands path{fill:transparent;stroke:transparent;stroke-width:1.1;
   vector-effect:non-scaling-stroke;pointer-events:all;cursor:pointer;
   transition:fill .18s var(--ease),stroke .18s var(--ease)}
-.flbands polygon:hover{fill:rgba(242,206,130,.26);stroke:rgba(242,206,130,.95)}
+.flbands polygon:hover,.flbands path:hover{fill:rgba(242,206,130,.26);stroke:rgba(242,206,130,.95)}
 .flbands polygon.cafe:hover{fill:rgba(242,206,130,.3)}
 .flchip{position:absolute;z-index:5;inset-inline-start:auto;left:18.9%;
   transform:translate(-100%,-50%) translateX(-6px);
@@ -878,6 +892,10 @@ body.at-home header.top{display:none}
 <section class="view on" id="v-home">
   <div class="hero" id="heroWrap">
     <div class="heroImg" id="heroImg">
+      <i class="hlay" style="background-image:url(h1.webp);opacity:1"></i>
+      <i class="hlay" style="background-image:url(h2.webp)"></i>
+      <i class="hlay" style="background-image:url(h3.webp)"></i>
+      <i class="hlay" style="background-image:url(h4.webp)"></i>
       <div class="clouds c2"></div>
       <div class="clouds c1"></div>
       <svg class="units u-wide" viewBox="0 0 2055 765" preserveAspectRatio="none" aria-hidden="true">
@@ -906,6 +924,7 @@ body.at-home header.top{display:none}
       <i class="beacon b3" data-bx="595" data-by="194" data-bnx="1036" data-bny="326"></i>
       <button class="udot" data-u="floor" data-cx="518" data-cy="245" data-nx="861" data-ny="427" aria-label="طبقهٔ کافه‌رستوران"></button>
       <button class="udot" data-u="ent" data-cx="564" data-cy="678" data-nx="985" data-ny="1178" aria-label="ورودی و لابی برج"></button>
+      <div class="h360"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 11-3.2-6.9"/><path d="M21 3v5h-5"/></svg>برج را بکشید تا ۳۶۰ درجه بچرخد</div>
       <div class="flchip" id="flChip" aria-hidden="true"><b></b><span></span></div>
       <div class="ucard uc-floor" data-u="floor">
         <b>کافه رستوران</b>
@@ -1772,76 +1791,175 @@ layoutHero();
 addEventListener('resize', layoutHero);
 
 /* ---------- تفکیک طبقات روی نمای برج ---------- */
-(function floorBands(){
-  const svg = $('#flBands'), chip = $('#flChip');
-  if(!svg || !chip) return;
+/* ---------- برج هیرو: چرخش ۳۶۰ درجه با کشیدن، و تفکیک طبقات روی هر زاویه ---------- */
+(function heroTower(){
+  const img = $('#heroImg'), bandsG = $('#flBands'), chip = $('#flChip');
+  if(!img || !bandsG || !chip) return;
 
-  /* هندسهٔ نما: افق دوربین و سه لبهٔ عمودی برج در تصویر hero2 */
-  const HOR = 324, CL = 0.90, CR = 0.875;  // خط افق دوربین و نسبت گوشه‌های دور به گوشهٔ نزدیک
-  const XL = 396, XN = 518, XR = 597;      // لبهٔ چپ، گوشهٔ نزدیک، لبهٔ راست
-  const sL = yn => HOR + CL * (yn - HOR);  // همان خط طبقه روی لبهٔ چپ
-  const sR = yn => HOR + CR * (yn - HOR);  // و روی لبهٔ راست
+  const HX = 496.5, HY = 232, HSPAN = 448, VW = 2055, VH = 765;
 
-  const CAFE_T = 232, CAFE_B = 257.5;      // نوار طبقهٔ ۲۸ روی گوشهٔ نزدیک
-  const PITCH = 15.65;                     // گام طبقات، روی گوشهٔ نزدیک
-  const TOP_T = 166;                       // پای گنبد
+  /* همان مدل پرسپکتیو چهار زاویه، در مختصات رندر؛ بعد روی قاب هیرو نگاشت می‌شود */
+  const ANG = [
+    { XL:368, XN:520, XR:725, HOR:800, CL:.960, CR:.920, cT:428, cB:478, p:30, dome:322, mx:520, ex:425, ey:1318 },
+    { XL:338, XN:530, XR:733, HOR:743, CL:.937, CR:.937, cT:428, cB:472, p:30, dome:320, mx:530, ex:600, ey:1330 },
+    { XL:328, XN:585, XR:742, HOR:734, CL:.934, CR:.921, cT:430, cB:478, p:30, dome:320, mx:585, ex:520, ey:1335 },
+    { XL:328, XN:690, XR:727, HOR:760, CL:.976, CR:.904, cT:426, cB:473, p:30, dome:320, mx:500, ex:500, ey:1250 }
+  ];
 
   const ORD = ['','اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم','دهم',
     'یازدهم','دوازدهم','سیزدهم','چهاردهم','پانزدهم','شانزدهم','هفدهم','هجدهم','نوزدهم','بیستم',
     'بیست و یکم','بیست و دوم','بیست و سوم','بیست و چهارم','بیست و پنجم','بیست و ششم','بیست و هفتم',
     'بیست و هشتم','بیست و نهم','سی‌ام','سی و یکم','سی و دوم','سی و سوم'];
-
   const LBL = {
     '29-31':['طبقات ۲۹ تا ۳۱','واحدهای تجاری و خدماتی'],
     '32-33':['طبقات ۳۲ و ۳۳','هتل VIP'],
     'dome' :['گنبد مینای تبریز','تاج برج']
   };
 
-  /* نوار یک طبقه: از لبهٔ چپ، شکستگی روی گوشهٔ نزدیک، تا لبهٔ راست */
-  const poly = (tn, bn) =>
-    [[XL, sL(tn)], [XN, tn], [XR, sR(tn)],
-     [XR, sR(bn)], [XN, bn], [XL, sL(bn)]]
-    .map(([x,y]) => x + ',' + y.toFixed(1)).join(' ');
+  const M = ANG.map(a => {
+    const bot = a.cB + 27 * a.p, s = HSPAN / (bot - a.cT), cx = (a.XL + a.XR) / 2;
+    const X = x => HX + (x - cx) * s, Y = y => HY + (y - a.cT) * s;
+    const sL = y => a.HOR + a.CL * (y - a.HOR), sR = y => a.HOR + a.CR * (y - a.HOR);
+    const poly = (t, b) =>
+      [[a.XL,sL(t)],[a.XN,t],[a.XR,sR(t)],[a.XR,sR(b)],[a.XN,b],[a.XL,sL(b)]]
+      .map(q => X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1)).join(' ');
 
-  const items = [];
-  for(let f = 1; f <= 27; f++){                      // ۱ پایین، ۲۷ درست زیر کافه
-    const t = CAFE_B + (27 - f) * PITCH;
-    items.push({ f:f, t:t, b:t + PITCH, y:sL(t + PITCH/2) });
+    const it = [];
+    for(let f = 1; f <= 27; f++){
+      const t = a.cB + (27 - f) * a.p;
+      it.push({ f:'' + f, pts:poly(t, t + a.p), y:Y(sL(t + a.p / 2)) });
+    }
+    const up = (a.cT - a.dome) / 5;
+    it.push({ f:'29-31', pts:poly(a.cT - 3*up, a.cT),        y:Y(sL(a.cT - 1.5*up)) });
+    it.push({ f:'32-33', pts:poly(a.dome,      a.cT - 3*up), y:Y(sL(a.dome + up)) });
+
+    const ax = cx + 5, hw = (a.XR - a.XL) * 0.46;
+    const dm = 'M' + X(ax-hw).toFixed(1) + ',' + Y(a.dome+6).toFixed(1) +
+      ' Q' + X(ax).toFixed(1) + ',' + Y(a.dome-268).toFixed(1) +
+      ' '  + X(ax+hw).toFixed(1) + ',' + Y(a.dome+6).toFixed(1) + ' Z';
+
+    const atY = { dome: Y(a.dome - 112) };
+    it.forEach(o => atY[o.f] = o.y);
+
+    return {
+      bands: it.map(o => '<polygon data-f="' + o.f + '" points="' + o.pts + '"></polygon>').join('')
+             + '<path data-f="dome" d="' + dm + '"></path>',
+      atY: atY,
+      cafe: poly(a.cT, a.cB),
+      cdx: X(a.mx), cdy: Y((a.cT + a.cB) / 2),
+      edx: X(a.ex), edy: Y(a.ey),
+      bk: [[X(ax), Y(24)], [X(a.XL), Y(sL(a.dome))], [X(a.XN), Y(a.dome)], [X(a.XR), Y(sR(a.dome))]]
+    };
+  });
+
+  const cafeP = $('.u-wide g[data-u="floor"] polygon');
+  const cafeL = $('.u-wide g[data-u="floor"] path.ld');
+  const entL  = $('.u-wide g[data-u="ent"] path.ld');
+  const fdot  = $('#heroImg .udot[data-u="floor"]'), edot = $('#heroImg .udot[data-u="ent"]');
+  const ucf   = $('#heroImg .uc-floor'), uce = $('#heroImg .uc-ent');
+  const lays  = $$('#heroImg .hlay'), beac = $$('#heroImg .beacon');
+
+  let cur = -1;
+  function apply(i){
+    const m = M[i];
+    bandsG.innerHTML = m.bands;
+    if(cafeP) cafeP.setAttribute('points', m.cafe);
+    if(cafeL) cafeL.setAttribute('d', 'M' + m.cdx.toFixed(1) + ',' + m.cdy.toFixed(1) + ' H' + (m.cdx - 132).toFixed(1));
+    if(entL)  entL.setAttribute('d',  'M' + m.edx.toFixed(1) + ',' + m.edy.toFixed(1) + ' H' + (m.edx + 104).toFixed(1));
+    if(fdot){ fdot.dataset.cx = m.cdx.toFixed(1); fdot.dataset.cy = m.cdy.toFixed(1); }
+    if(edot){ edot.dataset.cx = m.edx.toFixed(1); edot.dataset.cy = m.edy.toFixed(1); }
+    m.bk.forEach((q, k) => { if(beac[k]){ beac[k].dataset.bx = q[0].toFixed(1); beac[k].dataset.by = q[1].toFixed(1); } });
+    if(innerWidth > 1020){
+      if(ucf){ ucf.style.right = ((1 - (m.cdx - 132) / VW) * 100).toFixed(2) + '%';
+               ucf.style.top   = (m.cdy / VH * 100).toFixed(2) + '%'; }
+      if(uce){ uce.style.left  = (((m.edx + 104) / VW) * 100).toFixed(2) + '%';
+               uce.style.top   = (m.edy / VH * 100).toFixed(2) + '%'; }
+    } else {
+      if(ucf){ ucf.style.right = ''; ucf.style.top = ''; }
+      if(uce){ uce.style.left  = ''; uce.style.top = ''; }
+    }
+    if(typeof layoutHero === 'function') layoutHero();
+    cur = i;
   }
-  const UP = (CAFE_T - TOP_T) / 5;                   // بالای کافه تا پای گنبد
-  items.push({ f:'29-31', t:CAFE_T - 3*UP, b:CAFE_T,        y:sL(CAFE_T - 1.5*UP) });
-  items.push({ f:'32-33', t:TOP_T,         b:CAFE_T - 3*UP, y:sL(TOP_T + UP) });
 
-  svg.innerHTML = items.map(it =>
-      '<polygon data-f="' + it.f + '" points="' + poly(it.t, it.b) + '"></polygon>').join('')
-    + '<polygon data-f="dome" points="412,112 456,92 498,24 540,92 584,112 584,164 518,178 412,164"></polygon>';
+  /* ---- چرخش پیوسته ---- */
+  const N = ANG.length, SENS = 170;
+  let pos = 0, vel = 0, raf = 0, dragging = false;
+  const wrap = p => ((p % N) + N) % N;
+  const cd = (i, p) => { const d = Math.abs(i - p); return Math.min(d, N - d); };
 
-  const atY = { dome:128 };
-  items.forEach(it => atY[it.f] = it.y);
+  function paint(){
+    pos = wrap(pos);
+    const near = Math.round(pos) % N;
+    for(let i = 0; i < N; i++) lays[i].style.opacity = Math.max(0, 1 - cd(i, pos)).toFixed(3);
+    if(near !== cur) apply(near);
+  }
+  function tick(){
+    raf = 0;
+    if(dragging){ paint(); raf = requestAnimationFrame(tick); return; }
+    if(Math.abs(vel) > 0.0008){ pos += vel; vel *= 0.90; }
+    else {
+      const t = Math.round(pos), d = t - pos;
+      if(Math.abs(d) < 0.003){ pos = wrap(t); paint(); return; }
+      pos += d * 0.2;
+    }
+    paint();
+    raf = requestAnimationFrame(tick);
+  }
+  const kick = () => { if(!raf) raf = requestAnimationFrame(tick); };
+  apply(0);
 
+  let lastX = 0, moved = 0;
+  const px = e => (e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX);
+  function down(e){
+    if(innerWidth <= 1020 || e.target.closest('.udot,.ucard,.homeText')) return;
+    dragging = true; moved = 0; vel = 0; lastX = px(e);
+    img.classList.add('drag', 'spun');
+    if(e.cancelable && !e.touches) e.preventDefault();
+    kick();
+  }
+  function move(e){
+    if(!dragging) return;
+    const x = px(e), dx = x - lastX;
+    if(!dx) return;
+    lastX = x; moved += Math.abs(dx);
+    pos = wrap(pos - dx / SENS);
+    vel = -dx / SENS * 0.34;
+  }
+  function up(){ if(!dragging) return; dragging = false; img.classList.remove('drag'); kick(); }
+  img.addEventListener('mousedown', down);
+  addEventListener('mousemove', move);
+  addEventListener('mouseup', up);
+  img.addEventListener('touchstart', down, {passive:true});
+  img.addEventListener('touchmove', move, {passive:true});
+  addEventListener('touchend', up);
+  img.addEventListener('dragstart', e => e.preventDefault());
+  addEventListener('resize', () => apply(cur < 0 ? 0 : cur));
+
+  /* ---- چیپ طبقه روی هاور ---- */
   let hidet = 0;
   function show(key){
+    if(dragging) return;
     clearTimeout(hidet);
     const g = LBL[key];
     chip.querySelector('b').textContent    = g ? g[0] : 'طبقهٔ ' + ORD[+key];
     chip.querySelector('span').textContent = g ? g[1] : 'واحد تجاری و خدماتی · طبقهٔ ' + fa(+key);
-    chip.style.top = ((atY[key] / 765) * 100).toFixed(2) + '%';
+    chip.style.top = (((M[cur].atY[key] || 0) / VH) * 100).toFixed(2) + '%';
     chip.classList.add('on');
   }
-  const hide = () => { hidet = setTimeout(function(){ chip.classList.remove('on'); }, 90); };
+  const hide = () => { hidet = setTimeout(() => chip.classList.remove('on'), 90); };
 
-  $$('#flBands polygon').forEach(pg => {
-    pg.addEventListener('mouseenter', () => show(pg.dataset.f));
-    pg.addEventListener('mouseleave', hide);
-    pg.addEventListener('click', () => {
-      const f = pg.dataset.f;
-      go('floors');
-      setTimeout(function(){
-        const id = f === 'dome' ? 'flrow-dome' : (f === '32-33' ? 'flrow-hotel' : 'flrow-offices');
-        const el = document.getElementById(id);
-        if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
-      }, 280);
-    });
+  bandsG.addEventListener('mouseover', e => { const t = e.target.closest('[data-f]'); if(t) show(t.dataset.f); });
+  bandsG.addEventListener('mouseout',  e => { if(e.target.closest('[data-f]')) hide(); });
+  bandsG.addEventListener('click', e => {
+    const t = e.target.closest('[data-f]'); if(!t || moved > 10) return;
+    const f = t.dataset.f;
+    go('floors');
+    setTimeout(function(){
+      const id = f === 'dome' ? 'flrow-dome' : (f === '32-33' ? 'flrow-hotel' : 'flrow-offices');
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 280);
   });
 })();
 
@@ -2176,7 +2294,7 @@ const FLOOR_META = {
     { src:'t3.webp', XL:328, XN:585, XR:742, HOR:734, CL:.934, CR:.921,
       cT:430, cB:478, p:30.0, dome:320, pod:84,  mx:585, ex:520, ey:1335, es:0 },
     { src:'t4.webp', XL:328, XN:690, XR:727, HOR:760, CL:.976, CR:.904,
-      cT:426, cB:473, p:26.6, dome:320, pod:109, mx:500, ex:500, ey:1250, es:0 }
+      cT:426, cB:473, p:30.0, dome:320, pod:97,  mx:500, ex:500, ey:1250, es:0 }
   ];
 
   const ORD3 = ['','اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم','دهم',
@@ -2298,8 +2416,8 @@ const FLOOR_META = {
         if(d < -N / 2) d += N;
         if(Math.abs(d) < 0.004){ pos = wrap(target); target = null; paint(); return; }
         pos += d * 0.16;
-      } else if(Math.abs(vel) > 0.0006){         // ادامهٔ چرخش بعد از رها کردن
-        pos += vel; vel *= 0.935;
+      } else if(Math.abs(vel) > 0.0008){         // ادامهٔ چرخش بعد از رها کردن
+        pos += vel; vel *= 0.90;
       } else if(want && !hoverFloor){            // چرخش آرام خودکار با هاور
         vel = 0; pos += AUTO;
       } else {                                   // نشستن روی نزدیک‌ترین زاویه
@@ -2340,7 +2458,7 @@ const FLOOR_META = {
       if(!dx) return;
       lastX = x; moved += Math.abs(dx);
       pos = wrap(pos - dx / SENS);
-      vel = -dx / SENS * 0.55;
+      vel = -dx / SENS * 0.34;
       if(e.cancelable && e.touches && moved > 8) e.preventDefault();
     }
     function up(){
