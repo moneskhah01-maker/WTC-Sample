@@ -70,30 +70,50 @@ body.at-home header.top{display:none}
 @keyframes drift{from{background-position-x:0%}to{background-position-x:200%}}
 .heroIn{position:relative;z-index:6;display:flex;justify-content:flex-start;width:100%;padding-block:40px;pointer-events:none}
 .homeText{pointer-events:auto}
-.homeText{width:min(47%,560px);padding:32px 30px 30px;border-radius:20px;
-  background:rgba(11,13,17,.5);border:1px solid rgba(255,255,255,.15);
-  backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);
-  box-shadow:0 28px 72px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.13);
+.homeText{position:relative;overflow:hidden;width:min(50%,600px);padding:30px 32px 28px;border-radius:26px;
+  background:linear-gradient(170deg,rgba(21,27,48,.82),rgba(12,15,26,.8));
+  border:1px solid rgba(242,206,130,.24);
+  backdrop-filter:blur(26px) saturate(135%);-webkit-backdrop-filter:blur(26px) saturate(135%);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
   transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.hbrand{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:26px}
-.hbrand img{width:clamp(136px,14vw,178px);height:auto;display:block;
+.homeText::before{content:"";position:absolute;top:0;left:14%;right:14%;height:1px;z-index:1;
+  background:linear-gradient(90deg,transparent,rgba(242,206,130,.9),transparent);
+  box-shadow:0 0 20px 2px rgba(242,206,130,.4)}
+.homeText > *{position:relative;z-index:1}
+
+/* طرح خطی گنبد، پس‌زمینهٔ کارت */
+.htArt{position:absolute;z-index:0;top:-6px;left:-24px;width:min(46%,236px);height:auto;
+  color:var(--gold2);opacity:.5;pointer-events:none}
+.htArt .g-faint{opacity:.3}
+.htArt .g-line{opacity:.95;stroke-width:.9}
+.htArt .g-star{fill:rgba(255,245,228,.9)}
+
+.hbrand{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-bottom:30px}
+.hbrand img{width:clamp(150px,15.5vw,198px);height:auto;display:block;
   filter:drop-shadow(0 6px 22px rgba(0,0,0,.55))}
-.hbrand span{display:block;font-size:10.5px;color:var(--gold2);letter-spacing:.13em;line-height:1.55}
-.homeText h1{font-size:clamp(27px,3.3vw,45px);line-height:1.3;margin:0 0 14px;font-weight:600;
-  letter-spacing:-.02em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.hbrand span{display:block;font-size:13.5px;font-weight:500;color:var(--gold2);line-height:1.6}
+.homeText h1{font-size:clamp(23px,2.45vw,35px);line-height:1.34;margin:0 0 13px;font-weight:700;
+  letter-spacing:-.02em;color:#fff;text-wrap:balance;text-shadow:0 2px 16px rgba(0,0,0,.45)}
 .homeText h1 em{font-style:normal;color:var(--gold2)}
-.homeText .lead{color:rgba(255,255,255,.84);font-size:14.5px;line-height:2.02;margin:0 0 24px}
-.facts{display:flex;gap:30px;margin:0 0 24px;padding:16px 0;list-style:none;
-  border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15)}
-.facts b{display:block;font-size:19px;color:var(--gold2);font-weight:600;line-height:1.4}
-.facts span{font-size:11px;color:rgba(255,255,255,.66)}
-.cta{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
-.ctasec{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;width:100%}
-.cta .btn{width:auto;padding:12px 14px;font-size:12.5px;white-space:nowrap;flex:0 1 auto;min-width:0}
-.cta .btn.g{padding:12px 16px}
-.btn.ghost{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.07)}
+.homeText .lead{color:rgba(255,255,255,.84);font-size:14.5px;line-height:2.02;margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 22px;padding:16px 0;list-style:none;
+  border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.facts li{text-align:center}
+.facts li + li{border-inline-start:1px solid rgba(255,255,255,.14)}
+.facts b{display:block;font-size:clamp(22px,2vw,28px);color:var(--gold2);font-weight:700;line-height:1.35}
+.facts span{font-size:11.5px;color:rgba(255,255,255,.68)}
+.cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctasec{display:flex;align-items:center;gap:9px;flex-wrap:nowrap;width:100%}
+.cta .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  width:auto;padding:12px 15px;font-size:12.5px;white-space:nowrap;flex:0 1 auto;min-width:0}
+.cta .btn.g{padding:12px 17px;box-shadow:0 10px 26px rgba(242,206,130,.22)}
+.bi{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.btn.ghost{border:1px solid rgba(242,206,130,.3);color:#fff;background:rgba(255,255,255,.05)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold2);background:rgba(242,206,130,.12)}
-.hint{font-size:12px;color:rgba(255,255,255,.62);width:100%}
+.hint{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,.62);width:100%}
+.hi{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 /* ---------- unit markers on the tower ---------- */
 .units{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 .units polygon{fill:rgba(242,206,130,.06);stroke:rgba(242,206,130,.5);stroke-width:1.3;
@@ -620,6 +640,7 @@ body.at-home header.top{display:none}
   .hero.fly .heroImg{transform:scale(3.8)}
   .clouds,.u-wide,.flchip{display:none}
   .hbrand{margin-bottom:22px}
+  .htArt,.homeText::before{display:none}
   .cta .btn{padding:11px 11px;font-size:11.5px}
   .ctasec{gap:6px}
   .homeText h1{text-shadow:none}
@@ -802,12 +823,41 @@ body.at-home header.top{display:none}
     </div>
     <div class="wrap heroIn">
       <div class="homeText">
+        <svg class="htArt" viewBox="0 0 300 300" aria-hidden="true" fill="none"
+             stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <g class="g-faint">
+            <circle cx="150" cy="150" r="132"/>
+            <circle cx="150" cy="150" r="104" stroke-dasharray="3 7"/>
+            <path d="M8 150H292M150 8V292" stroke-dasharray="3 8"/>
+            <path d="M58 60h36M58 60v36M242 60h-36M242 60v36" stroke-dasharray="4 6"/>
+          </g>
+          <g class="g-line">
+            <path d="M150 10v12"/>
+            <path d="M150 22 136 50M150 22l14 28"/>
+            <path d="M70 152C70 90 104 48 150 48s80 42 80 104"/>
+            <path d="M150 48C106 48 106 96 106 152M150 48c44 0 44 48 44 104"/>
+            <path d="M150 48C128 48 124 98 124 152M150 48c22 0 26 50 26 104"/>
+            <path d="M150 48v104"/>
+            <path d="M150 48C84 48 86 100 86 152M150 48c66 0 64 52 64 104"/>
+            <path d="M74 128q76 22 152 0M80 104q70 20 140 0M92 78q58 16 116 0"/>
+            <path d="M60 152h180M56 162h188"/>
+            <path d="M56 162v48M74 164v46M92 166v44M110 167v43M130 168v42M150 168v42M170 168v42M190 167v43M208 166v44M226 164v46M244 162v48"/>
+            <path d="M52 210h196M46 220h208M46 220v18M248 220v18M46 238h208"/>
+            <path d="M58 248v52M86 248v52M114 248v52M150 248v52M186 248v52M214 248v52M242 248v52"/>
+            <path d="M40 248h220"/>
+          </g>
+          <g class="g-star" stroke="none">
+            <path d="M236 54 238.4 65.6 250 68 238.4 70.4 236 82 233.6 70.4 222 68 233.6 65.6Z"/>
+            <path d="M88 32 89.6 40.4 98 42 89.6 43.6 88 52 86.4 43.6 78 42 86.4 40.4Z"/>
+            <path d="M258 176 259.6 184.4 268 186 259.6 187.6 258 196 256.4 187.6 248 186 256.4 184.4Z"/>
+          </g>
+        </svg>
         <div class="hbrand">
           <img src="logo.webp" alt="مرکز تجارت جهانی تبریز">
           <span>مرکز تجارت جهانی تبریز</span>
         </div>
-        <h1>یک برج، <em>سی‌وهفت طبقه زندگی</em></h1>
-        <p class="lead">از پارکینگ زیر همکف تا گنبد مینا: واحدهای تجاری و خدماتی، نمایشگاه و سالن‌های ورزشی، آمفی‌تئاتر، هتل و کافه‌رستوران طبقهٔ ۲۸. نشانگر را روی هر طبقه ببرید تا کاربری‌اش را ببینید، یا یک‌راست میزتان را در طبقهٔ ۲۸ رزرو کنید.</p>
+        <h1>یک برج، سی‌وهفت طبقه <em>زندگی</em></h1>
+        <p class="lead">از مراکز خرید و فضاهای ورزشی تا هتل و کافه‌رستوران طبقهٔ ۲۸، همه را در مرکز تجارت جهانی تبریز کشف کنید.</p>
         <ul class="facts">
           <li><b>۳۷</b><span>طبقه</span></li>
           <li><b>۱۵۲</b><span>متر ارتفاع</span></li>
@@ -815,11 +865,11 @@ body.at-home header.top{display:none}
         </ul>
         <div class="cta">
           <span class="ctasec">
-            <button class="btn g" id="enterBtn">انتخاب میز و سفارش</button>
-            <button class="btn ghost" id="aboutBtn">دربارهٔ مرکز تجارت جهانی</button>
-            <button class="btn ghost" id="unitsBtn">توضیح واحدها و طبقات</button>
+            <button class="btn g" id="enterBtn"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 18.6h17.4"/><path d="M5.6 18.6a6.4 6.4 0 0 1 12.8 0"/><path d="M12 7v1.8"/><circle cx="12" cy="5.6" r="1.2"/></svg>رزرو میز و سفارش</button>
+            <button class="btn ghost" id="aboutBtn"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5.2"/><circle cx="12" cy="7.9" r=".95" fill="currentColor" stroke="none"/></svg>درباره برج</button>
+            <button class="btn ghost" id="unitsBtn"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4 3.6 7.7 12 12l8.4-4.3L12 3.4Z"/><path d="m3.6 12.3 8.4 4.3 8.4-4.3"/><path d="m3.6 16.6 8.4 4.3 8.4-4.3"/></svg>راهنمای طبقات</button>
           </span>
-          <span class="hint">روی هر طبقه از برج بروید تا کاربری‌اش را نشان دهد</span>
+          <span class="hint"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><rect x="7.6" y="2.9" width="8.8" height="14.6" rx="4.4"/><path d="M12 6.2v2.6"/></svg>برای مشاهدهٔ کاربری هر طبقه، آن را انتخاب کنید.</span>
         </div>
       </div>
     </div>
