@@ -103,6 +103,26 @@ body.at-home header.top{display:none}
 .ug.on polygon{fill:rgba(242,206,130,.18);stroke:var(--gold2);stroke-width:2}
 .ug.on .ld{stroke-dashoffset:0}
 
+/* نوار هر طبقه روی نمای برج */
+.flbands{pointer-events:none}
+.flbands polygon{fill:transparent;stroke:transparent;stroke-width:1.1;
+  vector-effect:non-scaling-stroke;pointer-events:all;cursor:pointer;
+  transition:fill .18s var(--ease),stroke .18s var(--ease)}
+.flbands polygon:hover{fill:rgba(242,206,130,.26);stroke:rgba(242,206,130,.95)}
+.flbands polygon.cafe:hover{fill:rgba(242,206,130,.3)}
+.flchip{position:absolute;z-index:5;inset-inline-start:auto;left:18.9%;
+  transform:translate(-100%,-50%) translateX(-6px);
+  padding:9px 13px;border-radius:11px;white-space:nowrap;
+  background:rgba(11,12,14,.9);border:1px solid rgba(242,206,130,.4);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 14px 34px rgba(0,0,0,.5);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s var(--ease),visibility .18s}
+.flchip.on{opacity:1;visibility:visible}
+.flchip b{display:block;font-size:13px;font-weight:600;color:var(--gold2);line-height:1.6}
+.flchip span{display:block;font-size:11px;color:var(--mut);line-height:1.6}
+.flchip::after{content:"";position:absolute;top:50%;left:100%;width:22px;height:1px;
+  background:linear-gradient(90deg,rgba(242,206,130,.85),rgba(242,206,130,.15))}
+.hero.fly .flchip{opacity:0}
 .beacon{position:absolute;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;
   background:#fff5ec;pointer-events:none;z-index:3;opacity:0;
   box-shadow:0 0 7px 2px rgba(255,120,80,.95),0 0 20px 7px rgba(255,90,60,.5);
@@ -580,7 +600,7 @@ body.at-home header.top{display:none}
     background-image:url(tower.jpg);border-radius:18px;
     box-shadow:inset 0 -70px 70px -55px rgba(11,12,14,.6),inset 0 0 0 1px rgba(255,255,255,.07)}
   .hero.fly .heroImg{transform:scale(3.8)}
-  .clouds,.u-wide{display:none}
+  .clouds,.u-wide,.flchip{display:none}
   .hbrand{margin-bottom:22px}
   .cta .btn{padding:11px 11px;font-size:11.5px}
   .ctasec{gap:6px}
@@ -723,6 +743,7 @@ body.at-home header.top{display:none}
       <div class="clouds c2"></div>
       <div class="clouds c1"></div>
       <svg class="units u-wide" viewBox="0 0 2055 765" preserveAspectRatio="none" aria-hidden="true">
+        <g class="flbands" id="flBands"></g>
         <g class="ug" data-u="floor">
           <polygon points="398,240 512,225 606,243 606,270 512,258 398,268"/>
           <path class="ld" pathLength="1" d="M505,247 H388"/>
@@ -748,6 +769,7 @@ body.at-home header.top{display:none}
       <i class="beacon b3" data-bx="601" data-by="190" data-bnx="1036" data-bny="326"></i>
       <button class="udot" data-u="floor" data-cx="505" data-cy="247" data-nx="861" data-ny="427" aria-label="طبقهٔ کافه‌رستوران"></button>
       <button class="udot" data-u="ent" data-cx="567" data-cy="668" data-nx="985" data-ny="1178" aria-label="ورودی و لابی برج"></button>
+      <div class="flchip" id="flChip" aria-hidden="true"><b></b><span></span></div>
       <div class="ucard uc-floor" data-u="floor">
         <b>کافه رستوران</b>
         <p>طبقهٔ ۲۸، ۱۹ میز رو به شهر</p>
@@ -1576,6 +1598,75 @@ function layoutHero(){
 }
 layoutHero();
 addEventListener('resize', layoutHero);
+
+/* ---------- تفکیک طبقات روی نمای برج ---------- */
+(function floorBands(){
+  const svg = $('#flBands'), chip = $('#flChip');
+  if(!svg || !chip) return;
+
+  /* نوار طبقهٔ ۲۸ (کافه‌رستوران) پایه است؛ بقیهٔ طبقات با همان شکل و شیب روی هم چیده می‌شوند */
+  const EDGE_T = [[398,240],[512,225],[606,243]];   // لبهٔ بالای نوار طبقهٔ ۲۸
+  const EDGE_B = [[398,268],[512,258],[606,270]];   // لبهٔ پایین همان نوار
+  const EDGE_U = [[398,232],[512,218],[593,235]];   // بالای کافه، بدنه کمی تودارتر است
+  const PITCH_LOW = 14, PITCH_HIGH = 11.2;          // فاصلهٔ طبقات، پایین و بالای کافه
+
+  const ORD = ['','اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم','دهم',
+    'یازدهم','دوازدهم','سیزدهم','چهاردهم','پانزدهم','شانزدهم','هفدهم','هجدهم','نوزدهم','بیستم',
+    'بیست و یکم','بیست و دوم','بیست و سوم','بیست و چهارم','بیست و پنجم','بیست و ششم','بیست و هفتم',
+    'بیست و هشتم','بیست و نهم','سی‌ام','سی و یکم','سی و دوم','سی و سوم'];
+
+  const LBL = {
+    '29-31':['طبقات ۲۹ تا ۳۱','واحدهای تجاری و خدماتی'],
+    '32-33':['طبقات ۳۲ و ۳۳','هتل VIP'],
+    'dome' :['گنبد مینای تبریز','تاج برج']
+  };
+
+  /* نوار هر طبقه: یک لبه، یک‌بار بالا و یک‌بار به اندازهٔ گام پایین‌تر */
+  const poly = (edge, dTop, dBot) =>
+    edge.map(([x,y]) => x + ',' + (y + dTop).toFixed(1)).join(' ') + ' ' +
+    edge.slice().reverse().map(([x,y]) => x + ',' + (y + dBot).toFixed(1)).join(' ');
+
+  const items = [];
+  for(let f = 1; f <= 27; f++){                      // ۱ پایین، ۲۷ درست زیر کافه
+    const k = 27 - f;
+    items.push({ f:f, e:EDGE_B, a:k*PITCH_LOW, b:(k+1)*PITCH_LOW, y:268 + (k+0.5)*PITCH_LOW });
+  }
+  // بالای کافه، دو بلوک: ۲۹ تا ۳۱ و هتل ۳۲ و ۳۳
+  items.push({ f:'29-31', e:EDGE_U, a:-3*PITCH_HIGH, b:0,            y:240 - 1.5*PITCH_HIGH });
+  items.push({ f:'32-33', e:EDGE_U, a:-5*PITCH_HIGH, b:-3*PITCH_HIGH, y:240 - 4.0*PITCH_HIGH });
+
+  svg.innerHTML = items.map(it =>
+      '<polygon data-f="' + it.f + '" points="' + poly(it.e, it.a, it.b) + '"></polygon>').join('')
+    + '<polygon data-f="dome" points="414,120 460,100 498,26 536,100 581,120 581,176 498,194 414,176"></polygon>';
+
+  const atY = { dome:140 };
+  items.forEach(it => atY[it.f] = it.y);
+
+  let hidet = 0;
+  function show(key){
+    clearTimeout(hidet);
+    const g = LBL[key];
+    chip.querySelector('b').textContent    = g ? g[0] : 'طبقهٔ ' + ORD[+key];
+    chip.querySelector('span').textContent = g ? g[1] : 'واحد تجاری و خدماتی · طبقهٔ ' + fa(+key);
+    chip.style.top = ((atY[key] / 765) * 100).toFixed(2) + '%';
+    chip.classList.add('on');
+  }
+  const hide = () => { hidet = setTimeout(function(){ chip.classList.remove('on'); }, 90); };
+
+  $$('#flBands polygon').forEach(pg => {
+    pg.addEventListener('mouseenter', () => show(pg.dataset.f));
+    pg.addEventListener('mouseleave', hide);
+    pg.addEventListener('click', () => {
+      const f = pg.dataset.f;
+      go('floors');
+      setTimeout(function(){
+        const id = f === 'dome' ? 'flrow-dome' : (f === '32-33' ? 'flrow-hotel' : 'flrow-offices');
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+      }, 280);
+    });
+  });
+})();
 
 /* ---- ورود از لندینگ به پلان ---- */
 let flying = false;
