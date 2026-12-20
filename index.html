@@ -389,10 +389,27 @@ body.at-home header.top{display:none}
   border-top:1px solid rgba(242,206,130,.85);border-bottom:1px solid rgba(242,206,130,.85);
   box-shadow:0 0 26px rgba(242,206,130,.22);
   top:85.5%;height:7%;transition:top .55s var(--ease),height .55s var(--ease)}
-.flt-cap{display:flex;align-items:center;gap:11px;padding:15px 18px;border-top:1px solid var(--line)}
+.flt-hots{position:absolute;inset:0;z-index:3}
+.flt-hot{position:absolute;inset-inline:0;cursor:pointer;background:transparent;
+  border-top:1px solid transparent;border-bottom:1px solid transparent;
+  transition:background .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.flt-hot:hover{background:linear-gradient(90deg,rgba(242,206,130,.06),rgba(242,206,130,.3),rgba(242,206,130,.06));
+  border-top-color:rgba(242,206,130,.95);border-bottom-color:rgba(242,206,130,.95);
+  box-shadow:0 0 34px rgba(242,206,130,.4),inset 0 0 26px rgba(242,206,130,.18)}
+.flt-hot::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,245,225,.5) 50%,transparent 65%);
+  background-size:260% 100%;background-position:120% 0}
+.flt-hot:hover::after{opacity:1;animation:shine 1.5s var(--ease) infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-60% 0}}
+@media(prefers-reduced-motion:reduce){.flt-hot:hover::after{animation:none;opacity:0}}
+.fltower-in.hot .flt-band{opacity:0}
+
+.flt-cap{padding:14px 18px 16px;border-top:1px solid var(--line)}
+.flt-caprow{display:flex;align-items:center;gap:11px}
 .flt-badge{flex:none;font-size:11px;color:var(--gold2);letter-spacing:.05em;
   border:1px solid rgba(242,206,130,.32);border-radius:999px;padding:4px 11px}
 .flt-cap b{font-size:14px;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flt-cap p{margin:9px 0 0;font-size:12px;line-height:1.95;color:var(--mut);min-height:2.6em}
 .prose h3{margin:28px 0 12px;font-size:16px;font-weight:600;color:var(--txt)}
 .prose h3:first-child{margin-top:0}
 .prose p{margin:0 0 13px;font-size:14.5px;line-height:2.15;color:var(--mut)}
@@ -836,10 +853,14 @@ body.at-home header.top{display:none}
           <div class="flt-fig">
             <img src="tower.jpg" alt="نمای برج مرکز تجارت جهانی تبریز">
             <span class="flt-band" id="fltBand"></span>
+            <div class="flt-hots" id="fltHots"></div>
           </div>
           <div class="flt-cap">
-            <span class="flt-badge" id="fltBadge">همکف</span>
-            <b id="fltTitle">لابی ورودی</b>
+            <div class="flt-caprow">
+              <span class="flt-badge" id="fltBadge">همکف</span>
+              <b id="fltTitle">لابی ورودی</b>
+            </div>
+            <p id="fltDesc">نشانگر را روی هر بخش از برج ببرید.</p>
           </div>
         </div>
         <button class="btn o flback" data-go="home">بازگشت به نمای برج</button>
@@ -1984,9 +2005,57 @@ const FLOOR_META = {
       band.style.top = (m.band[0] * 100).toFixed(2) + '%';
       band.style.height = ((m.band[1] - m.band[0]) * 100).toFixed(2) + '%';
     }
-    if(cap) cap.textContent = d.title || '';
-    if(bdg) bdg.textContent = d.badge || '';
+    const hov = inn && inn.classList.contains('hot');   // هنگام هاور، زیرنویس دست‌نخورده می‌ماند
+    if(cap && !hov) cap.textContent = d.title || '';
+    if(bdg && !hov) bdg.textContent = d.badge || '';
   }
+
+  /* بخش‌های برج روی تصویر: با هاور، همان بخش روشن می‌شود و توضیحش می‌آید */
+  const desc = $('#fltDesc'), inn = $('.fltower-in'), hots = $('#fltHots');
+  const HINT = 'نشانگر را روی هر بخش از برج ببرید.';
+  const FLT_ZONES = [
+    { id:'dome',    a:.015, b:.225, badge:'گنبد',    t:'گنبد مینای تبریز',
+      d:'چهار طبقه زیر گنبد مینا، شامل رستوران ثابت و گردان و واحدهای اقامتی.' },
+    { id:'hotel',   a:.225, b:.300, badge:'۳۲ و ۳۳', t:'هتل VIP',
+      d:'واحدهای اقامتی دوطبقه، با چشم‌انداز از چهار وجه به شهر تبریز.' },
+    { id:'cafe',    a:.303, b:.337, badge:'۲۸',      t:'کافه رستوران',
+      d:'کافه‌رستوران طبقهٔ ۲۸، با پنجرهٔ سراسری رو به شهر و خط کوهستان.' },
+    { id:'offices', a:.337, b:.855, badge:'۱ تا ۳۱', t:'واحدهای تجاری و خدماتی',
+      d:'حدود ۳۳۰ واحد تجاری، خدماتی و اداری در طبقات یک تا سی‌ویک.' },
+    { id:'lobby',   a:.855, b:.925, badge:'همکف',    t:'همکف برج',
+      d:'لابی ورودی، نمایشگاه دستاوردها، سالن‌های ورزشی و آمفی‌تئاتر.' },
+    { id:'parking', a:.925, b:.985, badge:'زیرزمین', t:'پارکینگ سرپوشیده',
+      d:'پارکینگ سرپوشیده با ظرفیت ۹۰۰ واحد، از طبقهٔ ۵- تا همکف.' }
+  ];
+  if(hots && inn){
+    hots.innerHTML = FLT_ZONES.map(z =>
+      '<div class="flt-hot" data-z="' + z.id + '" title="' + z.t + '" style="top:' +
+      (z.a*100).toFixed(2) + '%;height:' + ((z.b - z.a)*100).toFixed(2) + '%"></div>').join('');
+
+    function restoreCap(){
+      inn.classList.remove('hot');
+      const d = FLOORS[active] || FLOORS.lobby || {};
+      if(cap) cap.textContent = d.title || '';
+      if(bdg) bdg.textContent = d.badge || '';
+      if(desc) desc.textContent = HINT;
+    }
+    $$('#fltHots .flt-hot').forEach(h => {
+      const z = FLT_ZONES.filter(v => v.id === h.dataset.z)[0];
+      h.addEventListener('mouseenter', () => {
+        inn.classList.add('hot');
+        if(bdg) bdg.textContent = z.badge;
+        if(cap) cap.textContent = z.t;
+        if(desc) desc.textContent = z.d;
+      });
+      h.addEventListener('mouseleave', restoreCap);
+      h.addEventListener('click', () => {
+        const el = document.getElementById('flrow-' + z.id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+      });
+    });
+    restoreCap();
+  }
+
   addEventListener('scroll', spy, {passive:true});
   addEventListener('resize', spy);
   window.floorsSpy = spy;
