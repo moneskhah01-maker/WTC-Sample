@@ -82,6 +82,7 @@ body.at-home header.top{display:none}
 .homeText > *{position:relative;z-index:1}
 
 /* طرح خطی گنبد، پس‌زمینهٔ کارت */
+.htShot{display:none}
 .htArt{position:absolute;z-index:0;top:-6px;left:-24px;width:min(46%,236px);height:auto;
   color:var(--gold2);opacity:.5;pointer-events:none}
 .htArt .g-faint{opacity:.3}
@@ -686,6 +687,27 @@ body.at-home header.top{display:none}
   .ucard p{font-size:10.5px;line-height:1.7}
 }
 @media(min-width:1021px){
+  /* کارت هیرو: همان تصویری که سفارش داده شده، با دکمه‌های شفاف روی خودش */
+  .homeText{width:min(50%,600px);aspect-ratio:930/1100;padding:0;border:0;border-radius:0;
+    background:none;box-shadow:none;overflow:visible;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .homeText::before{display:none}
+  .htShot{display:block;position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:contain;
+    filter:drop-shadow(0 30px 80px rgba(0,0,0,.55))}
+  .htArt{display:none}
+  .hbrand,.homeText h1,.homeText .lead,.facts,.cta .hint{
+    position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap}
+  .cta,.ctasec{display:block;position:static;width:auto}
+  #enterBtn,#aboutBtn,#unitsBtn{position:absolute;top:74.55%;height:8.1%;
+    padding:0;margin:0;border:0;border-radius:13px;background:transparent;box-shadow:none;
+    font-size:0;color:transparent;z-index:2;cursor:pointer;
+    transition:background .25s var(--ease)}
+  #enterBtn > *,#aboutBtn > *,#unitsBtn > *{display:none}
+  #enterBtn:hover,#aboutBtn:hover,#unitsBtn:hover{background:rgba(255,255,255,.1)}
+  #enterBtn{left:63.33%;width:32.80%}
+  #aboutBtn{left:36.13%;width:25.38%}
+  #unitsBtn{left:3.87%;width:30.43%}
   .grab{display:none}
   .ucard{left:auto;right:auto;bottom:auto;transform:translateY(-50%) scale(.94)}
   .ucard.on{transform:translateY(-50%) scale(1)}
@@ -823,6 +845,7 @@ body.at-home header.top{display:none}
     </div>
     <div class="wrap heroIn">
       <div class="homeText">
+        <img class="htShot" src="herocard.webp" alt="" aria-hidden="true">
         <svg class="htArt" viewBox="0 0 300 300" aria-hidden="true" fill="none"
              stroke="currentColor" stroke-width="1" stroke-linecap="round">
           <g class="g-faint">
@@ -865,9 +888,9 @@ body.at-home header.top{display:none}
         </ul>
         <div class="cta">
           <span class="ctasec">
-            <button class="btn g" id="enterBtn"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 18.6h17.4"/><path d="M5.6 18.6a6.4 6.4 0 0 1 12.8 0"/><path d="M12 7v1.8"/><circle cx="12" cy="5.6" r="1.2"/></svg>رزرو میز و سفارش</button>
-            <button class="btn ghost" id="aboutBtn"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5.2"/><circle cx="12" cy="7.9" r=".95" fill="currentColor" stroke="none"/></svg>درباره برج</button>
-            <button class="btn ghost" id="unitsBtn"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4 3.6 7.7 12 12l8.4-4.3L12 3.4Z"/><path d="m3.6 12.3 8.4 4.3 8.4-4.3"/><path d="m3.6 16.6 8.4 4.3 8.4-4.3"/></svg>راهنمای طبقات</button>
+            <button class="btn g" id="enterBtn" aria-label="رزرو میز و سفارش"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 18.6h17.4"/><path d="M5.6 18.6a6.4 6.4 0 0 1 12.8 0"/><path d="M12 7v1.8"/><circle cx="12" cy="5.6" r="1.2"/></svg>رزرو میز و سفارش</button>
+            <button class="btn ghost" id="aboutBtn" aria-label="درباره برج"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5.2"/><circle cx="12" cy="7.9" r=".95" fill="currentColor" stroke="none"/></svg>درباره برج</button>
+            <button class="btn ghost" id="unitsBtn" aria-label="راهنمای طبقات"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4 3.6 7.7 12 12l8.4-4.3L12 3.4Z"/><path d="m3.6 12.3 8.4 4.3 8.4-4.3"/><path d="m3.6 16.6 8.4 4.3 8.4-4.3"/></svg>راهنمای طبقات</button>
           </span>
           <span class="hint"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><rect x="7.6" y="2.9" width="8.8" height="14.6" rx="4.4"/><path d="M12 6.2v2.6"/></svg>برای مشاهدهٔ کاربری هر طبقه، آن را انتخاب کنید.</span>
         </div>
