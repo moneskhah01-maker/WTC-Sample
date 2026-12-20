@@ -20,3 +20,7 @@
 | `menu-cafe-drinks.png` | کارت منوی کافه؛ منبع `menu-cafe.jpg` |
 | `menu-restaurant-food.png` | کارت منوی رستوران؛ منبع `menu-restaurant.jpg` |
 | `floorplan-28.png` / `floorplan-34.png` / `floorplan-35.png` | پلان معماری طبقات ۲۸، ۳۴ و ۳۵ (هنوز در پروژه استفاده نشده) |
+
+### چهار زاویهٔ برج (نمای ۳۶۰ درجه)
+- `tower-angle-1.png` … `tower-angle-4.png` — چهار رندر ۱۰۸۶×۱۴۴۸ از برج، مبنای نمای چرخان در صفحهٔ «واحدها و طبقات».
+  نسخهٔ وب آن‌ها در ریشهٔ پروژه: `t1.webp` تا `t4.webp`.

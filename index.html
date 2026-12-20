@@ -404,7 +404,7 @@ body.at-home header.top{display:none}
 .flt-fig{position:relative;line-height:0}
 .flt-fig img{width:100%;height:auto;display:block}
 .flt-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,
-  rgba(11,12,14,.5),transparent 22%,transparent 72%,rgba(11,12,14,.65))}
+  rgba(11,12,14,.5),transparent 22%,transparent 78%,rgba(11,12,14,.5))}
 .flt-band{position:absolute;inset-inline:0;z-index:2;pointer-events:none;
   background:linear-gradient(90deg,rgba(242,206,130,.03),rgba(242,206,130,.17),rgba(242,206,130,.03));
   border-top:1px solid rgba(242,206,130,.85);border-bottom:1px solid rgba(242,206,130,.85);
@@ -424,6 +424,66 @@ body.at-home header.top{display:none}
 @keyframes shine{from{background-position:120% 0}to{background-position:-60% 0}}
 @media(prefers-reduced-motion:reduce){.flt-hot:hover::after{animation:none;opacity:0}}
 .fltower-in.hot .flt-band{opacity:0}
+
+/* ---------- نمای ۳۶۰ درجهٔ برج ---------- */
+.t360{position:relative;overflow:hidden;background:#0a0c10;cursor:ew-resize;touch-action:pan-y}
+.t360-stage{position:relative;aspect-ratio:1086/1448}
+.t360-f{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;
+  transition:opacity .5s var(--ease)}
+.t360-f.on{opacity:1;pointer-events:auto}
+.t360-f img{width:100%;height:100%;display:block;object-fit:cover}
+.t360-f svg{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+.t360-f svg polygon,.t360-f svg path.dm{fill:transparent;stroke:transparent;cursor:pointer;
+  transition:fill .28s var(--ease),stroke .28s var(--ease)}
+.t360-f svg polygon:hover,.t360-f svg path.dm:hover{
+  fill:rgba(242,206,130,.17);stroke:rgba(242,206,130,.95);stroke-width:1.1;
+  vector-effect:non-scaling-stroke}
+.t360-f.cafe-on svg polygon[data-f="28"]{fill:rgba(242,206,130,.14);
+  stroke:rgba(242,206,130,.8);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.t360-mk{position:absolute;z-index:4;width:16px;height:16px;margin:-8px 0 0 -8px;
+  border-radius:50%;pointer-events:none}
+.t360-mk i{position:absolute;inset:4px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 12px rgba(242,206,130,.95)}
+.t360-mk::before,.t360-mk::after{content:"";position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(242,206,130,.8);animation:mkping 2.6s var(--ease) infinite}
+.t360-mk::after{animation-delay:1.3s}
+@keyframes mkping{0%{transform:scale(.45);opacity:0}
+  22%{opacity:.95}100%{transform:scale(2.5);opacity:0}}
+.t360-mk b{position:absolute;top:50%;left:20px;transform:translateY(-50%) scale(.9);
+  white-space:nowrap;font-size:10px;font-weight:500;letter-spacing:.01em;color:#1a1408;
+  background:rgba(242,206,130,.94);border-radius:999px;padding:3px 8px;
+  opacity:0;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.t360-mk.lft b{left:auto;right:20px}
+.t360:hover .t360-mk b,.t360.spun .t360-mk b{opacity:1;transform:translateY(-50%) scale(1)}
+@media(prefers-reduced-motion:reduce){.t360-mk::before,.t360-mk::after{animation:none;opacity:0}}
+
+.t360-ui{position:absolute;inset-inline:0;bottom:12px;z-index:6;display:flex;
+  align-items:center;justify-content:center;gap:9px;pointer-events:none}
+.t360-dots{display:flex;gap:7px;pointer-events:auto}
+.t360-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.3);transition:background .3s var(--ease),transform .3s var(--ease)}
+.t360-dots button.on{background:var(--gold);transform:scale(1.5)}
+.t360-arw{position:absolute;top:44%;z-index:6;width:34px;height:34px;padding:0;display:grid;
+  place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:50%;cursor:pointer;
+  background:rgba(12,14,18,.5);backdrop-filter:blur(7px);color:#fff;opacity:0;
+  transition:opacity .3s var(--ease),background .3s var(--ease)}
+.t360:hover .t360-arw{opacity:1}
+@media(hover:none){.t360-arw{opacity:1}.t360-mk b{opacity:1;transform:translateY(-50%)}}
+.t360-arw:hover{background:rgba(242,206,130,.9);color:#15110a;border-color:transparent}
+.t360-arw.p{inset-inline-start:10px}
+.t360-arw.n{inset-inline-end:10px}
+.t360-hint{position:absolute;inset-inline:0;top:12px;z-index:6;text-align:center;
+  font-size:10.5px;letter-spacing:.03em;color:rgba(255,255,255,.62);pointer-events:none;
+  transition:opacity .4s var(--ease)}
+.t360.spun .t360-hint{opacity:0}
+.flt-fig.t360::after{z-index:5;pointer-events:none}
+.t360-chip{position:absolute;z-index:7;inset-inline-start:9px;transform:translateY(-50%);
+  pointer-events:none;opacity:0;transition:opacity .22s var(--ease),top .22s var(--ease);
+  background:rgba(12,14,18,.84);backdrop-filter:blur(9px);border:1px solid rgba(242,206,130,.32);
+  border-radius:11px;padding:7px 11px;max-width:74%}
+.t360-chip.on{opacity:1}
+.t360-chip b{display:block;font-size:12px;font-weight:600;color:var(--gold2);line-height:1.5}
+.t360-chip span{display:block;margin-top:1px;font-size:10.5px;color:var(--mut);line-height:1.6}
 
 .flt-cap{padding:14px 18px 16px;border-top:1px solid var(--line)}
 .flt-caprow{display:flex;align-items:center;gap:11px}
@@ -728,8 +788,12 @@ body.at-home header.top{display:none}
   .flstats li:nth-child(even){padding-inline-start:18px}
   .flstats b{font-size:21px}
   .flbody{grid-template-columns:1fr;gap:0}
-  .fltower{position:static}
-  .fltower-in{display:none}
+  .flbody{display:flex;flex-direction:column}
+  .fltower{position:static;order:-1;width:100%}
+  .t360-arw{opacity:1}
+  .fltower-in{margin-bottom:4px}
+  .flback{margin-bottom:26px}
+  .t360-arw{width:38px;height:38px}
   .flback{margin:26px 0 70px}
   .flrow{grid-template-columns:62px 1fr;gap:14px;padding:18px 14px 18px 0}
   .flnum b{font-size:19px}
@@ -923,10 +987,14 @@ body.at-home header.top{display:none}
       <div class="fllist" id="floorsPage"></div>
       <aside class="fltower">
         <div class="fltower-in">
-          <div class="flt-fig">
-            <img src="tower.jpg" alt="نمای برج مرکز تجارت جهانی تبریز">
+          <div class="flt-fig t360" id="t360">
+            <div class="t360-stage" id="t360Stage"></div>
             <span class="flt-band" id="fltBand"></span>
-            <div class="flt-hots" id="fltHots"></div>
+            <button class="t360-arw p" id="t360Prev" aria-label="چرخش برج به راست"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="t360-arw n" id="t360Next" aria-label="چرخش برج به چپ"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="t360-ui"><div class="t360-dots" id="t360Dots"></div></div>
+            <div class="t360-chip" id="t360Chip"><b></b><span></span></div>
+            <div class="t360-hint" id="t360Hint">نشانگر را روی برج نگه دارید تا از چهار زاویه بچرخد</div>
           </div>
           <div class="flt-cap">
             <div class="flt-caprow">
@@ -2059,6 +2127,7 @@ const FLOOR_META = {
   const rows = $$('#floorsPage .flrow');
   const band = $('#fltBand'), cap = $('#fltTitle'), bdg = $('#fltBadge');
   let active = '';
+  let applyBand = function(){};
   function spy(){
     const v = $('#v-floors');
     if(!v || !v.classList.contains('on')) return;
@@ -2074,56 +2143,191 @@ const FLOOR_META = {
     active = best.dataset.f;
     rows.forEach(r => r.classList.toggle('act', r === best));
     const m = FLOOR_META[active] || {}, d = FLOORS[active] || {};
-    if(band && m.band){
-      band.style.top = (m.band[0] * 100).toFixed(2) + '%';
-      band.style.height = ((m.band[1] - m.band[0]) * 100).toFixed(2) + '%';
-    }
+    applyBand();
     const hov = inn && inn.classList.contains('hot');   // هنگام هاور، زیرنویس دست‌نخورده می‌ماند
     if(cap && !hov) cap.textContent = d.title || '';
     if(bdg && !hov) bdg.textContent = d.badge || '';
   }
 
-  /* بخش‌های برج روی تصویر: با هاور، همان بخش روشن می‌شود و توضیحش می‌آید */
-  const desc = $('#fltDesc'), inn = $('.fltower-in'), hots = $('#fltHots');
-  const HINT = 'نشانگر را روی هر بخش از برج ببرید.';
-  const FLT_ZONES = [
-    { id:'dome',    a:.015, b:.225, badge:'گنبد',    t:'گنبد مینای تبریز',
-      d:'چهار طبقه زیر گنبد مینا، شامل رستوران ثابت و گردان و واحدهای اقامتی.' },
-    { id:'hotel',   a:.225, b:.300, badge:'۳۲ و ۳۳', t:'هتل VIP',
-      d:'واحدهای اقامتی دوطبقه، با چشم‌انداز از چهار وجه به شهر تبریز.' },
-    { id:'cafe',    a:.303, b:.337, badge:'۲۸',      t:'کافه رستوران',
-      d:'کافه‌رستوران طبقهٔ ۲۸، با پنجرهٔ سراسری رو به شهر و خط کوهستان.' },
-    { id:'offices', a:.337, b:.855, badge:'۱ تا ۳۱', t:'واحدهای تجاری و خدماتی',
-      d:'حدود ۳۳۰ واحد تجاری، خدماتی و اداری در طبقات یک تا سی‌ویک.' },
-    { id:'lobby',   a:.855, b:.925, badge:'همکف',    t:'همکف برج',
-      d:'لابی ورودی، نمایشگاه دستاوردها، سالن‌های ورزشی و آمفی‌تئاتر.' },
-    { id:'parking', a:.925, b:.985, badge:'زیرزمین', t:'پارکینگ سرپوشیده',
-      d:'پارکینگ سرپوشیده با ظرفیت ۹۰۰ واحد، از طبقهٔ ۵- تا همکف.' }
-  ];
-  if(hots && inn){
-    hots.innerHTML = FLT_ZONES.map(z =>
-      '<div class="flt-hot" data-z="' + z.id + '" title="' + z.t + '" style="top:' +
-      (z.a*100).toFixed(2) + '%;height:' + ((z.b - z.a)*100).toFixed(2) + '%"></div>').join('');
+  /* ---------- نمای ۳۶۰ درجهٔ برج: چهار زاویه، تفکیک طبقات، نشانه‌های کافه و ورودی ---------- */
+  const desc = $('#fltDesc'), inn = $('.fltower-in');
+  const HINT = 'نشانگر را روی هر طبقه از برج ببرید.';
 
+  const IW = 1086, IH = 1448;
+
+  /* برای هر زاویه: افق دوربین، سه لبهٔ عمودی، نوار کافه و گام طبقات (مختصات تصویر) */
+  const ANG = [
+    { src:'t1.webp', XL:368, XN:520, XR:725, HOR:800, CL:.960, CR:.920,
+      cT:428, cB:478, p:30.0, dome:322, pod:84,  mx:520, ex:425, ey:1318, es:0 },
+    { src:'t2.webp', XL:338, XN:530, XR:733, HOR:743, CL:.937, CR:.937,
+      cT:428, cB:472, p:30.0, dome:320, pod:98,  mx:530, ex:600, ey:1330, es:1 },
+    { src:'t3.webp', XL:328, XN:585, XR:742, HOR:734, CL:.934, CR:.921,
+      cT:430, cB:478, p:30.0, dome:320, pod:84,  mx:585, ex:520, ey:1335, es:0 },
+    { src:'t4.webp', XL:328, XN:690, XR:727, HOR:760, CL:.976, CR:.904,
+      cT:426, cB:473, p:26.6, dome:320, pod:109, mx:500, ex:500, ey:1250, es:0 }
+  ];
+
+  const ORD3 = ['','اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم','دهم',
+    'یازدهم','دوازدهم','سیزدهم','چهاردهم','پانزدهم','شانزدهم','هفدهم','هجدهم','نوزدهم','بیستم',
+    'بیست و یکم','بیست و دوم','بیست و سوم','بیست و چهارم','بیست و پنجم','بیست و ششم','بیست و هفتم',
+    'بیست و هشتم'];
+
+  const ZL = {
+    '28'    :['کافه رستوران طبقهٔ ۲۸','پنجرهٔ سراسری رو به شهر و خط کوهستان','cafe'],
+    '29-31' :['طبقات ۲۹ تا ۳۱','واحدهای تجاری و خدماتی','offices'],
+    '32-33' :['طبقات ۳۲ و ۳۳','هتل VIP، واحدهای اقامتی دوطبقه','hotel'],
+    'dome'  :['گنبد مینای تبریز','تاج برج؛ رستوران ثابت و گردان','dome'],
+    'lobby' :['همکف برج','لابی ورودی، نمایشگاه، سالن ورزشی و آمفی‌تئاتر','lobby']
+  };
+  const ZD = {
+    cafe   :'کافه‌رستوران طبقهٔ ۲۸، با پنجرهٔ سراسری رو به شهر و خط کوهستان.',
+    offices:'حدود ۳۳۰ واحد تجاری، خدماتی و اداری در طبقات یک تا سی‌ویک.',
+    hotel  :'واحدهای اقامتی دوطبقه، با چشم‌انداز از چهار وجه به شهر تبریز.',
+    dome   :'چهار طبقه زیر گنبد مینا، شامل رستوران ثابت و گردان و واحدهای اقامتی.',
+    lobby  :'لابی ورودی، نمایشگاه دستاوردها، سالن‌های ورزشی و آمفی‌تئاتر.'
+  };
+  const ZB = { cafe:'۲۸', offices:'۱ تا ۳۱', hotel:'۳۲ و ۳۳', dome:'گنبد', lobby:'همکف' };
+
+  const stage = $('#t360Stage'), chip = $('#t360Chip'), fig = $('#t360');
+
+  function build(a){
+    const sL = y => a.HOR + a.CL * (y - a.HOR);
+    const sR = y => a.HOR + a.CR * (y - a.HOR);
+    const poly = (t, b) =>
+      [[a.XL, sL(t)], [a.XN, t], [a.XR, sR(t)],
+       [a.XR, sR(b)], [a.XN, b], [a.XL, sL(b)]]
+      .map(q => q[0] + ',' + q[1].toFixed(1)).join(' ');
+
+    const it = [];
+    for(let f = 1; f <= 27; f++){
+      const t = a.cB + (27 - f) * a.p;
+      it.push({ f:'' + f, t:t, b:t + a.p });
+    }
+    it.push({ f:'28', t:a.cT, b:a.cB });
+    const up = (a.cT - a.dome) / 5;
+    it.push({ f:'29-31', t:a.cT - 3 * up, b:a.cT });
+    it.push({ f:'32-33', t:a.dome,        b:a.cT - 3 * up });
+    const bot = a.cB + 27 * a.p;
+    it.push({ f:'lobby', t:bot, b:bot + a.pod });
+
+    const dx = (a.XR - a.XL) * 0.1;
+    const dome = 'M' + (a.XL + dx) + ',' + a.dome.toFixed(1) +
+      ' Q' + a.XN + ',' + (a.dome - 330) + ' ' + (a.XR - dx) + ',' + sR(a.dome).toFixed(1) + ' Z';
+
+    const svg = '<svg viewBox="0 0 ' + IW + ' ' + IH + '" preserveAspectRatio="none">' +
+      it.map(o => '<polygon data-f="' + o.f + '" data-y="' + sL((o.t + o.b) / 2).toFixed(0) +
+        '" points="' + poly(o.t, o.b) + '"></polygon>').join('') +
+      '<path class="dm" data-f="dome" data-y="' + (a.dome - 150).toFixed(0) + '" d="' + dome + '"></path></svg>';
+
+    const mk = (x, y, lbl, side) =>
+      '<span class="t360-mk' + (side ? ' lft' : '') + '" style="left:' + (x / IW * 100).toFixed(2) +
+      '%;top:' + (y / IH * 100).toFixed(2) + '%"><i></i><b>' + lbl + '</b></span>';
+
+    return '<figure class="t360-f">' +
+      '<img src="' + a.src + '" alt="نمای برج مرکز تجارت جهانی تبریز" loading="lazy">' + svg +
+      mk(a.mx, (a.cT + a.cB) / 2, 'کافه‌رستوران · ۲۸', a.mx > IW / 2 ? 1 : 0) +
+      mk(a.ex, a.ey, 'درب ورودی', a.ex > IW / 2 ? 1 : 0) +
+      '</figure>';
+  }
+
+  if(stage && inn){
+    stage.innerHTML = ANG.map(build).join('');
+    const figs = $$('#t360Stage .t360-f');
+    const dots = $('#t360Dots');
+    let cur = 0, timer = 0;
+
+    if(dots) dots.innerHTML = ANG.map((a, i) =>
+      '<button type="button" data-i="' + i + '" aria-label="زاویهٔ ' + fa(i + 1) + '"></button>').join('');
+
+    function paint(){
+      figs.forEach((f, i) => f.classList.toggle('on', i === cur));
+      $$('#t360Dots button').forEach((b, i) => b.classList.toggle('on', i === cur));
+      applyBand();
+    }
+    function goA(i){ cur = (i + ANG.length) % ANG.length; fig.classList.add('spun'); paint(); }
+
+    /* نوار راهنمای اسکرول، متناسب با زاویهٔ فعلی */
+    const BANDS = ANG.map(a => {
+      const up = (a.cT - a.dome) / 5, bot = a.cB + 27 * a.p, f = y => y / IH;
+      const pod = [f(bot), f(bot + a.pod)];
+      return { dome:[f(a.dome - 170), f(a.dome)], hotel:[f(a.dome), f(a.cT - 3 * up)],
+        offices:[f(a.cT - 3 * up), f(bot)], cafe:[f(a.cT), f(a.cB)],
+        lobby:pod, expo:pod, gym:pod, amphi:pod,
+        parking:[f(bot + a.pod), f(Math.min(IH - 12, bot + a.pod * 1.75))] };
+    });
+    applyBand = function(){
+      const bb = BANDS[cur][active]; if(!band || !bb) return;
+      band.style.top = (bb[0] * 100).toFixed(2) + '%';
+      band.style.height = ((bb[1] - bb[0]) * 100).toFixed(2) + '%';
+    };
+    paint();
+
+    const spin = () => { timer = setInterval(() => goA(cur + 1), 1500); };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    fig.addEventListener('mouseenter', spin);
+    fig.addEventListener('mouseleave', () => { stop(); hideChip(); });
+
+    $('#t360Prev').addEventListener('click', e => { e.stopPropagation(); stop(); goA(cur - 1); });
+    $('#t360Next').addEventListener('click', e => { e.stopPropagation(); stop(); goA(cur + 1); });
+    if(dots) dots.addEventListener('click', e => {
+      const b = e.target.closest('button'); if(!b) return;
+      e.stopPropagation(); stop(); goA(+b.dataset.i);
+    });
+
+    /* کشیدن برای چرخاندن */
+    let dx0 = null, last = 0;
+    const down = e => { stop(); dx0 = (e.touches ? e.touches[0].clientX : e.clientX); last = dx0; };
+    const move = e => {
+      if(dx0 === null) return;
+      const x = (e.touches ? e.touches[0].clientX : e.clientX);
+      if(Math.abs(x - last) > 38){ goA(cur + (x < last ? 1 : -1)); last = x; }
+    };
+    const up = () => { dx0 = null; };
+    fig.addEventListener('mousedown', down);
+    addEventListener('mousemove', move);
+    addEventListener('mouseup', up);
+    fig.addEventListener('touchstart', down, {passive:true});
+    fig.addEventListener('touchmove', move, {passive:true});
+    fig.addEventListener('touchend', up);
+
+    /* هاور روی هر طبقه */
+    let hidet = 0;
+    function hideChip(){
+      clearTimeout(hidet);
+      hidet = setTimeout(() => { chip.classList.remove('on'); restoreCap(); }, 110);
+    }
     function restoreCap(){
       inn.classList.remove('hot');
+      figs.forEach(f => f.classList.remove('cafe-on'));
       const d = FLOORS[active] || FLOORS.lobby || {};
       if(cap) cap.textContent = d.title || '';
       if(bdg) bdg.textContent = d.badge || '';
       if(desc) desc.textContent = HINT;
     }
-    $$('#fltHots .flt-hot').forEach(h => {
-      const z = FLT_ZONES.filter(v => v.id === h.dataset.z)[0];
-      h.addEventListener('mouseenter', () => {
-        inn.classList.add('hot');
-        if(bdg) bdg.textContent = z.badge;
-        if(cap) cap.textContent = z.t;
-        if(desc) desc.textContent = z.d;
-      });
-      h.addEventListener('mouseleave', restoreCap);
-      h.addEventListener('click', () => {
-        const el = document.getElementById('flrow-' + z.id);
-        if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+    function showChip(el){
+      clearTimeout(hidet);
+      const k = el.dataset.f, g = ZL[k];
+      const t1 = g ? g[0] : 'طبقهٔ ' + ORD3[+k];
+      const t2 = g ? g[1] : 'واحد تجاری و خدماتی · طبقهٔ ' + fa(+k);
+      const z  = g ? g[2] : 'offices';
+      chip.querySelector('b').textContent = t1;
+      chip.querySelector('span').textContent = t2;
+      chip.style.top = (+el.dataset.y / IH * 100).toFixed(2) + '%';
+      chip.classList.add('on');
+      inn.classList.add('hot');
+      figs.forEach(f => f.classList.toggle('cafe-on', k === '28'));
+      if(bdg)  bdg.textContent  = g ? ZB[z] : fa(+k);
+      if(cap)  cap.textContent  = t1;
+      if(desc) desc.textContent = ZD[z];
+    }
+    const ROW = { '28':'cafe', '29-31':'offices', '32-33':'hotel', dome:'dome', lobby:'lobby' };
+    $$('#t360Stage svg polygon, #t360Stage svg path.dm').forEach(el => {
+      el.addEventListener('mouseenter', () => showChip(el));
+      el.addEventListener('mouseleave', hideChip);
+      el.addEventListener('click', () => {
+        const r = ROW[el.dataset.f] || 'offices';
+        const t = document.getElementById('flrow-' + r);
+        if(t) t.scrollIntoView({behavior:'smooth', block:'center'});
       });
     });
     restoreCap();
