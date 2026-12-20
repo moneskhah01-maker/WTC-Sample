@@ -426,12 +426,16 @@ body.at-home header.top{display:none}
 .fltower-in.hot .flt-band{opacity:0}
 
 /* ---------- نمای ۳۶۰ درجهٔ برج ---------- */
-.t360{position:relative;overflow:hidden;background:#0a0c10;cursor:ew-resize;touch-action:pan-y}
+.t360{position:relative;overflow:hidden;background:#0a0c10;cursor:grab;touch-action:pan-y;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.t360.drag{cursor:grabbing}
+.t360.drag .t360-f svg{pointer-events:none}
+.t360.drag .t360-chip{opacity:0}
 .t360-stage{position:relative;aspect-ratio:1086/1448}
-.t360-f{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;
-  transition:opacity .5s var(--ease)}
-.t360-f.on{opacity:1;pointer-events:auto}
-.t360-f img{width:100%;height:100%;display:block;object-fit:cover}
+.t360-f{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;will-change:opacity}
+.t360-f.on{pointer-events:auto}
+.t360-f img{width:100%;height:100%;display:block;object-fit:cover;
+  -webkit-user-drag:none;user-drag:none;pointer-events:none}
 .t360-f svg{position:absolute;inset:0;width:100%;height:100%;z-index:3}
 .t360-f svg polygon,.t360-f svg path.dm{fill:transparent;stroke:transparent;cursor:pointer;
   transition:fill .28s var(--ease),stroke .28s var(--ease)}
@@ -472,7 +476,14 @@ body.at-home header.top{display:none}
 .t360-arw:hover{background:rgba(242,206,130,.9);color:#15110a;border-color:transparent}
 .t360-arw.p{inset-inline-start:10px}
 .t360-arw.n{inset-inline-end:10px}
-.t360-hint{position:absolute;inset-inline:0;top:12px;z-index:6;text-align:center;
+.t360-tag{position:absolute;z-index:6;inset-inline-start:10px;top:10px;display:flex;
+  align-items:center;gap:6px;font-size:10px;letter-spacing:.06em;color:var(--gold2);
+  background:rgba(12,14,18,.6);backdrop-filter:blur(8px);border:1px solid rgba(242,206,130,.28);
+  border-radius:999px;padding:5px 10px;pointer-events:none}
+.t360-tag svg{animation:tagspin 6s linear infinite}
+@keyframes tagspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.t360-tag svg{animation:none}}
+.t360-hint{position:absolute;inset-inline:0;top:13px;z-index:6;text-align:center;
   font-size:10.5px;letter-spacing:.03em;color:rgba(255,255,255,.62);pointer-events:none;
   transition:opacity .4s var(--ease)}
 .t360.spun .t360-hint{opacity:0}
@@ -993,8 +1004,9 @@ body.at-home header.top{display:none}
             <button class="t360-arw p" id="t360Prev" aria-label="چرخش برج به راست"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
             <button class="t360-arw n" id="t360Next" aria-label="چرخش برج به چپ"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
             <div class="t360-ui"><div class="t360-dots" id="t360Dots"></div></div>
+            <div class="t360-tag"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 11-3.2-6.9"/><path d="M21 3v5h-5"/></svg>۳۶۰ درجه</div>
             <div class="t360-chip" id="t360Chip"><b></b><span></span></div>
-            <div class="t360-hint" id="t360Hint">نشانگر را روی برج نگه دارید تا از چهار زاویه بچرخد</div>
+            <div class="t360-hint" id="t360Hint">برج را بکشید تا بچرخد</div>
           </div>
           <div class="flt-cap">
             <div class="flt-caprow">
@@ -2234,17 +2246,21 @@ const FLOOR_META = {
     stage.innerHTML = ANG.map(build).join('');
     const figs = $$('#t360Stage .t360-f');
     const dots = $('#t360Dots');
-    let cur = 0, timer = 0;
+    const N = ANG.length;
 
     if(dots) dots.innerHTML = ANG.map((a, i) =>
       '<button type="button" data-i="' + i + '" aria-label="زاویهٔ ' + fa(i + 1) + '"></button>').join('');
+    const dotEls = $$('#t360Dots button');
 
-    function paint(){
-      figs.forEach((f, i) => f.classList.toggle('on', i === cur));
-      $$('#t360Dots button').forEach((b, i) => b.classList.toggle('on', i === cur));
-      applyBand();
-    }
-    function goA(i){ cur = (i + ANG.length) % ANG.length; fig.classList.add('spun'); paint(); }
+    /* موقعیت چرخش یک عدد اعشاری است: بین دو زاویهٔ مجاور محو و ظاهر می‌شوند،
+       پس کشیدن برج یک چرخش پیوستهٔ ۳۶۰ درجه حس می‌شود نه پرش بین چهار عکس. */
+    let pos = 0, vel = 0, raf = 0, dragging = false, want = false, hoverFloor = false;
+    let cur = 0, target = null;
+    const AUTO = 0.0075;            // چرخش آرام خودکار، یک دور کامل حدود ۹ ثانیه
+    const SENS = 150;               // پیکسلِ کشیدن برای یک زاویه
+
+    const wrap = p => ((p % N) + N) % N;
+    const cdist = (i, p) => { const d = Math.abs(i - p); return Math.min(d, N - d); };
 
     /* نوار راهنمای اسکرول، متناسب با زاویهٔ فعلی */
     const BANDS = ANG.map(a => {
@@ -2260,35 +2276,84 @@ const FLOOR_META = {
       band.style.top = (bb[0] * 100).toFixed(2) + '%';
       band.style.height = ((bb[1] - bb[0]) * 100).toFixed(2) + '%';
     };
+
+    function paint(){
+      pos = wrap(pos);
+      const near = Math.round(pos) % N;
+      for(let i = 0; i < N; i++){
+        const w = Math.max(0, 1 - cdist(i, pos));
+        figs[i].style.opacity = w.toFixed(3);
+        figs[i].classList.toggle('on', i === near);
+        if(dotEls[i]) dotEls[i].classList.toggle('on', i === near);
+      }
+      if(near !== cur){ cur = near; applyBand(); }
+    }
+
+    function tick(){
+      raf = 0;
+      if(dragging){ paint(); raf = requestAnimationFrame(tick); return; }
+      if(target !== null){                       // پرش نرم با فلش یا نقطه
+        let d = target - pos;
+        if(d >  N / 2) d -= N;
+        if(d < -N / 2) d += N;
+        if(Math.abs(d) < 0.004){ pos = wrap(target); target = null; paint(); return; }
+        pos += d * 0.16;
+      } else if(Math.abs(vel) > 0.0006){         // ادامهٔ چرخش بعد از رها کردن
+        pos += vel; vel *= 0.935;
+      } else if(want && !hoverFloor){            // چرخش آرام خودکار با هاور
+        vel = 0; pos += AUTO;
+      } else {                                   // نشستن روی نزدیک‌ترین زاویه
+        const t = Math.round(pos), d = t - pos;
+        if(Math.abs(d) < 0.003){ pos = wrap(t); paint(); return; }
+        pos += d * 0.18;
+      }
+      paint();
+      raf = requestAnimationFrame(tick);
+    }
+    const kick = () => { if(!raf) raf = requestAnimationFrame(tick); };
+    function goA(i){ target = wrap(i); vel = 0; fig.classList.add('spun'); kick(); }
     paint();
 
-    const spin = () => { timer = setInterval(() => goA(cur + 1), 1500); };
-    const stop = () => { clearInterval(timer); timer = 0; };
-    fig.addEventListener('mouseenter', spin);
-    fig.addEventListener('mouseleave', () => { stop(); hideChip(); });
+    fig.addEventListener('mouseenter', () => { want = true; fig.classList.add('spun'); kick(); });
+    fig.addEventListener('mouseleave', () => { want = false; hideChip(); kick(); });
 
-    $('#t360Prev').addEventListener('click', e => { e.stopPropagation(); stop(); goA(cur - 1); });
-    $('#t360Next').addEventListener('click', e => { e.stopPropagation(); stop(); goA(cur + 1); });
+    $('#t360Prev').addEventListener('click', e => { e.stopPropagation(); goA(Math.round(pos) - 1); });
+    $('#t360Next').addEventListener('click', e => { e.stopPropagation(); goA(Math.round(pos) + 1); });
     if(dots) dots.addEventListener('click', e => {
       const b = e.target.closest('button'); if(!b) return;
-      e.stopPropagation(); stop(); goA(+b.dataset.i);
+      e.stopPropagation(); goA(+b.dataset.i);
     });
 
-    /* کشیدن برای چرخاندن */
-    let dx0 = null, last = 0;
-    const down = e => { stop(); dx0 = (e.touches ? e.touches[0].clientX : e.clientX); last = dx0; };
-    const move = e => {
-      if(dx0 === null) return;
-      const x = (e.touches ? e.touches[0].clientX : e.clientX);
-      if(Math.abs(x - last) > 38){ goA(cur + (x < last ? 1 : -1)); last = x; }
-    };
-    const up = () => { dx0 = null; };
+    /* کشیدن برج: چرخش پیوسته، با موس و با لمس */
+    let lastX = 0, moved = 0;
+    const px = e => (e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX);
+    function down(e){
+      if(e.target.closest('button')) return;
+      dragging = true; moved = 0; vel = 0; target = null; lastX = px(e);
+      fig.classList.add('drag', 'spun');
+      if(e.cancelable && !e.touches) e.preventDefault();
+      kick();
+    }
+    function move(e){
+      if(!dragging) return;
+      const x = px(e), dx = x - lastX;
+      if(!dx) return;
+      lastX = x; moved += Math.abs(dx);
+      pos = wrap(pos - dx / SENS);
+      vel = -dx / SENS * 0.55;
+      if(e.cancelable && e.touches && moved > 8) e.preventDefault();
+    }
+    function up(){
+      if(!dragging) return;
+      dragging = false; fig.classList.remove('drag'); kick();
+    }
     fig.addEventListener('mousedown', down);
     addEventListener('mousemove', move);
     addEventListener('mouseup', up);
     fig.addEventListener('touchstart', down, {passive:true});
-    fig.addEventListener('touchmove', move, {passive:true});
-    fig.addEventListener('touchend', up);
+    fig.addEventListener('touchmove', move, {passive:false});
+    addEventListener('touchend', up);
+    fig.addEventListener('dragstart', e => e.preventDefault());
 
     /* هاور روی هر طبقه */
     let hidet = 0;
@@ -2305,6 +2370,7 @@ const FLOOR_META = {
       if(desc) desc.textContent = HINT;
     }
     function showChip(el){
+      if(dragging) return;
       clearTimeout(hidet);
       const k = el.dataset.f, g = ZL[k];
       const t1 = g ? g[0] : 'طبقهٔ ' + ORD3[+k];
@@ -2322,8 +2388,8 @@ const FLOOR_META = {
     }
     const ROW = { '28':'cafe', '29-31':'offices', '32-33':'hotel', dome:'dome', lobby:'lobby' };
     $$('#t360Stage svg polygon, #t360Stage svg path.dm').forEach(el => {
-      el.addEventListener('mouseenter', () => showChip(el));
-      el.addEventListener('mouseleave', hideChip);
+      el.addEventListener('mouseenter', () => { hoverFloor = true; showChip(el); });
+      el.addEventListener('mouseleave', () => { hoverFloor = false; hideChip(); kick(); });
       el.addEventListener('click', () => {
         const r = ROW[el.dataset.f] || 'offices';
         const t = document.getElementById('flrow-' + r);
