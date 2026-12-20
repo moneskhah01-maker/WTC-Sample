@@ -315,19 +315,63 @@ body.at-home header.top{display:none}
 .astats div{background:var(--surf);padding:16px 18px}
 .astats b{display:block;font-size:22px;font-weight:600;color:var(--gold2);line-height:1.4;font-variant-numeric:tabular-nums}
 .astats span{font-size:11.5px;color:var(--mut2)}
-.fsec{margin:30px 0 13px;font-size:11.5px;letter-spacing:.11em;color:var(--mut2)}
-.fsec:first-child{margin-top:0}
-.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.fcard{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
-  transition:border-color .3s var(--ease)}
-.fcard:hover{border-color:var(--line2)}
-.fcard.hi{border-color:rgba(242,206,130,.45)}
-.fcard .bdg{display:inline-block;font-size:10.5px;color:var(--gold2);letter-spacing:.06em;
-  border:1px solid rgba(242,206,130,.32);border-radius:999px;padding:3px 10px;margin-bottom:11px}
-.fcard h3{margin:0 0 9px;font-size:15.5px;font-weight:600;color:var(--txt)}
-.fcard p{margin:0 0 10px;font-size:13.5px;line-height:2.08;color:var(--mut)}
-.fcard p:last-child{margin-bottom:0}
-.fcard .fgo{margin-top:12px;padding:9px 15px;font-size:12.5px}
+/* ---------- floors & units ---------- */
+.flhead{padding:46px 0 26px}
+.flhead-t h1{margin:0;font-size:clamp(26px,4.1vw,52px);font-weight:600;line-height:1.3;letter-spacing:-.02em}
+.flhead-p{margin:20px 0 0;max-width:46ch;font-size:14.5px;line-height:2.1;color:var(--mut)}
+.flstats{display:flex;flex-wrap:wrap;gap:0;margin:32px 0 0;padding:0;list-style:none;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.flstats li{flex:1 1 150px;padding:18px 0 17px;border-inline-start:1px solid var(--line)}
+.flstats li:first-child{border-inline-start:0}
+.flstats li:not(:first-child){padding-inline-start:22px}
+.flstats b{display:block;font-size:26px;font-weight:600;color:var(--gold2);line-height:1.3}
+.flstats span{font-size:11.5px;color:var(--mut2)}
+.flnav{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
+.flnav button{padding:8px 15px;border-radius:999px;font-size:12px;color:var(--mut);
+  background:transparent;border:1px solid var(--line2);transition:.24s var(--ease)}
+.flnav button:hover{color:var(--gold2);border-color:var(--gold)}
+
+.flbody{display:grid;grid-template-columns:1fr 372px;gap:40px;align-items:start}
+.fllist{min-width:0}
+.flsec{display:flex;align-items:center;gap:14px;margin:42px 0 18px;
+  font-size:11px;letter-spacing:.18em;color:var(--mut2)}
+.flsec:first-child{margin-top:0}
+.flsec::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.flrow{position:relative;display:grid;grid-template-columns:86px 1fr;gap:20px;
+  padding:22px 22px 22px 0;border-top:1px solid var(--line);scroll-margin-top:110px;
+  transition:background .35s var(--ease)}
+.flrow:last-child{border-bottom:1px solid var(--line)}
+.flrow::before{content:"";position:absolute;inset-inline-start:0;top:-1px;bottom:-1px;width:2px;
+  background:var(--gold);opacity:0;transition:opacity .35s var(--ease)}
+.flrow.act{background:linear-gradient(270deg,rgba(242,206,130,.055),transparent 60%)}
+.flrow.act::before{opacity:1}
+.flnum{text-align:center;padding-top:2px}
+.flnum b{display:block;font-size:23px;font-weight:600;line-height:1.25;color:var(--txt);
+  transition:color .3s var(--ease);font-feature-settings:"ss01";letter-spacing:-.01em}
+.flrow.act .flnum b{color:var(--gold2)}
+.flnum.w b{font-size:15px;line-height:1.7;letter-spacing:.02em}
+.flnum span{display:block;font-size:10px;letter-spacing:.1em;color:var(--mut2);margin-top:3px}
+.flmain h3{margin:0 0 10px;font-size:17px;font-weight:600;color:var(--txt);line-height:1.5}
+.flmain p{margin:0 0 9px;font-size:13.5px;line-height:2.1;color:var(--mut)}
+.flmain p:last-child{margin-bottom:0}
+.flgo{width:auto;margin-top:15px;padding:11px 19px;font-size:12.5px}
+
+.fltower{position:sticky;top:96px}
+.fltower-in{border:1px solid var(--line);border-radius:18px;background:var(--surf);overflow:hidden}
+.flt-fig{position:relative;line-height:0}
+.flt-fig img{width:100%;height:auto;display:block}
+.flt-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,
+  rgba(11,12,14,.5),transparent 22%,transparent 72%,rgba(11,12,14,.65))}
+.flt-band{position:absolute;inset-inline:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(242,206,130,.03),rgba(242,206,130,.17),rgba(242,206,130,.03));
+  border-top:1px solid rgba(242,206,130,.85);border-bottom:1px solid rgba(242,206,130,.85);
+  box-shadow:0 0 26px rgba(242,206,130,.22);
+  top:85.5%;height:7%;transition:top .55s var(--ease),height .55s var(--ease)}
+.flt-cap{display:flex;align-items:center;gap:11px;padding:15px 18px;border-top:1px solid var(--line)}
+.flt-badge{flex:none;font-size:11px;color:var(--gold2);letter-spacing:.05em;
+  border:1px solid rgba(242,206,130,.32);border-radius:999px;padding:4px 11px}
+.flt-cap b{font-size:14px;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prose h3{margin:28px 0 12px;font-size:16px;font-weight:600;color:var(--txt)}
 .prose h3:first-child{margin-top:0}
 .prose p{margin:0 0 13px;font-size:14.5px;line-height:2.15;color:var(--mut)}
@@ -572,6 +616,11 @@ body.at-home header.top{display:none}
     background:rgba(11,12,14,.93);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:none}
   .mobcart.on{display:block}
 }
+@media(min-width:1021px){
+  .flhead{display:grid;grid-template-columns:1fr 340px;column-gap:44px;row-gap:0;align-items:end}
+  .flhead-p{margin:0 0 6px}
+  .flstats,.flnav{grid-column:1 / -1}
+}
 @media(min-width:1021px) and (max-width:1365px){
   #heroImg .uc-floor{width:clamp(126px,9.2%,168px)}
   #heroImg .uc-ent{width:clamp(126px,9.2%,168px)}
@@ -589,7 +638,20 @@ body.at-home header.top{display:none}
 }
 @media(max-width:640px){
   .astats{grid-template-columns:1fr 1fr}
-  .fgrid{grid-template-columns:1fr}
+  .flhead{padding:28px 0 18px}
+  .flhead-p{margin-top:15px;font-size:13.5px}
+  .flstats{margin-top:24px}
+  .flstats li{flex:1 1 44%;padding:14px 0 13px}
+  .flstats li:nth-child(odd){border-inline-start:0}
+  .flstats li:not(:first-child){padding-inline-start:0}
+  .flstats li:nth-child(even){padding-inline-start:18px}
+  .flstats b{font-size:21px}
+  .flbody{grid-template-columns:1fr;gap:0}
+  .fltower{display:none}
+  .flrow{grid-template-columns:62px 1fr;gap:14px;padding:18px 14px 18px 0}
+  .flnum b{font-size:19px}
+  .flmain h3{font-size:15.5px}
+  .flsec{margin:30px 0 14px}
   .arow{flex-direction:column}
   .facts{gap:18px}
   .facts b{font-size:17px}
@@ -725,13 +787,40 @@ body.at-home header.top{display:none}
 
 <!-- ================= ABOUT WTC ================= -->
 <section class="view" id="v-floors">
-  <div class="wrap" style="max-width:980px">
-    <div class="vhead">
-      <div class="kicker">راهنمای برج</div>
-      <h1>واحدها و طبقات برج</h1>
-      <p>هر طبقهٔ برج مرکز تجارت جهانی تبریز به چه کاری اختصاص دارد، از پارکینگ زیر همکف تا گنبد مینا.</p>
+  <div class="wrap" style="max-width:1180px">
+
+    <header class="flhead">
+      <div class="flhead-t">
+        <div class="kicker">برشی عمودی از برج</div>
+        <h1>از پارکینگ زیرِ زمین<br>تا گنبد مینای تبریز</h1>
+      </div>
+      <p class="flhead-p">سی‌وهفت طبقه که هرکدام کار خودش را دارد. روی هر طبقه که بروید،
+        جای آن را روی برج می‌بینید.</p>
+      <ul class="flstats">
+        <li><b>۳۷</b><span>طبقه</span></li>
+        <li><b>۱۵۲</b><span>متر ارتفاع</span></li>
+        <li><b>۳۳۰</b><span>واحد تجاری و اداری</span></li>
+        <li><b>۲۸</b><span>طبقهٔ کافه‌رستوران</span></li>
+      </ul>
+      <nav class="flnav" id="flNav"></nav>
+    </header>
+
+    <div class="flbody">
+      <div class="fllist" id="floorsPage"></div>
+      <aside class="fltower">
+        <div class="fltower-in">
+          <div class="flt-fig">
+            <img src="tower.jpg" alt="نمای برج مرکز تجارت جهانی تبریز">
+            <span class="flt-band" id="fltBand"></span>
+          </div>
+          <div class="flt-cap">
+            <span class="flt-badge" id="fltBadge">همکف</span>
+            <b id="fltTitle">لابی ورودی</b>
+          </div>
+        </div>
+      </aside>
     </div>
-    <div id="floorsPage"></div>
+
     <div class="arow">
       <button class="btn o sm" data-go="home">بازگشت به نمای برج</button>
       <button class="btn g" id="floorsCta">انتخاب میز و سفارش</button>
@@ -1258,6 +1347,7 @@ function go(v){
   if(v==='book') renderBook();
   if(v==='pick') renderResume('#pickResume');
   if(v==='menu'){ renderResume('#menuResume'); renderMenu(); renderCart(); }
+  if(v==='floors' && window.floorsSpy) setTimeout(window.floorsSpy, 90);
   scrollTo({top:0,behavior:'smooth'});
   save();
 }
@@ -1738,20 +1828,74 @@ const FLOOR_GROUPS = [
   ['طبقات',        ['offices','cafe','hotel']],
   ['بالای برج',    ['dome']]
 ];
-(function renderFloorsPage(){
-  const esc = t => t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  $('#floorsPage').innerHTML = FLOOR_GROUPS.map(([sec, ids]) =>
-    `<div class="fsec">${esc(sec)}</div><div class="fgrid">` + ids.map(id => {
-      const d = FLOORS[id]; if(!d) return '';
-      return `<article class="fcard${d.cta?' hi':''}">
-        <span class="bdg">${esc(d.badge)}</span>
-        <h3>${esc(d.title)}</h3>
-        ${d.p.map(t=>`<p>${esc(t)}</p>`).join('')}
-        ${d.cta?`<button class="btn g fgo" data-go="plan">${esc(d.cta)}</button>`:''}
+/* شمارهٔ طبقه و نوار متناظرش روی تصویر برج (نسبت ارتفاع تصویر) */
+const FLOOR_META = {
+  parking:{ n:'زیرزمین', k:'',        w:1, band:[.925,.985] },
+  lobby:  { n:'همکف',    k:'',        w:1, band:[.855,.925] },
+  expo:   { n:'همکف',    k:'',        w:1, band:[.855,.925] },
+  gym:    { n:'همکف',    k:'',        w:1, band:[.855,.925] },
+  amphi:  { n:'همکف',    k:'',        w:1, band:[.855,.925] },
+  offices:{ n:'۱ تا ۳۱',  k:'طبقات',   w:1, band:[.337,.855] },
+  cafe:   { n:'۲۸',      k:'طبقه',    band:[.303,.340] },
+  hotel:  { n:'۳۲ و ۳۳',  k:'طبقات',   w:1, band:[.225,.300] },
+  dome:   { n:'گنبد',    k:'تاج برج', w:1, band:[.015,.225] }
+};
+(function buildFloorsPage(){
+  const esc = t => String(t).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+  $('#floorsPage').innerHTML = FLOOR_GROUPS.map(([sec, ids], gi) =>
+    `<div class="flsec" id="flsec-${gi}"><span>${esc(sec)}</span></div>` + ids.map(id => {
+      const d = FLOORS[id], m = FLOOR_META[id] || {};
+      if(!d) return '';
+      return `<article class="flrow" id="flrow-${id}" data-f="${id}">
+        <div class="flnum${m.w ? ' w' : ''}"><b>${esc(m.n || d.badge)}</b>${m.k ? `<span>${esc(m.k)}</span>` : ''}</div>
+        <div class="flmain">
+          <h3>${esc(d.title)}</h3>
+          ${d.p.map(t => `<p>${esc(t)}</p>`).join('')}
+          ${d.cta ? `<button class="btn g flgo" data-go="plan">${esc(d.cta)}</button>` : ''}
+        </div>
       </article>`;
-    }).join('') + '</div>'
+    }).join('')
   ).join('');
-  $$('#floorsPage [data-go]').forEach(b => b.onclick = ()=>go(b.dataset.go));
+
+  $('#flNav').innerHTML = FLOOR_GROUPS
+      .map(([sec], gi) => `<button type="button" data-to="flsec-${gi}">${esc(sec)}</button>`).join('')
+    + `<button type="button" data-to="flrow-cafe">کافه‌رستوران</button>`;
+
+  $$('#floorsPage [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  $$('#flNav button').forEach(b => b.onclick = () => {
+    const el = document.getElementById(b.dataset.to);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  const rows = $$('#floorsPage .flrow');
+  const band = $('#fltBand'), cap = $('#fltTitle'), bdg = $('#fltBadge');
+  let active = '';
+  function spy(){
+    const v = $('#v-floors');
+    if(!v || !v.classList.contains('on')) return;
+    const line = innerHeight * 0.36;
+    let best = rows[0], bd = Infinity;
+    rows.forEach(r => {
+      const d = Math.abs(r.getBoundingClientRect().top - line);
+      if(d < bd){ bd = d; best = r; }
+    });
+    // ته صفحه که رسیدیم، آخرین طبقه فعال بماند
+    if(scrollY + innerHeight >= document.documentElement.scrollHeight - 12) best = rows[rows.length - 1];
+    if(!best || best.dataset.f === active) return;
+    active = best.dataset.f;
+    rows.forEach(r => r.classList.toggle('act', r === best));
+    const m = FLOOR_META[active] || {}, d = FLOORS[active] || {};
+    if(band && m.band){
+      band.style.top = (m.band[0] * 100).toFixed(2) + '%';
+      band.style.height = ((m.band[1] - m.band[0]) * 100).toFixed(2) + '%';
+    }
+    if(cap) cap.textContent = d.title || '';
+    if(bdg) bdg.textContent = d.badge || '';
+  }
+  addEventListener('scroll', spy, {passive:true});
+  addEventListener('resize', spy);
+  window.floorsSpy = spy;
 })();
   $('#floorsBtn').onclick = e => { e.stopPropagation(); lb.classList.add('floorsOn'); };
   $('#floorsX').onclick   = e => { e.stopPropagation(); lb.classList.remove('floorsOn'); closeFloor(); };
